@@ -75,3 +75,4 @@ label.f{display:block;font-weight:650;margin:16px 0 6px}
 .summary{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;white-space:pre-wrap;font-size:14.5px}
 @media (max-width:520px){.opts.two{grid-template-columns:1fr}}
 nav{display:flex;align-items:center}.logo{white-space:nowrap}@media (max-width:600px){nav .btn{display:none}}
+footer a{display:inline-block;padding:12px 2px}
