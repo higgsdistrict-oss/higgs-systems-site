@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Your free demo · Higgs Systems</title>
 <meta name="theme-color" content="#f7f5f0">
-<meta name="description" content="Three quick taps and we build a free working demo of your business system within 72 hours. No obligation."><link rel="canonical" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><link rel="alternate" hreflang="en" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><link rel="alternate" hreflang="pt" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=pt"><link rel="alternate" hreflang="de" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=de"><link rel="alternate" hreflang="es" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=es"><link rel="alternate" hreflang="fr" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=fr"><link rel="alternate" hreflang="zh-Hans" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=zh"><link rel="alternate" hreflang="x-default" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Higgs Systems"><meta property="og:title" content="Your free demo · Higgs Systems"><meta property="og:description" content="Three quick taps and we build a free working demo of your business system within 72 hours."><meta property="og:url" content="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><meta property="og:image" content="https://higgsdistrict-oss.github.io/higgs-systems-site/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e1a2b'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='%23e8a33d' font-family='sans-serif' font-weight='800'>H</text></svg>"><link rel="stylesheet" href="style.css?v=1795847756">
+<meta name="description" content="Three quick taps and we build a free working demo of your business system within 72 hours. No obligation."><link rel="canonical" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><link rel="alternate" hreflang="en" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><link rel="alternate" hreflang="pt" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=pt"><link rel="alternate" hreflang="de" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=de"><link rel="alternate" hreflang="es" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=es"><link rel="alternate" hreflang="fr" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=fr"><link rel="alternate" hreflang="zh-Hans" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=zh"><link rel="alternate" hreflang="x-default" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Higgs Systems"><meta property="og:title" content="Your free demo · Higgs Systems"><meta property="og:description" content="Three quick taps and we build a free working demo of your business system within 72 hours."><meta property="og:url" content="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><meta property="og:image" content="https://higgsdistrict-oss.github.io/higgs-systems-site/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e1a2b'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='%23e8a33d' font-family='sans-serif' font-weight='800'>H</text></svg>"><link rel="stylesheet" href="style.css?v=1795854361">
 <style>
 .q h1{font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:15px;user-select:none;-webkit-user-select:none;transition:background .15s,border-color .15s}
@@ -19,8 +19,8 @@
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="index.html"><i>H</i>Higgs Systems</a><span style="color:var(--muted);font-size:14px" id="stepNo"></span></div></header>
 <main class="iv"><div class="prog"><i id="bar"></i></div><form id="q" class="q" novalidate></form></main>
-<script src="i18n.js?v=1795847756"></script>
-<script src="data.js?v=1795847756"></script>
+<script src="i18n.js?v=1795854361"></script>
+<script src="data.js?v=1795854361"></script>
 <script>
 /* Three quick steps: what business, what to fix, where to send the demo. Under a minute. */
 (function(){
@@ -66,15 +66,17 @@ $('#q').onsubmit=async e=>{e.preventDefault();collect();
 
 function brief(){const I=ind(),c=A.contact;return `DEMO REQUEST (website)\nBusiness: ${c.business||'-'}\nContact: ${c.name} <${c.email}>\nIndustry: ${I.name} [${I.id}]\nLanguage: ${LANG}\nWants fixed: ${(A.fix||[]).join('; ')||'-'}\nAlso: ${A.other||'-'}`}
 async function send(){const text=brief();let ok=false;
-  // 1) Opened through Jake's own server: straight into the HQ app.
-  try{const r=await fetch('/api/store?k=sys',{cache:'no-store'});if(r.ok&&(r.headers.get('content-type')||'').includes('json')){const d=(await r.json()).value||{};
-    (d.briefs=d.briefs||[]).push({id:'b'+Date.now(),t:new Date().toISOString(),industry:A.industry,lang:LANG,business:A.contact.business,contact:A.contact,stage:'interviewed',answers:{fix:A.fix,other:A.other},brief:text});
+  // 1) Straight into the HQ app: the cloud HQ (any copy of the site), or Jake's own server when previewed there.
+  const rec={industry:A.industry,lang:LANG,business:A.contact.business,contact:A.contact,answers:{fix:A.fix,other:A.other},brief:text};
+  if(window.HQ_URL)try{ok=(await fetch(window.HQ_URL.replace(/\/$/,'')+'/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)})).ok}catch(e){}
+  else try{const r=await fetch('/api/store?k=sys',{cache:'no-store'});if(r.ok&&(r.headers.get('content-type')||'').includes('json')){const d=(await r.json()).value||{};
+    (d.briefs=d.briefs||[]).push({id:'b'+Date.now(),t:new Date().toISOString(),stage:'interviewed',...rec});
     (d.activity=d.activity||[]).push({t:new Date().toISOString(),who:'website',text:'New demo request: '+(A.contact.business||A.contact.name)});
     ok=(await fetch('/api/store?k=sys',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({value:d})})).ok}}catch(e){}
-  // 2) Public site: email the brief to the business inbox, where the inbox agent picks it up.
-  if(!ok)try{const r=await fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+  // 2) Also email the brief to the business inbox, where the inbox agent replies (either arriving counts as sent).
+  try{const r=await fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
     body:JSON.stringify({_subject:'Demo request: '+(A.contact.business||A.contact.name),_template:'box',_captcha:'false',name:A.contact.name,email:A.contact.email,business:A.contact.business,industry:ind().name,language:LANG,wants_fixed:(A.fix||[]).join('; '),also:A.other||'-',brief:text})});
-    ok=r.ok}catch(e){}
+    ok=ok||r.ok}catch(e){}
   if(ok)localStorage.removeItem('hs-iv2');return ok}
 render();
 })();
