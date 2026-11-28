@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Your free demo · Higgs Systems</title>
 <meta name="theme-color" content="#f7f5f0">
-<link rel="stylesheet" href="style.css?v=1795843261">
+<meta name="description" content="Three quick taps and we build a free working demo of your business system within 72 hours. No obligation."><link rel="canonical" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><link rel="alternate" hreflang="en" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><link rel="alternate" hreflang="es" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=es"><link rel="alternate" hreflang="fr" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=fr"><link rel="alternate" hreflang="zh-Hans" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=zh"><link rel="alternate" hreflang="x-default" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Higgs Systems"><meta property="og:title" content="Your free demo · Higgs Systems"><meta property="og:description" content="Three quick taps and we build a free working demo of your business system within 72 hours."><meta property="og:url" content="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><meta property="og:image" content="https://higgsdistrict-oss.github.io/higgs-systems-site/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css?v=1795844760">
 <style>
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.q h1{font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:15px;user-select:none;-webkit-user-select:none;transition:background .15s,border-color .15s}
 .chips input{position:absolute;opacity:0;pointer-events:none}
 .chips label:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
@@ -19,8 +19,8 @@
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="index.html"><i>H</i>Higgs Systems</a><span style="color:var(--muted);font-size:14px" id="stepNo"></span></div></header>
 <main class="iv"><div class="prog"><i id="bar"></i></div><form id="q" class="q" novalidate></form></main>
-<script src="i18n.js?v=1795843261"></script>
-<script src="data.js?v=1795843261"></script>
+<script src="i18n.js?v=1795844760"></script>
+<script src="data.js?v=1795844760"></script>
 <script>
 /* Three quick steps: what business, what to fix, where to send the demo. Under a minute. */
 (function(){
@@ -36,18 +36,18 @@ let i=A.industry?1:0;
 function render(){
   $('#bar').style.width=(i/3*100)+'%';$('#stepNo').textContent=i<3?(i+1)+' / 3':'';
   let h='';
-  if(i===0)h=`<h2>${t('iv.q1','What kind of business are you?')}</h2><p class="sub">${t('iv.tap','Tap one.')}</p><div class="chips">${S.industries.map(x=>`<label><input type="radio" name="v" value="${x.id}" ${A.industry===x.id?'checked':''}>${esc(IN[x.id]||x.name)}</label>`).join('')}</div>`;
+  if(i===0)h=`<h1>${t('iv.q1','What kind of business are you?')}</h1><p class="sub">${t('iv.tap','Tap one.')}</p><div class="chips">${S.industries.map(x=>`<label><input type="radio" name="v" value="${x.id}" ${A.industry===x.id?'checked':''}>${esc(IN[x.id]||x.name)}</label>`).join('')}</div>`;
   if(i===1){const I=ind(),opts=[...(LANG==='en'?I.pains||[]:[]),...(I.modules||[]).map(m=>MO[m]||S.modules.find(x=>x.id===m)?.name).filter(Boolean)];
     const uniq=[...new Set(opts)].slice(0,12);
-    h=`<h2>${t('iv.q2','What should it sort out for you?')}</h2><p class="sub">${t('iv.tapany','Tap any that apply.')}</p><div class="chips">${uniq.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${(A.fix||[]).includes(o)?'checked':''}>${esc(o[0].toUpperCase()+o.slice(1))}</label>`).join('')}</div>
+    h=`<h1>${t('iv.q2','What should it sort out for you?')}</h1><p class="sub">${t('iv.tapany','Tap any that apply.')}</p><div class="chips">${uniq.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${(A.fix||[]).includes(o)?'checked':''}>${esc(o[0].toUpperCase()+o.slice(1))}</label>`).join('')}</div>
     <label class="f" for="x">${t('iv.else','Anything else?')} <span style="font-weight:400;color:var(--muted)">${t('iv.opt','(optional)')}</span></label><input class="t" id="x" value="${esc(A.other)}" placeholder="${esc(t('iv.ph','e.g. we still do the rota on paper'))}">`}
-  if(i===2){const c=A.contact||{};h=`<h2>${t('iv.q3','Where shall we send your demo?')}</h2><p class="sub">${t('iv.q3sub',"Free, no obligation. We'll only use this to send your demo.")}</p>
+  if(i===2){const c=A.contact||{};h=`<h1>${t('iv.q3','Where shall we send your demo?')}</h1><p class="sub">${t('iv.q3sub',"Free, no obligation. We'll only use this to send your demo.")}</p>
     <label class="f" for="c_name">${t('iv.name','Your name')}</label><input class="t" id="c_name" autocomplete="name" value="${esc(c.name)}">
     <label class="f" for="c_business">${t('iv.business','Business name')}</label><input class="t" id="c_business" autocomplete="organization" value="${esc(c.business)}">
     <label class="f" for="c_email">${t('iv.email','Email')}</label><input class="t" id="c_email" type="email" autocomplete="email" inputmode="email" value="${esc(c.email)}">
     <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="note">${t('iv.consent','By sending, you agree we can contact you about your demo.')} <a href="privacy.html">${t('footer.privacy','Privacy')}</a></p>`}
-  if(i===3){$('#q').innerHTML=`<div class="done"><div class="tick">✓</div><h2>${t('iv.thanks',"Thanks{name}! We're on it.").replace('{name}',A.contact?.name?', '+esc(A.contact.name.split(' ')[0]):'')}</h2><p class="sub" style="margin:0 auto 24px">${t('iv.thanksSub','Your free demo will be with you within 72 hours at <b>{email}</b>. We may send one or two quick questions first.').replace('{email}',esc(A.contact?.email))}</p><a class="btn ghost" href="index.html">${t('iv.backSite','Back to the site')}</a></div>`;return}
+  if(i===3){$('#q').innerHTML=`<div class="done"><div class="tick">✓</div><h1>${t('iv.thanks',"Thanks{name}! We're on it.").replace('{name}',A.contact?.name?', '+esc(A.contact.name.split(' ')[0]):'')}</h1><p class="sub" style="margin:0 auto 24px">${t('iv.thanksSub','Your free demo will be with you within 72 hours at <b>{email}</b>. We may send one or two quick questions first.').replace('{email}',esc(A.contact?.email))}</p><a class="btn ghost" href="index.html">${t('iv.backSite','Back to the site')}</a></div>`;return}
   $('#q').innerHTML=h+`<p id="err" style="color:#b3372c;min-height:1.4em;margin:10px 0 0"></p><div class="nav">${i>0?`<button type="button" class="btn ghost" id="back">${t('iv.back','Back')}</button>`:'<span></span>'}<button class="btn ${i===2?'amber':''}" id="next">${i===2?t('iv.send','Send me my demo'):t('iv.next','Next')}</button></div>`;
   if($('#back'))$('#back').onclick=()=>{collect();i--;render()};
   $('#q').onchange=i===0?e=>{if(e.target.name==='v'){collect();setTimeout(()=>{i=1;render()},180)}}:null;
