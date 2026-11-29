@@ -76,3 +76,6 @@ label.f{display:block;font-weight:650;margin:16px 0 6px}
 @media (max-width:520px){.opts.two{grid-template-columns:1fr}}
 nav{display:flex;align-items:center}.logo{white-space:nowrap}@media (max-width:600px){nav .btn{display:none}}
 footer a{display:inline-block;padding:12px 2px}
+
+.paynow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.paynow a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 10px;border:1px solid currentColor;border-radius:10px;text-decoration:none}
