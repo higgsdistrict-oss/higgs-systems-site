@@ -15,7 +15,7 @@
 
   /* ---------- text helpers ---------- */
   var STOP = ('a an and are as at be been but by can could do does did for from get got have has had how i if in into is it its ' +
-    'me my of on or our please should shall anything something so than that the their them then there these they this to too us was we were what when where which ' +
+    'me my of on or our please should shall anything something offer offers provide provides supply so than that the their them then there these they this to too us was we were what when where which ' +
     'who why will with would you your yours im ive id hi hello hey any some just about tell know need want like there whats much many').split(' ');
   var STOPSET = {}; STOP.forEach(function (w) { STOPSET[w] = 1; });
   // Words that mean the same thing to a customer. First word is the canonical form.
