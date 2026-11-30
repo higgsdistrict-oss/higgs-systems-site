@@ -15,12 +15,12 @@
 
   /* ---------- text helpers ---------- */
   var STOP = ('a an and are as at be been but by can could do does did for from get got have has had how i if in into is it its ' +
-    'me my of on or our please so than that the their them then there these they this to too us was we were what when where which ' +
+    'me my of on or our please should shall anything something so than that the their them then there these they this to too us was we were what when where which ' +
     'who why will with would you your yours im ive id hi hello hey any some just about tell know need want like there whats much many').split(' ');
   var STOPSET = {}; STOP.forEach(function (w) { STOPSET[w] = 1; });
   // Words that mean the same thing to a customer. First word is the canonical form.
   var SYN = [
-    ['price', 'cost', 'costs', 'fee', 'fees', 'charge', 'charges', 'rate', 'rates', 'expensive', 'cheap', 'tariff', 'quote', 'pricing', 'prices', 'pay', 'paying'],
+    ['price', 'cost', 'costs', 'fee', 'fees', 'charge', 'charges', 'rate', 'rates', 'expensive', 'cheap', 'tariff', 'quote', 'pricing', 'prices'],
     ['open', 'opening', 'hours', 'close', 'closing', 'closed', 'times', 'time', 'today', 'tomorrow', 'weekend'],
     ['book', 'booking', 'bookings', 'reserve', 'reservation', 'appointment', 'appointments', 'availability', 'available', 'slot', 'slots', 'date', 'dates'],
     ['cancel', 'cancellation', 'cancellations', 'refund', 'refunds', 'reschedule', 'change', 'amend', 'postpone'],
@@ -32,20 +32,24 @@
     ['child', 'children', 'kid', 'kids', 'family', 'families', 'baby', 'babies', 'toddler', 'toddlers', 'age', 'ages', 'old'],
     ['disabled', 'disability', 'accessible', 'accessibility', 'wheelchair', 'access', 'mobility', 'step', 'steps'],
     ['deposit', 'deposits', 'upfront', 'advance'],
-    ['food', 'eat', 'eating', 'catering', 'menu', 'drink', 'drinks', 'bar', 'cafe', 'restaurant', 'meal', 'meals'],
+    ['food', 'eat', 'eating', 'catering', 'caterer', 'caterers', 'menu', 'cafe', 'restaurant', 'meal', 'meals', 'buffet'],
+    ['drink', 'drinks', 'bar', 'alcohol', 'wine', 'corkage'],
     ['wifi', 'internet', 'wi-fi'],
     ['insurance', 'insured', 'cover', 'covered'],
     ['vaccination', 'vaccinations', 'vaccine', 'vaccines', 'jabs', 'kennel cough'],
     ['size', 'sizes', 'big', 'small', 'large', 'dimensions', 'space', 'sq', 'ft'],
     ['wedding', 'weddings', 'ceremony', 'reception', 'marry', 'married'],
-    ['guest', 'guests', 'capacity', 'people', 'numbers', 'group', 'groups', 'party', 'parties'],
-    ['stay', 'night', 'nights', 'checkin', 'checkout', 'arrive', 'arrival', 'depart', 'departure'],
+    ['guest', 'guests', 'capacity', 'people', 'numbers', 'group', 'groups', 'player', 'players', 'team', 'hold', 'fit', 'accommodate', 'seat', 'seats', 'max', 'maximum'],
+    ['party', 'parties', 'birthday', 'birthdays', 'celebration'],
+    ['stay', 'overnight', 'checkin', 'checkout'],
+    ['arrive', 'arrival', 'arriving'],
     ['lesson', 'lessons', 'driving', 'instructor', 'test', 'tests', 'learner', 'learners'],
     ['voucher', 'vouchers', 'gift', 'gifts'],
-    ['payment', 'payments', 'card', 'cash', 'invoice', 'paypal', 'finance', 'instalments'],
+    ['payment', 'payments', 'pay', 'paying', 'card', 'cash', 'invoice', 'paypal', 'finance', 'instalments'],
     ['bring', 'wear', 'clothing', 'clothes', 'shoes', 'kit', 'need'],
     ['long', 'duration', 'last', 'lasts', 'minutes', 'hour'],
-    ['move', 'moving', 'removal', 'removals', 'van', 'packing', 'pack', 'boxes', 'box'],
+    ['move', 'moving', 'removal', 'removals', 'van'],
+    ['packing', 'pack', 'boxes', 'box', 'wrapping', 'unpacking'],
     ['storage', 'store', 'unit', 'units', 'container', 'containers', 'locker'],
     ['physio', 'physiotherapy', 'physiotherapist', 'treatment', 'treatments', 'session', 'sessions', 'massage', 'injury', 'pain']
   ];
@@ -63,13 +67,14 @@
   }
   // Everyday phrasings that are made only of stop words, rewritten to the word they mean.
   var PHRASES = [[/\bhow much\b/g, ' price '], [/\bwhat time\b/g, ' open '], [/\bwhen (are|do) you\b/g, ' open '], [/\bhow long\b/g, ' long '],
-    [/\bhow (do|can) i (get|find)\b/g, ' where '], [/\bget in touch\b/g, ' contact '], [/\bno ?shows?\b/g, ' cancel ']];
+    [/\bhow (do|can) i (get|find)\b/g, ' where '], [/\bget in touch\b/g, ' contact '], [/\b\d+ ?(years?|yrs?) ?olds?\b/g, ' child '], [/\bno ?shows?\b/g, ' cancel ']];
   function tokens(t) {
     t = ' ' + String(t || '').toLowerCase() + ' ';
     PHRASES.forEach(function (p) { t = t.replace(p[0], p[1]); });
     return t.replace(/[’']/g, '').replace(/[^a-z0-9£ ]+/g, ' ').split(/\s+/)
       .filter(function (w) { return w && !STOPSET[w]; }).map(stem);
   }
+  function norm(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function linkify(s) {
     return esc(s)
@@ -86,18 +91,27 @@
       tk.forEach(function (t) { w[t] = Math.max(w[t] || 0, 1); });
       tq.forEach(function (t) { w[t] = Math.max(w[t] || 0, 1.25); });
       Object.keys(w).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
-      return { f: f, w: w, qn: tq.length };
+      var qs = {}; tq.forEach(function (t) { qs[t] = 1; });
+      return { f: f, w: w, qs: qs, qn: Object.keys(qs).length || 1 };
     });
     var N = docs.length || 1;
+    var exact = {}; faqs.forEach(function (f) { exact[norm(f.q)] = f; });
     this.search = function (text) {
+      if (exact[norm(text)]) return [{ f: exact[norm(text)], s: 1 }];   // a tapped suggestion or a word-for-word question
       var q = tokens(text); if (!q.length) return [];
       var seen = {}; q = q.filter(function (t) { return seen[t] ? 0 : (seen[t] = 1); });
-      var qmax = 0; q.forEach(function (t) { qmax += Math.log(1 + N / (df[t] || 0.5)); });
+      // Words the business never uses count only a little, so "how many guests can you HOLD" still finds the capacity answer.
+      var qmax = 0; q.forEach(function (t) { qmax += df[t] ? Math.log(1 + N / df[t]) : 1.4; });
       return docs.map(function (d) {
         var s = 0, hit = 0;
-        q.forEach(function (t) { if (d.w[t]) { s += d.w[t] * Math.log(1 + N / df[t]); hit++; } });
-        var cover = hit / q.length;
-        return { f: d.f, s: qmax ? (s / qmax) * (0.55 + 0.45 * cover) : 0 };
+        q.forEach(function (t) { if (d.w[t]) { s += Math.min(d.w[t], 1) * Math.log(1 + N / df[t]); hit++; } });
+        var known = q.filter(function (t) { return df[t]; }).length || 1, cover = hit / known;
+        var qhit = 0; q.forEach(function (t) { if (d.qs[t]) qhit++; });
+        var prec = qhit / d.qn;   // how much of the stored question the customer's words cover
+        var sc = qmax ? (s / qmax) * (0.55 + 0.45 * cover) * (0.6 + 0.4 * prec) : 0;
+        // One common word matched on a question that's really about something else: suggest it, don't answer it.
+        if (known === 1 && prec < 0.99 && q.some(function (t) { return df[t] >= 3; })) sc = Math.min(sc, 0.45);
+        return { f: d.f, s: sc };
       }).filter(function (r) { return r.s > 0; }).sort(function (a, b) { return b.s - a.s; });
     };
   }
@@ -182,6 +196,9 @@
   function start(D) {
     D.faqs = D.faqs || [];
     var idx = new Index(D.faqs);
+    // Suggestion buttons must always lead to a real answer: swap each for the stored question it best matches.
+    D.suggestions = (D.suggestions || []).map(function (q) { var r = idx.search(q)[0]; return r && r.s >= 0.5 ? q : r && r.s >= 0.2 ? r.f.q : null; })
+      .filter(function (q, i, a) { return q && a.indexOf(q) === i; });
     var color = /^#[0-9a-f]{6}$/i.test(D.brand_color || '') ? D.brand_color : '#0e1a2b';
     if (lum(color) > 0.6) color = '#0e1a2b';                // too pale for white text panels: fall back to ink
     var fg = lum(color) > 0.42 ? '#0e1a2b' : '#ffffff';
@@ -270,12 +287,12 @@
       var wantsHuman = /\b(human|real person|speak to|talk to|someone|call me|ring me|contact)\b/.test(low);
       var wantsHours = /\b(open|opening|hours|close|closing)\b/.test(low) && D.hours;
       var wantsDirections = /\b(where|address|directions|find you|located|location|postcode)\b/.test(low) && D.address;
-      if (top && top.s >= 0.32 && !wantsHuman) {
+      if (top && top.s >= 0.5 && !wantsHuman) {
         return reply(function () {
           add(linkify(top.f.a), 'bot');
           if (wantsDirections) actions([{ label: 'Directions in Waze', href: wazeHref() }]);
           if (/\b(book|booking|reserve|availability|appointment)\b/.test(low) && D.booking_url) actions([{ label: 'Book / enquire online', href: D.booking_url }]);
-          var rel = res.slice(1, 4).filter(function (r) { return r.s >= 0.22 && r.s >= top.s * 0.6; }).map(function (r) { return r.f.q; });
+          var rel = res.slice(1, 4).filter(function (r) { return r.s >= 0.3 && r.s >= top.s * 0.6; }).map(function (r) { return r.f.q; });
           if (rel.length) chips(rel.slice(0, 2));
         });
       }
@@ -285,7 +302,7 @@
       return reply(function () {
         add('I\'m not sure about that one, sorry. The team can answer it for you' + (D.phone ? ', or you can call them on ' + linkify(D.phone) : '') + '.', 'bot');
         actions(contactActs());
-        if (top && top.s >= 0.15) { add('Or did you mean one of these?', 'bot'); chips(res.slice(0, 3).map(function (r) { return r.f.q; })); }
+        if (top && top.s >= 0.2) { add('Or did you mean one of these?', 'bot'); chips(res.slice(0, 3).map(function (r) { return r.f.q; })); }
       });
     }
     function ask(q) { q = String(q || '').trim(); if (!q || busy) return; add(esc(q), 'me'); answer(q); }
@@ -299,7 +316,7 @@
     launch.onclick = open; $('.x').onclick = close;
     root.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     form.onsubmit = function (e) { e.preventDefault(); var v = input.value; input.value = ''; ask(v); };
-    window.HiggsChat = { open: open, close: close, ask: function (q) { open(); ask(q); }, data: D };
+    window.HiggsChat = { debug: function (q) { return idx.search(q).slice(0, 3).map(function (r) { return [Math.round(r.s * 100) / 100, r.f.q]; }); }, open: open, close: close, ask: function (q) { open(); ask(q); }, data: D };
     if ((opt.open === '1' || D.open) && !window.matchMedia('(max-width:520px)').matches) open();  // never cover a phone screen uninvited
   }
 
