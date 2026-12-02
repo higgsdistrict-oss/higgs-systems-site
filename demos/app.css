@@ -1,6 +1,7 @@
-:root{--ink:#0e1a2b;--ink2:#1c2b42;--paper:#f7f5f0;--card:#fff;--line:#e4e0d6;--amber:#e8a33d;--teal:#2f8f83;--red:#c2453a;--muted:#5d6878;--r:14px}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+:root{--ink:#0f1b2d;--ink2:#1c2b42;--paper:#f5f3ee;--card:#fff;--line:#e4e0d6;--amber:#e8a33a;--teal:#2f8f83;--red:#c2453a;--muted:#5d6878;--r:14px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+body{margin:0;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
 .demo-flag{background:var(--ink);color:#fff;font-size:12.5px;padding:7px 14px;text-align:center}
 .demo-flag b{color:var(--amber)}.demo-flag a{color:var(--amber)}
 header.bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
@@ -36,3 +37,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 footer.f{max-width:1000px;margin:0 auto;padding:10px 16px 40px;color:var(--muted);font-size:13px}
 @media(min-width:760px){.sheet{align-items:center}.sheet>div{border-radius:18px}}
 .row>div:first-child{flex:1;min-width:0}
+.logo.h{background:var(--amber)!important;color:var(--ink)!important}
+
+.btn.sm{min-height:40px}
+.sheet>div{position:relative}.sheet .x{position:absolute;top:10px;right:10px;float:none;margin:0;width:44px;height:44px}
+.sheet #sheetBody>h2:first-of-type{margin-right:50px}
+.demo-flag a{display:inline-block;padding:12px 6px;margin:-12px 0}
+.demo-flag .home{font-weight:700;color:#fff;text-decoration:none}.demo-flag .home i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--amber);color:var(--ink);font-style:normal;font-weight:800;font-size:11px;margin-right:4px;vertical-align:-3px}
+nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+main a[href^=mailto]{display:inline-block;padding:10px 0}
+.f2{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}

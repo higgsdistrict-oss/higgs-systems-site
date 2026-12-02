@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Book &amp; Remind · working demo · Higgs Systems</title><meta name="robots" content="noindex">
+<title>Book &amp; Remind · working demo · Higgs Systems</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8a33a'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='20' text-anchor='middle' fill='%230f1b2d'%3EH%3C/text%3E%3C/svg%3E"><meta name="theme-color" content="#0f1b2d"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="../app.css"></head><body>
-<div class="demo-flag"><b>Working demo</b> · made-up salon and clients · no real payments or messages are sent · <a href="#" id="reset">reset demo</a></div>
+<div class="demo-flag"><a class="home" href="../"><i>H</i>All demos</a> · <b>Working demo</b> · made-up salon and clients · no real payments or messages are sent · <a href="#" id="reset">reset demo</a></div>
 <header class="bar"><div class="logo">S9</div><h1>Studio Nine <small>Book &amp; Remind by Higgs Systems</small></h1></header>
 <nav class="tabs" id="tabs"><button data-t="book" class="on">1 · Client books</button><button data-t="diary">2 · Your diary</button><button data-t="msgs">3 · Reminders</button><button data-t="wait">4 · Waiting list</button><button data-t="price">Price</button></nav>
 <main id="app"></main>
@@ -14,16 +14,16 @@ const STAFF=['Amy','Josh','Priya'];
 const HOURS=['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
 const DEPOSIT=15;
 const today=new Date();const days=[...Array(6)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i+1);return d});
-const dk=d=>d.toISOString().slice(0,10);const dl=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const dlk=k=>dl(new Date(k+'T12:00:00'));const dl=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const seed=()=>({bookings:[
  {id:1,name:'Hannah W.',svc:'Cut & colour',who:'Amy',day:dk(days[0]),time:'10:00',dep:true},
  {id:2,name:'Marcus T.',svc:'Gents cut',who:'Josh',day:dk(days[0]),time:'11:00',dep:true},
  {id:3,name:'Leah P.',svc:'Restyle',who:'Priya',day:dk(days[0]),time:'16:00',dep:true},
  {id:4,name:'Sophie R.',svc:'Balayage',who:'Amy',day:dk(days[1]),time:'13:00',dep:true},
  {id:5,name:'Dan K.',svc:'Gents cut',who:'Josh',day:dk(days[1]),time:'09:00',dep:true}],
- wait:[{name:'Jess T.',svc:'Restyle',when:'any afternoon',ph:'07700 900123'},{name:'Olivia M.',svc:'Blow-dry',when:'this week',ph:'07700 900456'}],
- msgs:[],next:6,stats:{noshowSaved:0,filled:0}});
-let S=JSON.parse(localStorage.getItem('h_book')||'null')||seed();const save=()=>localStorage.setItem('h_book',JSON.stringify(S));
+ wait:[{name:'Jess T.',svc:'Any',when:'any afternoon',ph:'07700 900123'},{name:'Olivia M.',svc:'Any',when:'this week',ph:'07700 900456'}],
+ msgs:[],next:6,stats:{noshowSaved:0,filled:0},seedDay:dk(today)});
+let S=JSON.parse(localStorage.getItem('h_book')||'null');if(!S||S.seedDay!==dk(today))S=seed();const save=()=>localStorage.setItem('h_book',JSON.stringify(S));
 const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
 function sheet(html){$('#sheetBody').innerHTML='<button class="x" aria-label="Close" onclick="closeSheet()">×</button>'+html;$('#sheet').classList.add('show')}
@@ -49,10 +49,10 @@ if(tab==='book'){const d=dk(days[pick.day]);
  A.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{pick.time=b.dataset.h;render()});
  $('#go').onclick=()=>{const nm=$('#nm').value.trim()||'Demo client';const who=pick.who==='Any'?freeStaff(d,pick.time)[0]:pick.who;
   const b={id:S.next++,name:nm,svc:SERVICES[pick.svc][0],who,day:d,time:pick.time,dep:true};S.bookings.push(b);
-  msg(nm,'Confirmation',`Hi ${nm.split(' ')[0]}, you're booked for ${b.svc} with ${who} on ${dl(days[pick.day])} at ${b.time}. Deposit £${DEPOSIT} received. Reply C to cancel. – Studio Nine`);
-  msg(nm,'Reminder (scheduled)',`Reminder: ${b.svc} tomorrow at ${b.time} with ${who}. See you soon! Need to move it? Tap the link.`);
-  save();pick.time=null;sheet(`<h2>Booked ✓</h2><p><b>${esc(nm)}</b> · ${b.svc} with ${who}<br>${dl(days[pick.day])} at ${b.time}</p><div class="phone"><div class="bubble">Confirmation text sent now</div><div class="bubble">Reminder queued for the day before</div></div><p class="muted">Now open <b>2 · Your diary</b> to see it appear for the team.</p>`)}}
-if(tab==='diary'){A.innerHTML=days.slice(0,3).map(x=>{const d=dk(x);const bs=S.bookings.filter(b=>b.day===d).sort((a,b)=>a.time.localeCompare(b.time));
+  msg(nm,'Confirmation',`Hi ${nm.split(' ')[0]}, you're booked for ${b.svc} with ${who} on ${dlk(b.day)} at ${b.time}. Deposit £${DEPOSIT} received. Reply C to cancel. – Studio Nine`);
+  msg(nm,'Reminder (scheduled)',`Reminder: ${b.svc} tomorrow (${dlk(b.day)}) at ${b.time} with ${who}. See you soon! Need to move it? Tap the link.`);
+  save();pick.time=null;sheet(`<h2>Booked ✓</h2><p><b>${esc(nm)}</b> · ${b.svc} with ${who}<br>${dlk(b.day)} at ${b.time}</p><div class="phone"><div class="bubble">Confirmation text sent now</div><div class="bubble">Reminder queued for the day before</div></div><p class="muted">Now open <b>2 · Your diary</b> to see it appear for the team.</p>`)}}
+if(tab==='diary'){A.innerHTML=days.map(x=>{const d=dk(x);const bs=S.bookings.filter(b=>b.day===d).sort((a,b)=>a.time.localeCompare(b.time));
  return `<div class="card"><h2>${dl(x)} <span class="pill">${bs.length} booked</span></h2>${bs.length?bs.map(b=>`<div class="row"><div><b>${b.time}</b> · ${esc(b.name)}<br><span class="muted">${b.svc} · ${b.who}</span></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none"><span class="pill ok">Deposit paid</span><button class="btn ghost sm" data-c="${b.id}">Client cancels</button></div></div>`).join(''):'<p class="muted">Nothing booked yet.</p>'}</div>`}).join('')+
  `<div class="card grid g3"><div><div class="big">${S.bookings.length}</div><span class="muted">bookings this week</span></div><div><div class="big">£${S.bookings.length*DEPOSIT}</div><span class="muted">deposits held</span></div><div><div class="big">${S.stats.filled}</div><span class="muted">gaps refilled from waiting list</span></div></div>`;
  A.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cancel(+b.dataset.c))}
@@ -63,13 +63,13 @@ if(tab==='wait'){A.innerHTML=`<div class="card"><h2>Waiting list</h2><p class="m
  $('#wa').onclick=()=>{const n=$('#wn').value.trim();if(!n)return;S.wait.push({name:n,svc:'Any',when:'any time'});save();render()}}
 if(tab==='price'){A.innerHTML=priceCard()}}
 function cancel(id){const b=S.bookings.find(x=>x.id===id);S.bookings=S.bookings.filter(x=>x.id!==id);
- msg(b.name,'Cancellation',`No problem ${b.name.split(' ')[0]}, your ${b.time} is cancelled. Deposit kept per our 24h policy.`);
- const w=S.wait.shift();let extra='';if(w){S.bookings.push({...b,id:S.next++,name:w.name});S.stats.filled++;
-  msg(w.name,'Waiting-list offer',`Good news ${w.name.split(' ')[0]}! A ${b.time} slot with ${b.who} just opened on ${b.day}. Tap to take it.`);
-  msg(w.name,'Confirmation',`${w.name.split(' ')[0]} took the slot. Booked ✓`);extra=`<p><b>${esc(w.name)}</b> from the waiting list was offered the slot and took it. The diary never had a gap.</p>`}
+ msg(b.name,'Cancellation',`No problem ${b.name.split(' ')[0]}, your ${b.time} on ${dlk(b.day)} is cancelled. Deposit kept per our 24h policy.`);
+ const wi=S.wait.findIndex(w=>(w.svc==='Any'||w.svc===b.svc)&&(!/afternoon/.test(w.when)||b.time>='12:00'));const w=wi>=0?S.wait.splice(wi,1)[0]:null;let extra='';if(w){S.bookings.push({...b,id:S.next++,name:w.name});S.stats.filled++;
+  msg(w.name,'Waiting-list offer',`Good news ${w.name.split(' ')[0]}! A ${b.time} slot with ${b.who} just opened on ${dlk(b.day)}. Tap to take it.`);
+  msg(w.name,'Confirmation',`Thanks ${w.name.split(' ')[0]}, you're booked for ${b.svc} with ${b.who} on ${dlk(b.day)} at ${b.time}. – Studio Nine`);extra=`<p><b>${esc(w.name)}</b> from the waiting list was offered the slot and took it. The diary never had a gap.</p>`}
  save();render();sheet(`<h2>${esc(b.name)} cancelled</h2>${extra||'<p>Slot is open for online booking again.</p>'}<p class="muted">See <b>3 · Reminders</b> for the messages sent.</p>`)}
 function priceCard(){return `<div class="price"><h2 style="margin:0 0 6px">Book &amp; Remind for your salon</h2><p style="margin:0">Online booking, deposits, automatic reminders, waiting list, staff diary. Unlimited staff.</p>
- <p style="font-size:22px;margin:12px 0 4px"><b>£295</b> setup + <b>£59</b>/month</p><p style="margin:0">Founding offer (first 5 clients): <b>£147.50</b> setup, in return for honest feedback. No contract, cancel any time. Annual: 2 months free.</p></div>
+ <p style="font-size:22px;margin:12px 0 4px"><b>£295</b> setup + <b>£59</b>/month</p><p style="margin:0">Founding offer (first 5 clients): <b>£145</b> setup, in return for honest feedback. No contract, cancel any time. Annual: 2 months free.</p></div>
  <div class="card" style="margin-top:14px"><h2>How it works</h2><div class="row">1. 15-minute chat or our online interview</div><div class="row">2. Your own working version, with your services and staff, within 72 hours. Free to try.</div><div class="row">3. Only pay if you want to keep it.</div>
  <p><a class="btn amber" href="mailto:higgsdistrict@gmail.com?subject=Book%20%26%20Remind%20for%20my%20salon">Get my free version</a> <a class="btn ghost" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html">Online interview</a></p></div>`}
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};render();

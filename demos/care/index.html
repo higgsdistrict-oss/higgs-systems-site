@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Shift &amp; Notes · working demo · Higgs Systems</title><meta name="robots" content="noindex">
+<title>Shift &amp; Notes · working demo · Higgs Systems</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8a33a'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='20' text-anchor='middle' fill='%230f1b2d'%3EH%3C/text%3E%3C/svg%3E"><meta name="theme-color" content="#0f1b2d"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="../app.css"></head><body>
-<div class="demo-flag"><b>Working demo</b> · made-up home, staff and residents (no real people) · <a href="#" id="reset">reset demo</a></div>
+<div class="demo-flag"><a class="home" href="../"><i>H</i>All demos</a> · <b>Working demo</b> · made-up home, staff and residents (no real people) · <a href="#" id="reset">reset demo</a></div>
 <header class="bar"><div class="logo">OL</div><h1>Oak Lodge <small>Shift &amp; Notes by Higgs Systems</small></h1></header>
 <nav class="tabs" id="tabs"><button data-t="rota" class="on">Rota</button><button data-t="sick">Sick call</button><button data-t="notes">Daily notes</button><button data-t="train">Training</button><button data-t="audit">Audit trail</button><button data-t="price">Price</button></nav>
 <main id="app"></main>
@@ -13,27 +13,28 @@ const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];const SH={E:['Early','07:
 const NEED={E:3,L:3,N:2};const MAXH=48;
 const iso=d=>d.toISOString().slice(0,10);const now=new Date();const addD=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return iso(d)};
 const seed=()=>({staff:[
- {n:'Priya R.',role:'Senior carer',contract:36,train:{'Moving & handling':addD(200),'Medication':addD(120),'First aid':addD(300),'Safeguarding':addD(250)}},
+ {n:'Priya R.',role:'Senior carer',contract:40,train:{'Moving & handling':addD(200),'Medication':addD(120),'First aid':addD(300),'Safeguarding':addD(250)}},
  {n:'Sam K.',role:'Carer',contract:40,train:{'Moving & handling':addD(90),'Medication':addD(-5),'First aid':addD(60),'Safeguarding':addD(180)}},
- {n:'Dan M.',role:'Carer',contract:30,train:{'Moving & handling':addD(40),'Medication':addD(150),'First aid':addD(-12),'Safeguarding':addD(200)}},
- {n:'Grace O.',role:'Carer',contract:24,train:{'Moving & handling':addD(310),'Medication':addD(14),'First aid':addD(220),'Safeguarding':addD(19)}},
+ {n:'Dan M.',role:'Carer',contract:32,train:{'Moving & handling':addD(40),'Medication':addD(150),'First aid':addD(-12),'Safeguarding':addD(200)}},
+ {n:'Grace O.',role:'Carer',contract:32,train:{'Moving & handling':addD(310),'Medication':addD(14),'First aid':addD(220),'Safeguarding':addD(19)}},
  {n:'Tom B.',role:'Night carer',contract:40,train:{'Moving & handling':addD(160),'Medication':addD(170),'First aid':addD(90),'Safeguarding':addD(130)}},
- {n:'Ayesha N.',role:'Senior carer',contract:37.5,train:{'Moving & handling':addD(75),'Medication':addD(210),'First aid':addD(100),'Safeguarding':addD(26)}},
- {n:'Lewis C.',role:'Carer',contract:20,train:{'Moving & handling':addD(280),'Medication':addD(65),'First aid':addD(140),'Safeguarding':addD(95)}},
+ {n:'Ayesha N.',role:'Senior carer',contract:40,train:{'Moving & handling':addD(75),'Medication':addD(210),'First aid':addD(100),'Safeguarding':addD(26)}},
+ {n:'Lewis C.',role:'Carer',contract:24,train:{'Moving & handling':addD(280),'Medication':addD(65),'First aid':addD(140),'Safeguarding':addD(95)}},
  {n:'Ella J.',role:'Carer',contract:32,train:{'Moving & handling':addD(130),'Medication':addD(95),'First aid':addD(45),'Safeguarding':addD(160)}},
  {n:'Kofi A.',role:'Carer',contract:32,train:{'Moving & handling':addD(-3),'Medication':addD(80),'First aid':addD(150),'Safeguarding':addD(110)}},
- {n:'Rosa V.',role:'Senior carer',contract:36,train:{'Moving & handling':addD(220),'Medication':addD(190),'First aid':addD(70),'Safeguarding':addD(135)}},
+ {n:'Rosa V.',role:'Senior carer',contract:40,train:{'Moving & handling':addD(220),'Medication':addD(190),'First aid':addD(70),'Safeguarding':addD(135)}},
  {n:'Ben S.',role:'Night carer',contract:30,train:{'Moving & handling':addD(100),'Medication':addD(115),'First aid':addD(205),'Safeguarding':addD(85)}},
+ {n:'Joe P.',role:'Night carer',contract:30,train:{'Moving & handling':addD(170),'Medication':addD(140),'First aid':addD(260),'Safeguarding':addD(205)}},
  {n:'Mia H.',role:'Night carer',contract:30,train:{'Moving & handling':addD(55),'Medication':addD(185),'First aid':addD(33),'Safeguarding':addD(240)}}],
  rota:null,
  residents:['Room 1 · Mr A.','Room 2 · Mrs B.','Room 3 · Mrs C.','Room 4 · Mr D.','Room 5 · Mrs E.'],
  notes:[{t:'07:40',who:'Priya R.',res:'Room 2 · Mrs B.',cat:'Personal care',txt:'Assisted with wash and dressing. In good spirits.',flag:false},{t:'08:15',who:'Sam K.',res:'Room 4 · Mr D.',cat:'Nutrition',txt:'Ate half of breakfast, 200ml fluids. Encourage fluids.',flag:true}],
- audit:[{t:'Mon 06:02',who:'System',txt:'Rota for this week published to all staff'}],cover:null});
+ audit:[{t:'Mon 06:02',who:'System',txt:'Rota for this week published to all staff'}],cover:null,seedDay:iso(now)});
 function buildRota(st){const r={},cnt={};st.staff.forEach(x=>cnt[x.n]=0);const day=st.staff.filter(x=>!/Night/.test(x.role)).map(x=>x.n),night=st.staff.filter(x=>/Night/.test(x.role)).map(x=>x.n);
  const skip={'Fri|L':1,'Sun|E':1};DAYS.forEach((d,i)=>{r[d]={E:[],L:[],N:[]};['E','L','N'].forEach(k=>{const pool=k==='N'?night:day;const need=NEED[k]-(skip[d+'|'+k]||0);
-  for(let j=0;j<need;j++){const c=pool.map((n,o)=>pool[(o+i*3+j)%pool.length]).filter(n=>cnt[n]<(k==='N'?5:5)&&!Object.values(r[d]).some(v=>v.includes(n))).sort((a,b)=>cnt[a]-cnt[b])[0];if(c){r[d][k].push(c);cnt[c]++}}})});return r}
+  const ct=n=>st.staff.find(x=>x.n===n).contract;for(let j=0;j<need;j++){const c=pool.map((n,o)=>pool[(o+i*3+j)%pool.length]).filter(n=>cnt[n]+SH[k][2]<=Math.min(MAXH,ct(n)+8)&&!Object.values(r[d]).some(v=>v.includes(n))).sort((a,b)=>cnt[a]/ct(a)-cnt[b]/ct(b))[0];if(c){r[d][k].push(c);cnt[c]+=SH[k][2]}}})});return r}
 function fresh(){const st=seed();st.rota=buildRota(st);return st}
-let S=JSON.parse(localStorage.getItem('h_care2')||'null')||fresh();const save=()=>localStorage.setItem('h_care2',JSON.stringify(S));
+let S=JSON.parse(localStorage.getItem('h_care2')||'null');if(!S||S.seedDay!==iso(now))S=fresh();const save=()=>localStorage.setItem('h_care2',JSON.stringify(S));
 const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const stamp=()=>new Date().toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'});
 function log(who,txt){S.audit.unshift({t:stamp(),who,txt});}
@@ -72,11 +73,11 @@ if(tab==='train'){const ks=Object.keys(S.staff[0].train);const soon=iso(new Date
  ${S.staff.map(s=>`<tr><td><b>${esc(s.n)}</b></td>${ks.map(k=>{const v=s.train[k];const c=v<iso(now)?'bad':v<soon?'warn':'ok';return `<td><span class="pill ${c}">${new Date(v).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'})}</span></td>`}).join('')}</tr>`).join('')}</table></div></div>`}
 if(tab==='audit'){A.innerHTML=`<div class="card"><h2>Audit trail</h2><p class="muted" style="margin-top:-4px">Every change, who made it and when. Ready to show an inspector.</p>${S.audit.map(a=>`<div class="row"><span>${esc(a.txt)}</span><span class="muted" style="white-space:nowrap">${a.t} · ${esc(a.who)}</span></div>`).join('')}</div>`}
 if(tab==='price'){A.innerHTML=`<div class="price"><h2 style="margin:0 0 6px">Shift &amp; Notes for your home</h2><p style="margin:0">Rota with sick-cover finder, hours and training rules, daily notes and handover, incidents, training matrix, audit trail. Unlimited staff, one flat price.</p>
- <p style="font-size:22px;margin:12px 0 4px"><b>£795</b> setup + <b>£129</b>/month per home</p><p style="margin:0">Founding offer (first 5 homes): <b>£397.50</b> setup for honest feedback. Changes included as your forms or the rules change. Annual: 2 months free.</p></div>
+ <p style="font-size:22px;margin:12px 0 4px"><b>£795</b> setup + <b>£129</b>/month per home</p><p style="margin:0">Founding offer (first 5 homes): <b>£395</b> setup for honest feedback. Changes included as your forms or the rules change. Annual: 2 months free.</p></div>
  <div class="card" style="margin-top:14px"><h2>How it works</h2><div class="row">1. A short call or our online interview about your shifts and forms</div><div class="row">2. Your own working version within 72 hours, free to try</div><div class="row">3. Only pay if you want to keep it. Data processing agreement included, data hosted in the UK.</div>
  <p><a class="btn amber" href="mailto:higgsdistrict@gmail.com?subject=Shift%20%26%20Notes%20for%20our%20home">Get our free version</a> <a class="btn ghost" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html">Online interview</a></p></div>`}}
 function findCover(d,k,sick){const on=S.rota[d][k];
- const c=S.staff.filter(s=>s.n!==sick&&!on.includes(s.n)).map(s=>{const why=[];if(onDay(s.n,d))why.push('already working that day');const h=hours(s.n)+SH[k][2];if(h>MAXH)why.push(`would hit ${h}h (limit ${MAXH})`);const ex=expired(s.n);if(ex.length)why.push(ex.join(', ')+' expired');return {s,why,h}})
+ const c=S.staff.filter(s=>s.n!==sick&&!on.includes(s.n)&&(k==='N')===/Night/.test(s.role)).map(s=>{const why=[];if(onDay(s.n,d))why.push('already working that day');const h=hours(s.n)+SH[k][2];if(h>MAXH)why.push(`would hit ${h}h (limit ${MAXH})`);const ex=expired(s.n);if(ex.length)why.push(ex.join(', ')+' expired');return {s,why,h}})
   .sort((a,b)=>a.why.length-b.why.length||a.h-b.h);
  sheet(`<h2>Cover for ${d} · ${SH[k][0]}</h2><p class="muted">Checked ${c.length} staff in under a second.</p>${c.map(x=>`<div class="row"><div><b>${esc(x.s.n)}</b> <span class="muted">· ${x.h}h if they take it</span>${x.why.length?`<br><span style="font-size:13px;color:var(--red)">${x.why.join(' · ')}</span>`:''}</div>${x.why.length?'<span class="pill bad">Blocked</span>':`<button class="btn sm amber" data-take="${esc(x.s.n)}">Offer shift</button>`}</div>`).join('')}`);
  document.querySelectorAll('[data-take]').forEach(b=>b.onclick=()=>{const n=b.dataset.take;S.rota[d][k].push(n);log('System',`${d} ${SH[k][0]} offered to ${n} by text; ${n} accepted`);save();closeSheet();tab='rota';
