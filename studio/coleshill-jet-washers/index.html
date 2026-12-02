@@ -10,7 +10,7 @@
 body{overflow-x:clip;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}::selection{background:var(--ac);color:var(--bg)}
 .ribbon{background:#0f1b2d;color:#f5f3ee;font-size:13px;line-height:1.4;text-align:center;padding:9px 16px}
-.ribbon b,.ribbon a{color:#e8a33a;font-weight:700;text-underline-offset:3px}.ribbon a{display:inline-block;padding:12px 4px;margin:-12px 0}
+.ribbon b,.ribbon a{color:#e8a33a;font-weight:700;text-underline-offset:3px}.ribbon a{display:inline-block;padding:13px 4px;margin:-13px 0;min-height:44px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:12px;height:64px}
@@ -91,7 +91,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 <button class="btn main" type="submit">Send by text</button>
 <p class="fine">This opens your messages app with the details filled in. Nothing is stored on this website.</p>
 <div class="alts"><span>Rather talk?</span><a class="btn alt" href="tel:07715316264">Call 07715 316264</a><a class="btn alt" href="mailto:CJW_Ltd@outlook.com?subject=Enquiry%20from%20your%20website">Email us</a></div></form>
-<script>document.getElementById('q').onsubmit=function(ev){ev.preventDefault();var f=new FormData(this),t='Hi Coleshill Jet Washers, '+(f.get('n')||'')+' here. '+(f.get('s')?'I need: '+f.get('s')+'. ':'')+(f.get('p')?'Area: '+f.get('p')+'. ':'')+(f.get('d')||'');
+<script>document.getElementById('q').onsubmit=function(ev){ev.preventDefault();var f=new FormData(this),t='Hi '+"Coleshill Jet Washers"+', '+(f.get('n')||'')+' here. '+(f.get('s')?'I need: '+f.get('s')+'. ':'')+(f.get('p')?'Area: '+f.get('p')+'. ':'')+(f.get('d')||'');
 location.href="sms:+447715316264?&body="+encodeURIComponent(t);};</script></div></div></section>
 </main>
 <footer><div class="wrap">© Coleshill Jet Washers · Coleshill · Preview by Higgs Studio</div></footer>
