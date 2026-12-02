@@ -6,7 +6,7 @@
 <header class="bar"><div class="logo">OL</div><h1>Oak Lodge <small>Shift &amp; Notes by Higgs Systems</small></h1></header>
 <nav class="tabs" id="tabs"><button data-t="rota" class="on">Rota</button><button data-t="sick">Sick call</button><button data-t="notes">Daily notes</button><button data-t="train">Training</button><button data-t="audit">Audit trail</button><button data-t="price">Price</button></nav>
 <main id="app"></main>
-<footer class="f">Your version: your shift patterns, staff, residents and forms. Role-based logins, encrypted, UK-hosted, audit trail for inspections.</footer>
+<footer class="f">Your version: your shift patterns, staff, residents and forms. Role-based logins and an audit trail for inspections.</footer>
 <div class="sheet" id="sheet"><div id="sheetBody"></div></div><div class="toast" id="toast"></div>
 <script>
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];const SH={E:['Early','07:00–15:00',8],L:['Late','14:00–22:00',8],N:['Night','21:30–07:30',10]};
@@ -74,8 +74,8 @@ if(tab==='train'){const ks=Object.keys(S.staff[0].train);const soon=iso(new Date
 if(tab==='audit'){A.innerHTML=`<div class="card"><h2>Audit trail</h2><p class="muted" style="margin-top:-4px">Every change, who made it and when. Ready to show an inspector.</p>${S.audit.map(a=>`<div class="row"><span>${esc(a.txt)}</span><span class="muted" style="white-space:nowrap">${a.t} · ${esc(a.who)}</span></div>`).join('')}</div>`}
 if(tab==='price'){A.innerHTML=`<div class="price"><h2 style="margin:0 0 6px">Shift &amp; Notes for your home</h2><p style="margin:0">Rota with sick-cover finder, hours and training rules, daily notes and handover, incidents, training matrix, audit trail. Unlimited staff, one flat price.</p>
  <p style="font-size:22px;margin:12px 0 4px"><b>£795</b> setup + <b>£129</b>/month per home</p><p style="margin:0">Founding offer (first 5 homes): <b>£395</b> setup for honest feedback. Changes included as your forms or the rules change. Annual: 2 months free.</p></div>
- <div class="card" style="margin-top:14px"><h2>How it works</h2><div class="row">1. A short call or our online interview about your shifts and forms</div><div class="row">2. Your own working version within 72 hours, free to try</div><div class="row">3. Only pay if you want to keep it. Data processing agreement included, data hosted in the UK.</div>
- <p><a class="btn amber" href="mailto:higgsdistrict@gmail.com?subject=Shift%20%26%20Notes%20for%20our%20home">Get our free version</a> <a class="btn ghost" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html">Online interview</a></p></div>`}}
+ <div class="card" style="margin-top:14px"><h2>How it works</h2><div class="row">1. A short call or our online interview about your shifts and forms</div><div class="row">2. Your own working version within 72 hours, free to try</div><div class="row">3. Only pay if you want to keep it. Data processing agreement included.</div>
+ <p><a class="btn amber" href="mailto:higgs.district@gmail.com?subject=Shift%20%26%20Notes%20for%20our%20home">Get our free version</a> <a class="btn ghost" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html">Online interview</a></p></div>`}}
 function findCover(d,k,sick){const on=S.rota[d][k];const off=((S.sick||{})[d+'|'+k]||[]);
  const c=S.staff.filter(s=>s.n!==sick&&!off.includes(s.n)&&!on.includes(s.n)&&(k==='N')===/Night/.test(s.role)).map(s=>{const why=[];if(onDay(s.n,d))why.push('already working that day');const h=hours(s.n)+SH[k][2];if(h>MAXH)why.push(`would hit ${h}h (limit ${MAXH})`);const ex=expired(s.n);if(ex.length)why.push(ex.join(', ')+' expired');return {s,why,h}})
   .sort((a,b)=>a.why.length-b.why.length||a.h-b.h);
