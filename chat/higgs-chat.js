@@ -27,7 +27,6 @@
     ['park', 'parking', 'car', 'cars', 'carpark'],
     ['where', 'location', 'located', 'address', 'directions', 'find', 'postcode', 'map'],
     ['contact', 'phone', 'call', 'email', 'telephone', 'number', 'ring', 'speak', 'talk', 'human', 'person', 'someone', 'staff'],
-    ['allowed', 'allow', 'welcome', 'permitted', 'bring'],
     ['dog', 'dogs', 'pet', 'pets', 'puppy', 'puppies', 'animal', 'animals'],
     ['cat', 'cats', 'kitten', 'kittens'],
     ['child', 'children', 'kid', 'kids', 'family', 'families', 'baby', 'babies', 'toddler', 'toddlers', 'age', 'ages', 'old'],
@@ -67,7 +66,7 @@
     return CANON[s] || s;
   }
   // Everyday phrasings that are made only of stop words, rewritten to the word they mean.
-  var PHRASES = [[/\b(what )?times?\b(?=[^?]*\bcheck ?(in|out)\b)/g, ' '], [/\bcheck ?(in|out)\b( times?)?/g, ' checkin '], [/\bhow much\b/g, ' price '], [/\bwhat time\b(?![^?]*\b(check|arriv|leav|depart|collect|drop))/g, ' open '], [/\bwhen (are|do) you\b/g, ' open '], [/\bhow long\b/g, ' long '],
+  var PHRASES = [[/\bhow much\b/g, ' price '], [/\bwhat time\b/g, ' open '], [/\bwhen (are|do) you\b/g, ' open '], [/\bhow long\b/g, ' long '],
     [/\bhow (do|can) i (get|find)\b/g, ' where '], [/\bget in touch\b/g, ' contact '], [/\b\d+ ?(years?|yrs?) ?olds?\b/g, ' child '], [/\bno ?shows?\b/g, ' cancel ']];
   function tokens(t) {
     t = ' ' + String(t || '').toLowerCase() + ' ';
@@ -147,7 +146,7 @@
   }
 
   /* ---------- styles ---------- */
-  var CSS = function (c, fg, side, ac) {
+  var CSS = function (c, fg, side) {
     return '' +
     ':host{all:initial}' +
     '*{box-sizing:border-box;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
@@ -175,7 +174,6 @@
     '.chips{display:flex;flex-wrap:wrap;gap:7px;align-self:flex-start;max-width:100%;animation:in .3s}' +
     '.chip{border:1.5px solid ' + c + ';color:#14202f;background:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600;cursor:pointer;line-height:1.2;text-align:left;min-height:36px}' +
     '.chip:hover{background:' + c + ';color:' + fg + '}' +
-    '.form .act{justify-content:center}.chip{min-height:44px!important}.act{min-height:44px!important}.x{width:44px!important;height:44px!important}' +
     '.acts{display:flex;flex-wrap:wrap;gap:7px;align-self:flex-start}' +
     '.act{display:inline-flex;align-items:center;gap:6px;background:' + c + ';color:' + fg + ';border-radius:12px;padding:9px 13px;font-size:14px;font-weight:650;text-decoration:none;border:0;cursor:pointer;min-height:40px}' +
     '.act.alt{background:#fff;color:#14202f;border:1.5px solid #d9dee5}' +
@@ -186,9 +184,7 @@
     '.ft input{flex:1;min-width:0;border:1.5px solid #d9dee5;border-radius:999px;padding:0 16px;height:46px;font-size:16px;color:#14202f;background:#fbfcfd}' +
     '.ft input:focus{outline:0;border-color:' + c + '}' +
     '.send{width:46px;height:46px;border-radius:50%;border:0;background:' + c + ';color:' + fg + ';display:grid;place-items:center;cursor:pointer;flex:none}.send svg{width:20px;height:20px}' +
-    '.pw{text-align:center;font-size:11px;color:#8a94a3;padding:0 0 8px;background:#fff;flex:none}.pw a{color:inherit;text-decoration:none;font-weight:600}' +
-    '.pw i{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:4px;background:#0e1a2b;color:#e8a33d;font:800 9px/1 ui-sans-serif,system-ui,sans-serif;font-style:normal;vertical-align:-2px;margin:0 3px 0 2px}' +
-    (ac ? '.av{background:' + ac + '!important;color:#0e1a2b;border-radius:11px}' : '') +
+    '.pw{text-align:center;font-size:11px;color:#8a94a3;padding:0 0 8px;background:#fff;flex:none}.pw a{color:inherit}' +
     '@media (max-width:520px){.panel{left:0;right:0;bottom:0;top:0;width:auto;height:auto;border-radius:0;padding-top:env(safe-area-inset-top)}.hd{padding-top:12px}}' +
     '@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}';
   };
@@ -212,8 +208,7 @@
     var host = document.createElement('div'); host.id = 'higgs-chat';
     document.body.appendChild(host);
     var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
-    var accent = /^#[0-9a-f]{6}$/i.test(D.accent || '') ? D.accent : '';
-    root.innerHTML = '<style>' + CSS(color, fg, side, accent) + '</style>' +
+    root.innerHTML = '<style>' + CSS(color, fg, side) + '</style>' +
       '<button class="launch" part="launcher" aria-label="Open chat">' + ICON_CHAT + '<span>' + esc(D.launcher || 'Questions? Ask us') + '</span></button>' +
       '<section class="panel closed" role="dialog" aria-label="Chat with ' + esc(name) + '" aria-hidden="true">' +
       '<div class="hd"><button class="x" aria-label="Close chat">' + ICON_X + '</button>' +
@@ -222,7 +217,7 @@
       (D.demo ? '<div class="demo"><b>Demo, not official.</b> ' + esc(D.demo_note || 'A preview built from public information on this business\'s website. Answers may be out of date.') + '</div>' : '') +
       '<div class="log" aria-live="polite"></div>' +
       '<form class="ft" autocomplete="off"><input type="text" placeholder="Type your question…" aria-label="Your question" maxlength="300"><button class="send" aria-label="Send">' + ICON_SEND + '</button></form>' +
-      '<div class="pw">Powered by <a href="https://higgsdistrict-oss.github.io/higgs-systems-site/chat/" target="_blank" rel="noopener"><i>H</i>Higgs Chat</a></div>' +
+      '<div class="pw">Powered by <a href="https://higgsdistrict-oss.github.io/higgs-systems-site/chat/" target="_blank" rel="noopener">Higgs Chat</a></div>' +
       '</section>';
     var $ = function (s) { return root.querySelector(s); };
     var launch = $('.launch'), panel = $('.panel'), log = $('.log'), form = $('.ft'), input = $('.ft input');
@@ -257,7 +252,6 @@
       return a;
     }
     function enquiry() {
-      if (root.querySelector('.log .form')) { root.querySelector('.log .form input').focus(); return; }
       var f = document.createElement('form'); f.className = 'form';
       f.innerHTML = '<b>Leave a message for ' + esc(name) + '</b>' +
         '<input name="n" placeholder="Your name" required maxlength="80" autocomplete="name">' +
