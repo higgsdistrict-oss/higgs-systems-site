@@ -48,7 +48,7 @@ section{padding:72px 0;scroll-margin-top:64px}section.alt{background:#fff;border
 /* pricing */
 .price{display:flex;flex-direction:column}.price .amt{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px}.price .amt small{font-size:15px;font-weight:600;color:var(--muted)}
 .price ul{padding-left:18px;color:var(--muted);margin:14px 0 22px;flex:1}.price.best{border:2px solid var(--ink);position:relative}
-.price.best:before{content:"Most popular";position:absolute;top:-12px;left:22px;background:var(--amber);font-size:12px;font-weight:750;padding:3px 10px;border-radius:99px}
+.price.best:before{content:attr(data-badge);position:absolute;top:-12px;left:22px;background:var(--amber);font-size:12px;font-weight:750;padding:3px 10px;border-radius:99px}
 .note{font-size:14px;color:var(--muted);margin-top:18px}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
 summary{font-weight:650;cursor:pointer;list-style:none;min-height:24px}summary::-webkit-details-marker{display:none}
