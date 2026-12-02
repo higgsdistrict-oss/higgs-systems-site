@@ -113,6 +113,8 @@
         var sc = qmax ? (s / qmax) * (0.55 + 0.45 * cover) * (0.6 + 0.4 * prec) : 0;
         // One common word matched on a question that's really about something else: suggest it, don't answer it.
         if (known === 1 && prec < 0.99 && q.some(function (t) { return df[t] >= 3; })) sc = Math.min(sc, 0.45);
+        // One word asked ("how much is it" -> price) but the stored question is mostly about something else (VAT, bar tab).
+        if (q.length === 1 && q[0] === 'price' && prec < 0.5) sc = Math.min(sc, 0.45);
         // "Do you sell cars?": only a generic verb matched and the thing asked about is unknown. Don't answer about boxes.
         if (q.length > known && q.every(function (t) { return !df[t] || GENERIC[t]; })) sc = Math.min(sc, 0.3);
         return { f: d.f, s: sc };
