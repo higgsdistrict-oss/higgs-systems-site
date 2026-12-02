@@ -16,21 +16,22 @@
   /* ---------- text helpers ---------- */
   var STOP = ('a an and are as at be been but by can could do does did for from get got have has had how i if in into is it its ' +
     'me my of on or our please should shall anything something offer offers provide provides supply so than that the their them then there these they this to too us was we were what when where which ' +
-    'who why will with would you your yours im ive id hi hello hey any some just about tell know need want like there whats much many').split(' ');
+    'who why will with would you your yours im ive hi hello hey any some just about tell know need want like there whats much many').split(' ');
   var STOPSET = {}; STOP.forEach(function (w) { STOPSET[w] = 1; });
   // Words that mean the same thing to a customer. First word is the canonical form.
   var SYN = [
-    ['price', 'cost', 'costs', 'fee', 'fees', 'charge', 'charges', 'rate', 'rates', 'expensive', 'cheap', 'tariff', 'quote', 'pricing', 'prices'],
+    ['price', 'cost', 'costs', 'rate', 'rates', 'expensive', 'cheap', 'tariff', 'quote', 'pricing', 'prices'],  // not fee/charge: corkage fee, EV charging
     ['open', 'opening', 'hours', 'close', 'closing', 'closed', 'times', 'time', 'today', 'tomorrow', 'weekend'],
     ['book', 'booking', 'bookings', 'reserve', 'reservation', 'appointment', 'appointments', 'availability', 'available', 'slot', 'slots', 'date', 'dates'],
     ['cancel', 'cancellation', 'cancellations', 'refund', 'refunds', 'reschedule', 'change', 'amend', 'postpone'],
-    ['park', 'parking', 'car', 'cars', 'carpark'],
+    ['park', 'parking', 'carpark'],
     ['where', 'location', 'located', 'address', 'directions', 'find', 'postcode', 'map'],
     ['contact', 'phone', 'call', 'email', 'telephone', 'number', 'ring', 'speak', 'talk', 'human', 'person', 'someone', 'staff'],
+    ['allowed', 'allow', 'welcome', 'permitted'],
     ['dog', 'dogs', 'pet', 'pets', 'puppy', 'puppies', 'animal', 'animals'],
     ['cat', 'cats', 'kitten', 'kittens'],
     ['child', 'children', 'kid', 'kids', 'family', 'families', 'baby', 'babies', 'toddler', 'toddlers', 'age', 'ages', 'old'],
-    ['disabled', 'disability', 'accessible', 'accessibility', 'wheelchair', 'access', 'mobility', 'step', 'steps'],
+    ['disabled', 'disability', 'accessible', 'accessibility', 'wheelchair', 'mobility', 'step', 'steps'],
     ['deposit', 'deposits', 'upfront', 'advance'],
     ['food', 'eat', 'eating', 'catering', 'caterer', 'caterers', 'menu', 'cafe', 'restaurant', 'meal', 'meals', 'buffet'],
     ['drink', 'drinks', 'bar', 'alcohol', 'wine', 'corkage'],
@@ -41,7 +42,7 @@
     ['wedding', 'weddings', 'ceremony', 'reception', 'marry', 'married'],
     ['guest', 'guests', 'capacity', 'people', 'numbers', 'group', 'groups', 'player', 'players', 'team', 'hold', 'fit', 'accommodate', 'seat', 'seats', 'max', 'maximum'],
     ['party', 'parties', 'birthday', 'birthdays', 'celebration'],
-    ['stay', 'overnight', 'checkin', 'checkout'],
+    ['stay', 'overnight'],
     ['arrive', 'arrival', 'arriving'],
     ['lesson', 'lessons', 'driving', 'instructor', 'test', 'tests', 'learner', 'learners'],
     ['voucher', 'vouchers', 'gift', 'gifts'],
@@ -51,8 +52,9 @@
     ['move', 'moving', 'removal', 'removals', 'van'],
     ['packing', 'pack', 'boxes', 'box', 'wrapping', 'unpacking'],
     ['storage', 'store', 'unit', 'units', 'container', 'containers', 'locker'],
-    ['physio', 'physiotherapy', 'physiotherapist', 'treatment', 'treatments', 'session', 'sessions', 'massage', 'injury', 'pain']
+    ['physio', 'physiotherapy', 'physiotherapist', 'treatment', 'treatments', 'session', 'sessions', 'massage', 'injury', 'pain']  // not session: play sessions
   ];
+  var GENERIC = { bring: 1, sell: 1, buy: 1, offer: 1, hire: 1, provide: 1, available: 1, book: 1, get: 1, have: 1, do: 1 };
   var CANON = {};
   SYN.forEach(function (g) { g.forEach(function (w) { if (!CANON[w]) CANON[w] = g[0]; }); });
 
@@ -66,7 +68,7 @@
     return CANON[s] || s;
   }
   // Everyday phrasings that are made only of stop words, rewritten to the word they mean.
-  var PHRASES = [[/\bhow much\b/g, ' price '], [/\bwhat time\b/g, ' open '], [/\bwhen (are|do) you\b/g, ' open '], [/\bhow long\b/g, ' long '],
+  var PHRASES = [[/\bi['’]d\b/g, ' '], [/\b(what )?times?\b(?=[^?]*\bcheck[ -]?(in|out)\b)/g, ' '], [/\bcheck[ -]?in\b( times?)?/g, ' checkin '], [/\bcheck[ -]?out\b( times?)?/g, ' checkout '], [/\bcar ?parks?\b|\bpark (my|the|a) car\b/g, ' parking '], [/\bhow much\b/g, ' price '], [/\bwhat time\b(?![^?]*\b(check|arriv|leav|depart|collect|drop))/g, ' open '], [/\bwhen (are|do) you\b/g, ' open '], [/\bhow long\b/g, ' long '],
     [/\bhow (do|can) i (get|find)\b/g, ' where '], [/\bget in touch\b/g, ' contact '], [/\b\d+ ?(years?|yrs?) ?olds?\b/g, ' child '], [/\bno ?shows?\b/g, ' cancel ']];
   function tokens(t) {
     t = ' ' + String(t || '').toLowerCase() + ' ';
@@ -111,6 +113,8 @@
         var sc = qmax ? (s / qmax) * (0.55 + 0.45 * cover) * (0.6 + 0.4 * prec) : 0;
         // One common word matched on a question that's really about something else: suggest it, don't answer it.
         if (known === 1 && prec < 0.99 && q.some(function (t) { return df[t] >= 3; })) sc = Math.min(sc, 0.45);
+        // "Do you sell cars?": only a generic verb matched and the thing asked about is unknown. Don't answer about boxes.
+        if (q.length > known && q.every(function (t) { return !df[t] || GENERIC[t]; })) sc = Math.min(sc, 0.3);
         return { f: d.f, s: sc };
       }).filter(function (r) { return r.s > 0; }).sort(function (a, b) { return b.s - a.s; });
     };
@@ -146,7 +150,7 @@
   }
 
   /* ---------- styles ---------- */
-  var CSS = function (c, fg, side) {
+  var CSS = function (c, fg, side, ac) {
     return '' +
     ':host{all:initial}' +
     '*{box-sizing:border-box;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
@@ -174,17 +178,20 @@
     '.chips{display:flex;flex-wrap:wrap;gap:7px;align-self:flex-start;max-width:100%;animation:in .3s}' +
     '.chip{border:1.5px solid ' + c + ';color:#14202f;background:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600;cursor:pointer;line-height:1.2;text-align:left;min-height:36px}' +
     '.chip:hover{background:' + c + ';color:' + fg + '}' +
+    '.form .act{justify-content:center}.chip{min-height:44px!important}.act{min-height:44px!important}.x{width:44px!important;height:44px!important}' +
     '.acts{display:flex;flex-wrap:wrap;gap:7px;align-self:flex-start}' +
     '.act{display:inline-flex;align-items:center;gap:6px;background:' + c + ';color:' + fg + ';border-radius:12px;padding:9px 13px;font-size:14px;font-weight:650;text-decoration:none;border:0;cursor:pointer;min-height:40px}' +
     '.act.alt{background:#fff;color:#14202f;border:1.5px solid #d9dee5}' +
     '.form{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px;align-self:stretch;box-shadow:0 1px 2px rgba(10,20,40,.06);animation:in .3s}' +
-    '.form b{font-size:14.5px}.form input,.form textarea{width:100%;border:1.5px solid #d9dee5;border-radius:10px;padding:10px 11px;font-size:16px;color:#14202f;background:#fbfcfd;resize:none}' +
+    '.form b{font-size:14.5px}.form input,.form textarea{min-height:44px;width:100%;border:1.5px solid #d9dee5;border-radius:10px;padding:10px 11px;font-size:16px;color:#14202f;background:#fbfcfd;resize:none}' +
     '.form input:focus,.form textarea:focus{outline:0;border-color:' + c + '}.form .note{font-size:12px;color:#5d6878}' +
     '.ft{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e8ebef;background:#fff;flex:none}' +
     '.ft input{flex:1;min-width:0;border:1.5px solid #d9dee5;border-radius:999px;padding:0 16px;height:46px;font-size:16px;color:#14202f;background:#fbfcfd}' +
     '.ft input:focus{outline:0;border-color:' + c + '}' +
     '.send{width:46px;height:46px;border-radius:50%;border:0;background:' + c + ';color:' + fg + ';display:grid;place-items:center;cursor:pointer;flex:none}.send svg{width:20px;height:20px}' +
-    '.pw{text-align:center;font-size:11px;color:#8a94a3;padding:0 0 8px;background:#fff;flex:none}.pw a{color:inherit}' +
+    '.pw{text-align:center;font-size:11px;color:#8a94a3;padding:0;background:#fff;flex:none}.pw a{color:inherit;text-decoration:none;font-weight:600;display:inline-block;padding:15px 6px}' +
+    '.pw i{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:4px;background:#0e1a2b;color:#e8a33d;font:800 9px/1 ui-sans-serif,system-ui,sans-serif;font-style:normal;vertical-align:-2px;margin:0 3px 0 2px}' +
+    (ac ? '.av{background:' + ac + '!important;color:#0e1a2b;border-radius:11px}' : '') +
     '@media (max-width:520px){.panel{left:0;right:0;bottom:0;top:0;width:auto;height:auto;border-radius:0;padding-top:env(safe-area-inset-top)}.hd{padding-top:12px}}' +
     '@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}';
   };
@@ -208,7 +215,8 @@
     var host = document.createElement('div'); host.id = 'higgs-chat';
     document.body.appendChild(host);
     var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
-    root.innerHTML = '<style>' + CSS(color, fg, side) + '</style>' +
+    var accent = /^#[0-9a-f]{6}$/i.test(D.accent || '') ? D.accent : '';
+    root.innerHTML = '<style>' + CSS(color, fg, side, accent) + '</style>' +
       '<button class="launch" part="launcher" aria-label="Open chat">' + ICON_CHAT + '<span>' + esc(D.launcher || 'Questions? Ask us') + '</span></button>' +
       '<section class="panel closed" role="dialog" aria-label="Chat with ' + esc(name) + '" aria-hidden="true">' +
       '<div class="hd"><button class="x" aria-label="Close chat">' + ICON_X + '</button>' +
@@ -217,7 +225,7 @@
       (D.demo ? '<div class="demo"><b>Demo, not official.</b> ' + esc(D.demo_note || 'A preview built from public information on this business\'s website. Answers may be out of date.') + '</div>' : '') +
       '<div class="log" aria-live="polite"></div>' +
       '<form class="ft" autocomplete="off"><input type="text" placeholder="Type your question…" aria-label="Your question" maxlength="300"><button class="send" aria-label="Send">' + ICON_SEND + '</button></form>' +
-      '<div class="pw">Powered by <a href="https://higgsdistrict-oss.github.io/higgs-systems-site/chat/" target="_blank" rel="noopener">Higgs Chat</a></div>' +
+      '<div class="pw">Powered by <a href="https://higgsdistrict-oss.github.io/higgs-systems-site/chat/" target="_blank" rel="noopener"><i>H</i>Higgs Chat</a></div>' +
       '</section>';
     var $ = function (s) { return root.querySelector(s); };
     var launch = $('.launch'), panel = $('.panel'), log = $('.log'), form = $('.ft'), input = $('.ft input');
@@ -252,6 +260,7 @@
       return a;
     }
     function enquiry() {
+      if (root.querySelector('.log .form')) { root.querySelector('.log .form input').focus(); return; }
       var f = document.createElement('form'); f.className = 'form';
       f.innerHTML = '<b>Leave a message for ' + esc(name) + '</b>' +
         '<input name="n" placeholder="Your name" required maxlength="80" autocomplete="name">' +
