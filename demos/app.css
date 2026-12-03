@@ -44,5 +44,6 @@ footer.f{max-width:1000px;margin:0 auto;padding:10px 16px 40px;color:var(--muted
 .demo-flag a{display:inline-block;padding:12px 6px;margin:-12px 0}
 .demo-flag .home{font-weight:700;color:#fff;text-decoration:none}.demo-flag .home i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--amber);color:var(--ink);font-style:normal;font-weight:800;font-size:11px;margin-right:4px;vertical-align:-3px}
 nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
-main a[href^=mailto]{display:inline-block;padding:10px 0}
+main a[href^=mailto]:not(.btn){display:inline-block;padding:10px 0}
 .f2{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+.btn{white-space:nowrap;padding-inline:20px}.demo-flag{font-size:12.5px;line-height:1.55;text-wrap:balance}.demo-flag a{color:#fff}
