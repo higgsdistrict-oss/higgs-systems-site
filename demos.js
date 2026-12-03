@@ -33,18 +33,23 @@ const DEMOS=[
 applyI18n();langSwitcher($('#lang'));
 const TD=window.T('demos');if(TD)TD.forEach((t,k)=>{Object.assign(DEMOS[k],{tab:t[0],bar:[t[1],DEMOS[k].bar[1]],title:t[2],sub:t[3],steps:t[4]})});
 const TF=window.T('faq');if(TF)$('#faq').innerHTML=TF.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
-function play(d){
-  $('#dTitle').textContent=d.title;$('#dSub').textContent=d.sub;
+// Each example links to the working demo a visitor can use themselves (published at /demos/).
+const TRY={care:'care',trades:'quote',salon:'book'};
+function show(d){ // everything visible straight away, so the phone is never empty
+  $('#dTitle').textContent=d.title;$('#dSub').textContent=d.sub;$('#dTry').href='demos/'+TRY[d.id]+'/';
   $('#dBar').innerHTML=`${esc(d.bar[0])}<small>${esc(d.bar[1])}</small>`;
-  $('#dSteps').innerHTML=d.steps.map(s=>`<li>${esc(s[0])}</li>`).join('');
-  const feed=$('#dFeed');feed.innerHTML='';
+  $('#dSteps').innerHTML=d.steps.map(x=>`<li>${esc(x[0])}</li>`).join('');
+  $('#dFeed').innerHTML=d.steps.map((x,k)=>x[1].map(r=>row(...r).replace('class="row new"',`class="row" data-s="${k}"`)).join('')).join('');
+}
+function play(d){
+  show(d);if(reduce)return;
+  const rows=[...$('#dFeed').children];rows.forEach(r=>r.classList.add('wait'));
   clearTimeout(play.t);let i=0;
   const next=()=>{
     if(i>=d.steps.length)return;
     [...$('#dSteps').children].forEach((li,k)=>li.classList.toggle('on',k===i));
-    feed.insertAdjacentHTML('beforeend',d.steps[i][1].map(r=>row(...r)).join(''));
-    requestAnimationFrame(()=>requestAnimationFrame(()=>feed.querySelectorAll('.new').forEach(e=>e.classList.remove('new'))));
-    i++;play.t=setTimeout(next,reduce?300:1700);
+    rows.forEach(r=>{if(+r.dataset.s===i)r.classList.remove('wait')});
+    i++;play.t=setTimeout(next,1400);
   };next();
 }
 const tabs=$('#demoTabs');
@@ -55,23 +60,32 @@ $('#dReplay').onclick=()=>play(DEMOS[cur]);
 // Start the demo when it scrolls into view (and allow ?demo=trades for screenshots/videos)
 const want=new URLSearchParams(location.search).get('demo');
 if(want){cur=Math.max(0,DEMOS.findIndex(d=>d.id===want));tabs.querySelectorAll('.tab').forEach((t,k)=>t.setAttribute('aria-selected',k===cur))}
-let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;play(DEMOS[cur])}}).observe($('#see'));
+show(DEMOS[cur]);
+let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;play(DEMOS[cur])}},{rootMargin:'0px 0px -10% 0px'}).observe($('#dFeed').closest('.phone'));
 
-// Hero feed: a calm loop of "today" items
-const HERO=window.T('hero.rows')||[['Daily log · Riley','Done','ok'],['Medication 8am','Signed','ok'],['Fire check due','Today','warn'],['Training · J. Patel','Expires 3d','warn'],['Visitor · Social worker','2pm',''],['Handover ready','Auto','ok']];
-const hf=$('#heroFeed');let h=0;
-(function tick(){hf.insertAdjacentHTML('beforeend',row(...HERO[h%HERO.length]));const n=hf.lastElementChild;
- requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove('new')));
- if(hf.children.length>6)hf.firstElementChild.remove();h++;if(!reduce)setTimeout(tick,1400)})();
-
+// Hero phone: the trades example, already filled in (same rows as "See it work", so it is translated too)
+const HD=DEMOS.find(d=>d.id==='trades'),HERO=HD.steps.flatMap(x=>x[1]).slice(0,6);
+$('#heroBar').textContent=HD.bar[0];$('#heroSub').textContent=HD.bar[1];
+const HS=window.T('hero.stats')||['Done','Due','Late'];
+$('#heroStats').innerHTML=[['12','ok'],['2','warn'],['0','']].map(([n,c],k)=>`<div class="${c}"><b>${n}</b><span>${esc(HS[k])}</span></div>`).join('');
+$('#heroFeed').innerHTML=HERO.map((r,k)=>row(...r).replace('class="row new"',`class="row in" style="--k:${k}"`)).join('');
 
 // Industries + pricing
 const S=window.SYS||{industries:[],tiers:{}};
-const IN=window.T('ind')||{};$('#indGrid').innerHTML=S.industries.map(i=>`<a class="ind" href="interview.html?industry=${i.id}"><h4>${esc(IN[i.id]||i.name)}</h4>${LANG==='en'?`<span>${esc((i.hook||'').split('.')[0])}</span>`:''}</a>`).join('');
+const IN=window.T('ind')||{};$('#indGrid').innerHTML=S.industries.map(i=>`<a class="ind" href="interview.html?industry=${i.id}"><h3>${esc(IN[i.id]||i.name)}</h3>${LANG==='en'?`<span>${esc((i.hook||'').split('.')[0])}</span>`:''}</a>`).join('');
 const tr=(k,e)=>window.T(k,e),TT=window.T('tiers')||{};const T=S.tiers,P=[
  ['essentials',['Up to 3 tools (e.g. bookings, reminders, invoices)','One location, unlimited staff','Phone and desktop','Email support','1 change a month included','Reminders sent for you, automatically','Reply within 2 working days']],
  ['professional',['Up to 7 tools, shaped to your workflow','Up to 3 locations','Customer or family portal','Owner dashboard and reports','Records moved over for you','3 changes a month included','Payments chased for you, automatically','Reply within 1 working day'],true],
  ['bespoke',['Any tools you need','Multiple sites and teams','Links to your other software','Compliance packs and audits','Priority support','Up to 10 changes a month','Your own automations, built for you','Reply the same working day']]];
-$('#priceGrid').innerHTML=P.map(([k,f,best])=>{const t=T[k]||{};return `<div class="card price ${best?'best':''}" ${best?`data-badge="${esc(tr('price.popular','Most popular'))}"`:''}><h3>${esc(t.name||k)}</h3><div class="amt">£${t.monthly}<small>${tr('price.month','/month')}</small></div><span style="color:var(--muted)">${k==='bespoke'?tr('price.from','from '):''}£${(t.setup||0).toLocaleString('en-GB')} ${tr('price.setup','setup')}</span><ul>${(TT[k]||f).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${best?'amber':'ghost'}" href="interview.html">${tr('price.get','Get my free demo')}</a>${t.pay?`<p class="paynow" style="margin:10px 0 0;font-size:.9rem;color:var(--muted)">${tr('price.ready','Ready to start?')} <a href="${t.pay.setup}" target="_blank" rel="noopener">${tr('price.paySetup','Pay setup')}</a><a href="${t.pay.monthly}" target="_blank" rel="noopener">${tr('price.payMonth','Pay monthly')}</a></p>`:''}</div>`}).join('')
- +(T.outright?`<div class="card" style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap"><div><h3>${tr('price.outrightH','Rather own it outright?')}</h3><p>${tr('price.outrightP','One payment from £{from}, optional care plan £{care}/month for hosting, backups and changes.').replace('{from}',T.outright.from.toLocaleString('en-GB')).replace('{care}',T.outright.care_monthly)}</p></div><a class="btn ghost" href="interview.html">${tr('price.ask','Ask about it')}</a>${T.outright.pay?`<a class="btn amber" href="${T.outright.pay.setup}" target="_blank" rel="noopener">${tr('price.payOwn','Buy outright')}</a><a class="btn ghost" href="${T.outright.pay.monthly}" target="_blank" rel="noopener">${tr('price.payCare','Care plan')}</a>`:''}</div>`:'');
+$('#priceGrid').innerHTML=P.map(([k,f,best])=>{const t=T[k]||{};return `<div class="card price ${best?'best':''}" ${best?`data-badge="${esc(tr('price.popular','Recommended'))}"`:''}><h3>${esc(t.name||k)}</h3><div class="amt">£${t.monthly}<small>${tr('price.month','/month')}</small></div><span style="color:var(--muted)">${k==='bespoke'?tr('price.from','from '):''}£${(t.setup||0).toLocaleString('en-GB')} ${tr('price.setup','setup')}</span><ul>${(TT[k]||f).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${best?'amber':'ghost'}" href="interview.html">${tr('price.get','Get my free demo')}</a></div>`}).join('')
+ +(T.outright?`<div class="card" style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap"><div><h3>${tr('price.outrightH','Rather own it outright?')}</h3><p>${tr('price.outrightP','One payment from £{from}, optional care plan £{care}/month for hosting, backups and changes.').replace('{from}',T.outright.from.toLocaleString('en-GB')).replace('{care}',T.outright.care_monthly)}</p></div><a class="btn ghost" href="interview.html">${tr('price.ask','Ask about it')}</a></div>`:'');
+// Payment links, for clients who have agreed their system in writing (see terms.html). Kept out of the plan cards on purpose.
+const payRow=(n,p,a,b)=>p?`<div class="payrow"><b>${esc(n)}</b><span class="paynow"><a href="${p.setup}" target="_blank" rel="noopener">${a}</a><a href="${p.monthly}" target="_blank" rel="noopener">${b}</a></span></div>`:'';
+$('#payList').innerHTML=P.map(([k])=>payRow((T[k]||{}).name||k,(T[k]||{}).pay,tr('price.paySetup','Pay setup'),tr('price.payMonth','Pay monthly'))).join('')
+ +(T.outright?payRow(T.outright.name,T.outright.pay,tr('price.payOwn','Buy outright'),tr('price.payCare','Care plan')):'');
+// On phones, keep the main button in reach whenever no other one is on screen.
+const seen=new Set(),dock=$('#dock');
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));dock.classList.toggle('on',!seen.size)});
+['.hero .cta','#industries','#pricing','.final','footer'].forEach(q=>io.observe($(q)));
+$('#indAll').onclick=e=>{$('#indGrid').classList.add('all');e.target.remove()};
 })();
