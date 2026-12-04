@@ -2,7 +2,7 @@
  * No server, no paid API, no cookies. Answers come only from the business's own FAQ data.
  *
  * Install (one line, before </body>):
- *   <script src="https://higgsdistrict-oss.github.io/higgs-systems-site/chat/higgs-chat.js"
+ *   <script src="https://higgssystems.co.uk/chat/higgs-chat.js"
  *           data-faq="https://example.co.uk/faq.json" defer></script>
  * or set window.HIGGS_CHAT = {...data} before the script loads.
  * Options (data-*): data-open="1" opens on load, data-position="left" puts the button bottom-left.
@@ -227,7 +227,7 @@
       (D.demo ? '<div class="demo"><b>Demo, not official.</b> ' + esc(D.demo_note || 'A preview built from public information on this business\'s website. Answers may be out of date.') + '</div>' : '') +
       '<div class="log" aria-live="polite"></div>' +
       '<form class="ft" autocomplete="off"><input type="text" placeholder="Type your question…" aria-label="Your question" maxlength="300"><button class="send" aria-label="Send">' + ICON_SEND + '</button></form>' +
-      '<div class="pw">Powered by <a href="https://higgsdistrict-oss.github.io/higgs-systems-site/chat/" target="_blank" rel="noopener"><i>H</i>Higgs Chat</a></div>' +
+      '<div class="pw">Powered by <a href="https://higgssystems.co.uk/chat/" target="_blank" rel="noopener"><i>H</i>Higgs Chat</a></div>' +
       '</section>';
     var $ = function (s) { return root.querySelector(s); };
     var launch = $('.launch'), panel = $('.panel'), log = $('.log'), form = $('.ft'), input = $('.ft input');
