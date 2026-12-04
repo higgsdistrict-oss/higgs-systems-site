@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Your free demo · Higgs Systems</title>
 <meta name="theme-color" content="#f7f5f0">
-<meta name="description" content="Three quick taps and we build a free working demo of your business system within 72 hours (weekends not counted). No obligation."><link rel="canonical" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><link rel="alternate" hreflang="en" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><link rel="alternate" hreflang="pt" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=pt"><link rel="alternate" hreflang="de" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=de"><link rel="alternate" hreflang="es" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=es"><link rel="alternate" hreflang="fr" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=fr"><link rel="alternate" hreflang="zh-Hans" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=zh"><link rel="alternate" hreflang="x-default" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Higgs Systems"><meta property="og:title" content="Your free demo · Higgs Systems"><meta property="og:description" content="Three quick taps and we build a free working demo of your business system within 72 hours (weekends not counted)."><meta property="og:url" content="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><meta property="og:image" content="https://higgsdistrict-oss.github.io/higgs-systems-site/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e1a2b'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='%23e8a33d' font-family='sans-serif' font-weight='800'>H</text></svg>"><link rel="stylesheet" href="style.css?v=1796326968">
+<meta name="description" content="Three quick taps and we build a free working demo of your business system within 72 hours (weekends not counted). No obligation."><link rel="canonical" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><link rel="alternate" hreflang="en" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><link rel="alternate" hreflang="pt" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=pt"><link rel="alternate" hreflang="de" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=de"><link rel="alternate" hreflang="es" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=es"><link rel="alternate" hreflang="fr" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=fr"><link rel="alternate" hreflang="zh-Hans" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html?lang=zh"><link rel="alternate" hreflang="x-default" href="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Higgs Systems"><meta property="og:title" content="Your free demo · Higgs Systems"><meta property="og:description" content="Three quick taps and we build a free working demo of your business system within 72 hours (weekends not counted)."><meta property="og:url" content="https://higgsdistrict-oss.github.io/higgs-systems-site/interview.html"><meta property="og:image" content="https://higgsdistrict-oss.github.io/higgs-systems-site/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e1a2b'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='%23e8a33d' font-family='sans-serif' font-weight='800'>H</text></svg>"><link rel="stylesheet" href="style.css?v=1796383509">
 <style>
 .q h1{font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:15px;user-select:none;-webkit-user-select:none;transition:background .15s,border-color .15s}
@@ -19,8 +19,8 @@
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="index.html"><i>H</i>Higgs Systems</a><span style="color:var(--muted);font-size:14px" id="stepNo"></span></div></header>
 <main class="iv"><div class="prog"><i id="bar"></i></div><form id="q" class="q" novalidate></form></main>
-<script src="i18n.js?v=1796326968"></script>
-<script src="data.js?v=1796326968"></script>
+<script src="i18n.js?v=1796383509"></script>
+<script src="data.js?v=1796383509"></script>
 <script>
 /* Three quick steps: what business, what to fix, where to send the demo. Under a minute. */
 (function(){
@@ -41,7 +41,7 @@ function render(){
     const uniq=[...new Set(opts)].slice(0,12);
     h=`<h1>${t('iv.q2','What should it sort out for you?')}</h1><p class="sub">${t('iv.tapany','Tap any that apply.')}</p><div class="chips">${uniq.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${(A.fix||[]).includes(o)?'checked':''}>${esc(o[0].toUpperCase()+o.slice(1))}</label>`).join('')}</div>
     <label class="f" for="x">${t('iv.else','Anything else?')} <span style="font-weight:400;color:var(--muted)">${t('iv.opt','(optional)')}</span></label><input class="t" id="x" value="${esc(A.other)}" placeholder="${esc(t('iv.ph','e.g. we still do the rota on paper'))}">`}
-  if(i===2){const c=A.contact||{};h=`<h1>${t('iv.q3','Where shall we send your demo?')}</h1><p class="sub">${t('iv.q3sub',"Free, no obligation. We'll only use this to send your demo.")}</p>
+  if(i===2){const c=A.contact||{};h=`<h1>${t('iv.q3','Where shall we send your demo?')}</h1><p class="sub">${t('iv.q3sub','Free, no obligation.')}</p>
     <label class="f" for="c_name">${t('iv.name','Your name')}</label><input class="t" id="c_name" autocomplete="name" value="${esc(c.name)}">
     <label class="f" for="c_business">${t('iv.business','Business name')}</label><input class="t" id="c_business" autocomplete="organization" value="${esc(c.business)}">
     <label class="f" for="c_email">${t('iv.email','Email')}</label><input class="t" id="c_email" type="email" autocomplete="email" inputmode="email" value="${esc(c.email)}">
@@ -59,7 +59,7 @@ function collect(){const f=$('#q');
   save()}
 $('#q').onsubmit=async e=>{e.preventDefault();collect();
   if(i===0&&!A.industry)return $('#err').textContent=t('iv.err1','Tap one to carry on.');
-  if(i===2){if(!A.contact.name||!/^\S+@\S+\.\S+$/.test(A.contact.email))return $('#err').textContent=t('iv.err2','Just your name and email, so we can send it.');
+  if(i===2){if(!A.contact.name||!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(A.contact.email))return $('#err').textContent=t('iv.err2','Just your name and email, so we can send it.');
     if($('#hp').value)return;const b=$('#next');b.disabled=true;b.textContent=t('iv.sending','Sending…');
     if(!(await send()))return(b.disabled=false,b.textContent=t('iv.send','Send me my demo'),$('#err').innerHTML=`${t('iv.errSend',"Couldn't send just now. Please try again, or email")} <a href="mailto:${EMAIL}">${EMAIL}</a>.`)}
   i++;render();scrollTo(0,0)};
@@ -68,7 +68,9 @@ function brief(){const I=ind(),c=A.contact;return `DEMO REQUEST (website)\nBusin
 async function send(){const text=brief();let ok=false;
   // 1) Straight into the HQ app: the cloud HQ (any copy of the site), or Jake's own server when previewed there.
   const rec={industry:A.industry,lang:LANG,business:A.contact.business,contact:A.contact,answers:{fix:A.fix,other:A.other},brief:text};
-  if(window.HQ_URL)for(let n=0;n<3&&!ok;n++)try{ok=(await fetch(window.HQ_URL.replace(/\/$/,'')+'/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)})).ok}catch(e){}
+  // Every wait has a limit, so a slow service can never leave the customer stuck on "Sending…".
+  const post=(u,d,ms,h)=>{const c=new AbortController(),k=setTimeout(()=>c.abort(),ms);return fetch(u,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',...h},body:JSON.stringify(d)}).finally(()=>clearTimeout(k))};
+  if(window.HQ_URL)for(let n=0;n<3&&!ok;n++)try{ok=(await post(window.HQ_URL.replace(/\/$/,'')+'/api/brief',rec,8000)).ok}catch(e){}
   else try{const r=await fetch('/api/store?k=sys',{cache:'no-store'});if(r.ok&&(r.headers.get('content-type')||'').includes('json')){const d=(await r.json()).value||{};
     (d.briefs=d.briefs||[]).push({id:'b'+Date.now(),t:new Date().toISOString(),stage:'interviewed',...rec});
     (d.activity=d.activity||[]).push({t:new Date().toISOString(),who:'website',text:'New demo request: '+(A.contact.business||A.contact.name)});
@@ -77,8 +79,8 @@ async function send(){const text=brief();let ok=false;
   //    full request only if HQ couldn't be reached, so an enquiry is never lost (privacy.html says this).
   const alert_={_subject:'New demo request',_template:'box',_captcha:'false',name:'Higgs Systems website',email:'website@example.com',message:'A new demo request is in the HQ app: '+(window.HQ_URL||'')+'/hq/'};
   const full={_subject:'Demo request: '+(A.contact.business||A.contact.name),_template:'box',_captcha:'false',name:A.contact.name,email:A.contact.email,business:A.contact.business,industry:ind().name,language:LANG,wants_fixed:(A.fix||[]).join('; '),also:A.other||'-',brief:text};
-  try{const r=await fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(ok?alert_:full)});
-    ok=ok||r.ok}catch(e){}
+  const mail=post(FORM,ok?alert_:full,20000,{Accept:'application/json'}).then(async r=>r.ok&&String((await r.json()).success)==='true').catch(()=>false);
+  if(!ok)ok=await mail; // HQ has it: don't make the customer wait for the email alert
   if(ok)localStorage.removeItem('hs-iv2');return ok}
 render();
 })();
