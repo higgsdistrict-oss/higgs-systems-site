@@ -115,3 +115,6 @@ button,select,input,textarea{font-family:inherit}.screen{background:linear-gradi
 @media (max-width:900px){.demo>.phone{order:-1}}
 @media (max-width:600px){#indGrid:not(.all) .ind:nth-child(n+9){display:none}#indAll{display:flex;width:100%;margin-top:14px}.trust{gap:6px 18px}.trust span:last-child{flex-basis:100%}}
 main.iv p a:not(.btn){display:inline-block;padding:4px 0}
+
+/* tap area for the inline Terms link in the price note (UI test: tap target too small) */
+.note a[href="terms.html"]{display:inline-block;padding:13px 4px;margin:-13px -4px}
