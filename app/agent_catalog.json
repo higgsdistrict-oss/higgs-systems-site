@@ -1,0 +1,1451 @@
+{
+ "_about": "Higgs Systems agent catalog. Research 8 Dec 2026 (3 researcher agents, Sonnet; sources are mostly vendor, trade-body and GOV.UK pages). Agent row: [name, what it does, risk, needs]. Risk: low = organise/remind; medium = sends to known customers or reads personal data; high = money, legal, health/child data or new people. Every agent drafts; the owner approves. High-risk agents can never go fully automatic. No agent gives regulated advice or makes regulated decisions.",
+ "core": [
+  [
+   "Inbox",
+   "Sorts email into leads, clients, suppliers and spam, drafts replies, and turns requests into jobs or bookings.",
+   "medium",
+   "Gmail or Outlook"
+  ],
+  [
+   "Money",
+   "Makes invoices from finished work, sends payment reminders, chases late payers and matches payments.",
+   "high",
+   "Invoices, bank feed or Xero/QuickBooks"
+  ],
+  [
+   "Diary",
+   "Takes bookings, sends reminders, fills cancelled slots from a waiting list, and gets your day ready in the app each morning with one notification.",
+   "medium",
+   "Calendar"
+  ],
+  [
+   "Reviews",
+   "Asks every recent customer, the same way, for a Google review and drafts replies to reviews.",
+   "medium",
+   "Customer list, Google Business Profile"
+  ],
+  [
+   "Admin",
+   "Files receipts and documents and warns before anything expires (insurance, certificates, training).",
+   "low",
+   "Document uploads"
+  ]
+ ],
+ "industries": [
+  {
+   "id": "trades",
+   "name": "Trades (plumbers, electricians, gas engineers, roofers)",
+   "pains": [
+    [
+     "Paperwork and admin is the top frustration for gas engineers; chasing invoices is third",
+     "https://gasengineersoftware.co.uk/blog/from-paper-to-software-the-gas-engineer-2023-survey-report/"
+    ],
+    [
+     "Small trade firms report about 8 hours a week on repetitive admin",
+     "https://www.electricaltimes.co.uk/?p=34786"
+    ],
+    [
+     "Heavy certificate records after each job",
+     "https://powerednow.com/?p=14668"
+    ],
+    [
+     "Slow quotes, late invoicing and poor follow-up",
+     "https://fergus.com/tradehub/blog/10-common-business-mistakes-electricians-and-plumbers-make-and-how-to-avoid-them/"
+    ]
+   ],
+   "agents": [
+    [
+     "Quote Chaser",
+     "Turns enquiries and site-visit notes into a draft quote, then follows up at day 3 and day 7.",
+     "medium",
+     "Email, price list, photos"
+    ],
+    [
+     "Certificate Pack",
+     "Pre-fills gas, electrical and Legionella certificate fields from job notes and photos for the engineer to check and sign.",
+     "medium",
+     "Job notes, photos, templates"
+    ],
+    [
+     "Annual Service Reminder",
+     "Tracks each customer's boiler service or safety-check date and books them in.",
+     "low",
+     "Job history, Diary"
+    ],
+    [
+     "Materials & Receipts",
+     "Matches merchant receipts to jobs so you see the real profit on each job.",
+     "low",
+     "Email attachments, Xero"
+    ],
+    [
+     "Job Completion Invoicer",
+     "Spots a finished job and drafts the invoice from the quote plus extras.",
+     "high",
+     "Quotes, job notes, Xero"
+    ],
+    [
+     "Warranty & Guarantee Tracker",
+     "Logs product warranties and your guarantees and drafts the customer handover pack.",
+     "low",
+     "Job pack, product photos"
+    ],
+    [
+     "Compliance Renewals",
+     "Tracks Gas Safe, NICEIC/NAPIT, insurance, van MOT and qualifications.",
+     "low",
+     "Documents"
+    ],
+    [
+     "Callback & Snagging",
+     "Finds 'it's leaking again' messages, links the original job and offers a slot.",
+     "low",
+     "Email or WhatsApp, job history"
+    ]
+   ],
+   "rules": "Gas Safety (Installation and Use) Regs 1998, Part P, BS 7671, HSE L8 Legionella, Consumer Contracts Regs, HMRC record keeping."
+  },
+  {
+   "id": "construction",
+   "name": "Construction & site contractors",
+   "pains": [
+    [
+     "Wrong CIS deduction if a subcontractor is not verified",
+     "https://community.hmrc.gov.uk/customerforums/bt/ca095000-d3ba-ee11-a81c-002248c76c63"
+    ],
+    [
+     "CIS300 return errors trigger HMRC letters",
+     "https://gov.uk/hmrc-internal-manuals/construction-industry-scheme-reform/cisr66010"
+    ],
+    [
+     "Payment and deduction statements must go to every subcontractor",
+     "https://www.gov.uk/hmrc-internal-manuals/construction-industry-scheme-reform/cisr73620"
+    ]
+   ],
+   "agents": [
+    [
+     "CIS Verification",
+     "Collects UTR and company details from new subcontractors, prepares the HMRC verification and records the deduction rate.",
+     "high",
+     "Email, HMRC CIS online (you submit)"
+    ],
+    [
+     "CIS Monthly Return Prep",
+     "Builds the CIS300 figures from paid invoices, flags errors and reminds you before the 19th.",
+     "high",
+     "Xero or invoices"
+    ],
+    [
+     "Payment & Deduction Statements",
+     "Drafts and sends statements to subcontractors after each payment run.",
+     "high",
+     "Payment records, email"
+    ],
+    [
+     "RAMS & Site Docs",
+     "Builds risk assessment and method statement packs from your templates and logs who signed them.",
+     "medium",
+     "Templates"
+    ],
+    [
+     "Subcontractor Compliance",
+     "Tracks insurance, CSCS cards and accreditations for each subcontractor and chases updates.",
+     "medium",
+     "Documents, email"
+    ],
+    [
+     "Valuation & Application",
+     "Drafts interim valuations and payment applications from site notes and contract sums.",
+     "medium",
+     "Contract, site notes"
+    ],
+    [
+     "Retention & Pay-Less Notice Tracker",
+     "Tracks retention release dates and payment notice deadlines.",
+     "high",
+     "Contracts, payment history"
+    ],
+    [
+     "Daily Site Diary",
+     "Turns voice notes and photos into a dated site diary and flags variations.",
+     "low",
+     "Photos, voice notes"
+    ]
+   ],
+   "rules": "CIS (verify, deduct 20%/30%, CIS300 by the 19th, statements, keep records 3 years), CDM 2015, Construction Act payment notices, VAT domestic reverse charge."
+  },
+  {
+   "id": "cleaning",
+   "name": "Cleaning & facilities companies",
+   "pains": [
+    [
+     "Owners juggle rotas, clients, invoicing and H&S in separate places",
+     "https://www.capterra.co.uk/software/1321440/CleanFlo"
+    ],
+    [
+     "COSHH assessments are a legal must",
+     "https://www.citation.co.uk/industries/commercial-cleaning/"
+    ],
+    [
+     "Contract cleaners need proof of work against SLAs",
+     "https://www.joblogic.com/industries/cleaning-management-software/"
+    ]
+   ],
+   "agents": [
+    [
+     "Rota & Cover",
+     "Drafts the weekly rota and finds cover when someone is off sick.",
+     "medium",
+     "Staff availability, sites"
+    ],
+    [
+     "COSHH & Risk Assessment",
+     "Drafts COSHH and site risk assessments from safety data sheets and reminds when reviews are due.",
+     "medium",
+     "Safety data sheets, templates"
+    ],
+    [
+     "Site Inspection",
+     "Sends quality checklists, reads photos and drafts the client report.",
+     "low",
+     "Photos, checklists"
+    ],
+    [
+     "Contract Renewal & Variation",
+     "Tracks contract end dates and notice periods and drafts renewal or price-change letters.",
+     "high",
+     "Contracts, email"
+    ],
+    [
+     "Timesheet to Invoice",
+     "Turns clock-ins and extra work into invoices and flags hours that do not match the contract.",
+     "medium",
+     "Timesheets, Xero"
+    ],
+    [
+     "Staff Onboarding Docs",
+     "Collects right-to-work, DBS and training evidence and tracks expiry.",
+     "medium",
+     "Documents"
+    ],
+    [
+     "Supplies Reorder",
+     "Tracks consumables per site and drafts reorders.",
+     "low",
+     "Stock sheet"
+    ],
+    [
+     "Complaint Handler",
+     "Logs complaints, links them to the site and cleaner, and drafts the reply and fix.",
+     "medium",
+     "Email, site records"
+    ]
+   ],
+   "rules": "COSHH 2002, Health and Safety at Work Act risk assessments, right-to-work checks, minimum wage records, UK GDPR, Late Payment Act for B2B chasing."
+  },
+  {
+   "id": "transport",
+   "name": "Couriers, removals & transport",
+   "pains": [
+    [
+     "Operator licence compliance slips under daily pressure",
+     "https://www.schofieldsweeney.co.uk/?p=8691"
+    ],
+    [
+     "Missing records lead to Traffic Commissioner inquiries",
+     "https://www.gov.uk/traffic-commissioner-regulatory-decisions/decision-for-t-and-t-cars-ltd-pk2075073"
+    ]
+   ],
+   "agents": [
+    [
+     "Walkround & Defect",
+     "Collects daily driver checks, flags defects and books repairs.",
+     "medium",
+     "Driver photos or forms"
+    ],
+    [
+     "Vehicle Compliance",
+     "Tracks MOT, tax, insurance, servicing, tacho calibration and driver licence checks.",
+     "low",
+     "Documents"
+    ],
+    [
+     "Removals Quote & Survey",
+     "Turns enquiry photos into an inventory and a draft quote, then follows up.",
+     "medium",
+     "Email, photos, price rules"
+    ],
+    [
+     "Proof of Delivery",
+     "Attaches signed delivery photos to the job and the invoice.",
+     "low",
+     "Photos, jobs"
+    ],
+    [
+     "Damage Claim",
+     "Gathers photos, inventory and policy details and drafts the claim reply.",
+     "high",
+     "Photos, insurance policy"
+    ],
+    [
+     "Driver Hours Flags",
+     "Reads tacho exports and flags possible hours issues for the transport manager.",
+     "medium",
+     "Tacho files"
+    ],
+    [
+     "Customer ETA Updates",
+     "Sends delivery-window updates from the day's schedule.",
+     "medium",
+     "Schedule"
+    ],
+    [
+     "Sub-driver Docs",
+     "Tracks self-employed drivers' goods-in-transit and hire-and-reward insurance.",
+     "medium",
+     "Documents"
+    ]
+   ],
+   "rules": "Goods Vehicles (Licensing of Operators) Act 1995, DVSA walkround records, drivers' hours and tachograph data (12 months), Consumer Rights Act."
+  },
+  {
+   "id": "lettings",
+   "name": "Letting agents & landlords",
+   "pains": [
+    [
+     "Gas, EICR and EPC certificates all expire on different dates",
+     "https://www.nrla.org.uk/resources/first-time-landlord/landlord-compliance-safety-checklist"
+    ],
+    [
+     "Deposits must be protected within 30 days",
+     "https://www.nrla.org.uk/resources/first-time-landlord/landlord-responsibilities-checklist"
+    ],
+    [
+     "Renters' Rights Act in force from 1 May 2026 (England)",
+     "https://www.nrla.org.uk/news/renters-rights-essential-compliance-checklists"
+    ]
+   ],
+   "agents": [
+    [
+     "Certificate Tracker",
+     "Reads certificates, logs expiry dates for each property and books the contractor before they run out.",
+     "low",
+     "Documents, Diary"
+    ],
+    [
+     "Deposit Protection",
+     "Drafts the deposit protection and prescribed information pack and tracks the 30-day deadline.",
+     "high",
+     "Tenancy records"
+    ],
+    [
+     "Maintenance Triage",
+     "Sorts repair requests by urgency, asks for photos and drafts the contractor job.",
+     "medium",
+     "Email, contractor list"
+    ],
+    [
+     "Rent Arrears Chaser",
+     "Matches rent received and drafts staged reminders.",
+     "high",
+     "Bank feed"
+    ],
+    [
+     "Tenancy Documents",
+     "Drafts tenancy paperwork and the Renters' Rights information sheet and tracks signatures.",
+     "high",
+     "Templates"
+    ],
+    [
+     "Right to Rent Checks",
+     "Collects ID copies, logs results and tracks follow-up dates for a person to verify.",
+     "high",
+     "Documents"
+    ],
+    [
+     "Check-out Comparison",
+     "Compares check-in and check-out photos and drafts a deductions summary for you to decide.",
+     "high",
+     "Photos, inventories"
+    ],
+    [
+     "Landlord Statements",
+     "Drafts monthly statements from rent in and costs out.",
+     "medium",
+     "Xero, receipts"
+    ],
+    [
+     "Void & Re-let",
+     "Drafts the listing, books viewings and chases references.",
+     "medium",
+     "Photos, email"
+    ]
+   ],
+   "rules": "Gas Safety Regs (annual CP12), Electrical Safety Standards Regs 2020 (EICR 5 years), EPC, Smoke and CO Alarm Regs, Tenant Fees Act, deposit protection, Renters' Rights Act 2025, right to rent, AML/CMP/redress for agents."
+  },
+  {
+   "id": "estate",
+   "name": "Estate agents",
+   "pains": [
+    [
+     "Only 29% of sales reached exchange within 12 weeks in Mar 2024 (78% in 2016)",
+     "https://thenegotiator.co.uk/making-progress/"
+    ],
+    [
+     "Progressors spend 1-2 days a week chasing",
+     "https://thenegotiator.co.uk/features/business-brokers-and-bear-traps/"
+    ],
+    [
+     "AML checks are slow and documents scattered",
+     "https://www.street.co.uk/blog/aml-compliance-for-estate-agents-the-case-for-digital-checks"
+    ]
+   ],
+   "agents": [
+    [
+     "Sales Progression Chaser",
+     "Tracks each sale's milestones, chases solicitors and brokers, and updates buyers and sellers.",
+     "medium",
+     "Email, sales pipeline"
+    ],
+    [
+     "AML Checklist",
+     "Collects ID and source-of-funds documents and keeps the 5-year file for your compliance officer.",
+     "high",
+     "Email attachments"
+    ],
+    [
+     "Memorandum of Sale",
+     "Drafts the memo of sale from the accepted offer and sends it to both solicitors after you approve.",
+     "high",
+     "Offer, property record"
+    ],
+    [
+     "Viewing Feedback",
+     "Follows up viewers, summarises feedback and drafts the vendor report.",
+     "medium",
+     "Diary, email"
+    ],
+    [
+     "Listing Drafter",
+     "Writes the description and checks it against the material information list.",
+     "medium",
+     "Photos, floorplan, notes"
+    ],
+    [
+     "Material Information Collector",
+     "Requests tenure, council tax, services and flood data from vendors.",
+     "medium",
+     "Email"
+    ],
+    [
+     "Offer Log & Vendor Updates",
+     "Logs each offer with the buyer's position and drafts the vendor update.",
+     "medium",
+     "Email, CRM"
+    ],
+    [
+     "Valuation Follow-up",
+     "Keeps valued-but-not-instructed vendors warm.",
+     "low",
+     "Diary, email"
+    ],
+    [
+     "Chain Tracker",
+     "Maps each chain and flags weak links to chase.",
+     "low",
+     "Sales records"
+    ]
+   ],
+   "rules": "Money Laundering Regs 2017 (HMRC supervision, 5-year records), Estate Agents Act 1979, DMCC Act 2024 material information, redress scheme, UK GDPR/PECR."
+  },
+  {
+   "id": "salons",
+   "name": "Salons, barbers & beauty",
+   "pains": [
+    [
+     "No-shows and late cancels; deposit terms must be clear before payment",
+     "https://www.fresha.com/blog/cancellations-cost-study"
+    ],
+    [
+     "Patch tests need dated records with product and batch number",
+     "https://www.darlington.gov.uk/environmental-health/health-and-safety/health-and-safety-in-salons-and-barbers"
+    ],
+    [
+     "Consultation records kept 6 years under the NHBF code",
+     "https://www.nhbf.co.uk/documents/nhbf-professional-code-of-conduct-for-the-self-employed/2code-of-conduct-self-employed-2024.pdf"
+    ]
+   ],
+   "agents": [
+    [
+     "Patch Test Tracker",
+     "Flags clients with a missing or old patch test, books the test and logs product and batch.",
+     "medium",
+     "Client and colour history"
+    ],
+    [
+     "Consultation Forms",
+     "Sends pre-visit consultation and consent forms and files the answers.",
+     "medium",
+     "Diary, email/SMS"
+    ],
+    [
+     "Deposit & No-Show",
+     "Takes deposits, applies your cancellation rules and drafts no-show charges for approval.",
+     "high",
+     "Diary, payment link"
+    ],
+    [
+     "Waitlist Filler",
+     "Offers a cancelled slot to the waiting list in order.",
+     "low",
+     "Diary"
+    ],
+    [
+     "Rebooking Nudge",
+     "Messages clients due their next visit based on their usual cycle.",
+     "medium",
+     "Booking history"
+    ],
+    [
+     "Terms Checker",
+     "Makes sure your cancellation terms show on booking and keeps proof the client agreed.",
+     "low",
+     "Booking page"
+    ],
+    [
+     "Stock & Reorder",
+     "Reads supplier invoices and colour use and drafts reorders.",
+     "low",
+     "Invoices"
+    ],
+    [
+     "Chair Rent",
+     "Tracks chair rent from self-employed stylists, invoices it and checks their insurance.",
+     "high",
+     "Stylist list"
+    ]
+   ],
+   "rules": "UK GDPR (health data, photo consent), Consumer Rights Act/CCRs, council registration, insurer patch-test rules, PECR."
+  },
+  {
+   "id": "clinics",
+   "name": "Clinics (physio, dental, aesthetics, therapy)",
+   "pains": [
+    [
+     "Admin multiplies with every new clinician or site",
+     "https://www.meddbase.com/fully-booked-still-fragile-the-real-challenge-of-scaling-a-uk-private-practice/"
+    ],
+    [
+     "CQC clinics need DBS, insurance and secure records",
+     "https://www.semble.io/cqc-checklist"
+    ],
+    [
+     "Private healthcare loses revenue to admin",
+     "https://itbrief.co.uk/story/uk-private-healthcare-loses-revenue-to-admin-inefficiencies"
+    ]
+   ],
+   "agents": [
+    [
+     "Credential Expiry",
+     "Files DBS, indemnity, HCPC/GDC/GMC registration and training and warns at 90/60/30 days.",
+     "low",
+     "Documents"
+    ],
+    [
+     "Intake Forms",
+     "Sends new-patient, consent and history forms and flags unanswered fields. Never interprets answers.",
+     "high",
+     "Diary, secure storage"
+    ],
+    [
+     "Reminder & Prep",
+     "Sends reminders with your prep instructions and handles confirm or cancel replies.",
+     "medium",
+     "Diary"
+    ],
+    [
+     "Treatment Plan Follow-up",
+     "Chases patients who have not booked the follow-up the clinician set.",
+     "medium",
+     "Clinician-set plan"
+    ],
+    [
+     "Insurer Claim Pack",
+     "Builds claim paperwork from invoices and summaries for clinician sign-off.",
+     "high",
+     "Invoices, notes"
+    ],
+    [
+     "Referral Tracker",
+     "Logs referrals in and out and chases missing replies.",
+     "high",
+     "Inbox"
+    ],
+    [
+     "CQC Evidence Folder",
+     "Collects policies, audits, servicing and training into an inspection folder and flags gaps.",
+     "low",
+     "Documents"
+    ],
+    [
+     "Aftercare Sender",
+     "Sends your approved aftercare text after each treatment and books the review.",
+     "medium",
+     "Templates"
+    ]
+   ],
+   "rules": "CQC (England), UK GDPR special-category health data, HCPC/GDC/GMC, DBS, records retention, CCRs."
+  },
+  {
+   "id": "gyms",
+   "name": "Gyms, studios & personal trainers",
+   "pains": [
+    [
+     "Matching payments and chasing failed ones takes hours",
+     "https://gocardless.com/blog/gym-membership-admin"
+    ],
+    [
+     "Freeze and cancel rules confuse members",
+     "https://uk.trustpilot.com/review/www.thegymgroup.com/location/edinburgh-city"
+    ],
+    [
+     "PTs need clear subscription terms",
+     "https://sprintlaw.co.uk/articles/subscription-terms-uk-personal-training-businesses-should-put-in-place/"
+    ]
+   ],
+   "agents": [
+    [
+     "Failed Payment Chaser",
+     "Spots failed payments, sends reminders and payment links, then tells you.",
+     "high",
+     "GoCardless/Stripe"
+    ],
+    [
+     "Freeze & Cancel Handler",
+     "Checks requests against your terms and drafts the reply with the right dates.",
+     "high",
+     "Terms, members"
+    ],
+    [
+     "Win-back",
+     "Messages members who stopped coming, with your offer.",
+     "medium",
+     "Attendance"
+    ],
+    [
+     "Class Changes & Waitlist",
+     "Tells attendees about class changes and moves people up the waitlist.",
+     "low",
+     "Timetable"
+    ],
+    [
+     "PAR-Q & Waiver",
+     "Sends the health questionnaire and waiver and flags 'yes' answers for the trainer.",
+     "high",
+     "Forms"
+    ],
+    [
+     "Session Pack Tracker",
+     "Tracks PT sessions left and drafts the renewal.",
+     "medium",
+     "Diary, payments"
+    ],
+    [
+     "Trainer Qualifications",
+     "Tracks first aid, CIMSPA, insurance and DBS for youth classes.",
+     "low",
+     "Documents"
+    ],
+    [
+     "Trial & Lead Follow-up",
+     "Follows up trial and enquiry leads and books tours.",
+     "low",
+     "Inbox, Diary"
+    ]
+   ],
+   "rules": "CRA/CCRs, DMCC Act subscription rules, UK GDPR, insurance, first aid, DBS for children, Direct Debit Guarantee."
+  },
+  {
+   "id": "pets",
+   "name": "Vets, groomers, kennels & dog walkers",
+   "pains": [
+    [
+     "Boarding and day care need a council licence with record keeping",
+     "https://www.gov.uk/government/publications/animal-activities-licensing-guidance-for-local-authorities/dog-kennel-boarding-licensing-statutory-guidance-for-local-authorities"
+    ],
+    [
+     "Licence fees and renewals vary by council",
+     "https://liverpool.gov.uk/business/licences-and-permits/animal-licences/dog-kennel-boarding"
+    ]
+   ],
+   "agents": [
+    [
+     "Vaccination Records",
+     "Collects vaccination proof per pet and flags expired ones before a booking.",
+     "medium",
+     "Owner uploads"
+    ],
+    [
+     "Pet Profiles",
+     "Builds a profile per pet: vet, food, medicine, temperament, emergency contact.",
+     "medium",
+     "Intake forms"
+    ],
+    [
+     "Licence Renewal",
+     "Tracks council licence, insurance and staff training dates.",
+     "low",
+     "Documents"
+    ],
+    [
+     "Stay Records",
+     "Turns staff notes into the daily records your licence requires.",
+     "medium",
+     "Staff notes"
+    ],
+    [
+     "Walk Scheduler",
+     "Manages regular walk slots, holidays and cover.",
+     "low",
+     "Diary"
+    ],
+    [
+     "Groom Rebook",
+     "Rebooks by coat cycle and flags matted or nervous dog notes.",
+     "low",
+     "Pet history"
+    ],
+    [
+     "Peak-Season Bookings",
+     "Handles the Christmas and summer rush with deposits and a capacity cap.",
+     "high",
+     "Diary, capacity"
+    ],
+    [
+     "Pet Updates",
+     "Sends owners a daily photo and update from staff notes.",
+     "low",
+     "Photos"
+    ],
+    [
+     "Vet Recalls",
+     "Sends vaccine and health-plan recall reminders on the practice's schedule.",
+     "medium",
+     "Practice data"
+    ]
+   ],
+   "rules": "Animal Welfare (Licensing of Activities Involving Animals) Regs 2018, insurance, UK GDPR, CRA."
+  },
+  {
+   "id": "food",
+   "name": "Cafés, restaurants & takeaways",
+   "pains": [
+    [
+     "Temperature and cleaning logs take time",
+     "https://www.foodstandards.gov.scot/science-and-evidence/research-into-the-use-and-perceptions-of-guidance-on-food-safety-and-standards/section-8"
+    ],
+    [
+     "Written food safety records are expected",
+     "https://www.gov.uk/government/publications/safer-food-better-business-for-caterers"
+    ],
+    [
+     "Allergen info must stay current, also on delivery apps",
+     "https://www.food.gov.uk/business-guidance/allergen-checklist-for-food-businesses"
+    ]
+   ],
+   "agents": [
+    [
+     "Food Safety Log",
+     "Prompts staff for opening, closing and fridge checks and builds the SFBB diary.",
+     "medium",
+     "Staff entries"
+    ],
+    [
+     "Allergen Matrix",
+     "Keeps the allergen matrix up to date when a recipe or supplier changes. You verify every change.",
+     "high",
+     "Recipes, supplier specs"
+    ],
+    [
+     "Supplier Invoices",
+     "Matches invoices to orders and flags price rises and credits due.",
+     "medium",
+     "Inbox, accounts"
+    ],
+    [
+     "Staff Certificates",
+     "Tracks food hygiene, allergen training and right-to-work documents.",
+     "low",
+     "Documents"
+    ],
+    [
+     "Rota Draft",
+     "Drafts the rota from availability and bookings and handles swaps.",
+     "low",
+     "Availability"
+    ],
+    [
+     "Table Bookings & Deposits",
+     "Handles party bookings, deposits and no-show follow-up.",
+     "high",
+     "Diary, payment link"
+    ],
+    [
+     "Delivery App Menu Sync",
+     "Keeps prices and allergen text the same on every delivery app.",
+     "medium",
+     "Platform access"
+    ],
+    [
+     "Supplier Reorder",
+     "Drafts weekly orders from stock levels and sales.",
+     "medium",
+     "Stock, sales"
+    ],
+    [
+     "Inspection Prep",
+     "Builds an inspection-ready folder and flags gaps.",
+     "low",
+     "Logs"
+    ]
+   ],
+   "rules": "Food Safety Act 1990, HACCP/SFBB, Natasha's Law and 14 allergens, hygiene rating, right to work, UK GDPR."
+  },
+  {
+   "id": "shops",
+   "name": "Independent shops & makers",
+   "pains": [
+    [
+     "Marketplace payouts do not match sales",
+     "https://linkmybooks.com/blog/the-best-way-to-automate-ecommerce-bookkeeping-for-uk-businesses"
+    ],
+    [
+     "Stock counts across channels are hard to keep right",
+     "https://sellercentral.amazon.co.uk/forums/t/multi-channel-inventory-management-system/542035"
+    ],
+    [
+     "VAT threshold £90,000 rolling and MTD records",
+     "https://www.freeagent.com/blog/accounting-tips-for-e-commerce/"
+    ]
+   ],
+   "agents": [
+    [
+     "Payout Reconciler",
+     "Matches Etsy, Shopify, Amazon and eBay payouts to orders, fees and refunds.",
+     "medium",
+     "Platform exports, bank"
+    ],
+    [
+     "Stock Watcher",
+     "Compares stock across channels and warns before you oversell.",
+     "low",
+     "Channel exports"
+    ],
+    [
+     "Returns & Refunds",
+     "Checks returns against your policy and the law and drafts the reply.",
+     "high",
+     "Orders, policy"
+    ],
+    [
+     "VAT Threshold Watcher",
+     "Tracks rolling 12-month sales against £90,000 and warns early.",
+     "medium",
+     "Sales data"
+    ],
+    [
+     "Where's My Order",
+     "Answers order-status emails from tracking data.",
+     "low",
+     "Inbox, courier tracking"
+    ],
+    [
+     "Materials & Costing",
+     "Tracks materials, supplier prices and cost per item.",
+     "low",
+     "Invoices"
+    ],
+    [
+     "Listing Drafter",
+     "Drafts titles, descriptions and tags from photos and notes.",
+     "low",
+     "Photos"
+    ],
+    [
+     "Product Safety File",
+     "Keeps labelling, GPSR/UKCA evidence and batch records per product and flags gaps.",
+     "medium",
+     "Supplier documents"
+    ],
+    [
+     "Craft Fair Planner",
+     "Tracks fair bookings, fees, insurance and packing lists.",
+     "low",
+     "Diary"
+    ]
+   ],
+   "rules": "Consumer Contracts Regs, Consumer Rights Act, GPSR/UKCA/CE, VAT and MTD, E-Commerce Regs, UK GDPR/PECR, DMCC Act."
+  },
+  {
+   "id": "accountants",
+   "name": "Accountants & bookkeepers",
+   "pains": [
+    [
+     "About 1.2 hours a day per accountant on low-value admin, mostly chasing",
+     "https://www.iris.co.uk/blog/accountancy/accountancy-efficiency-tips/"
+    ],
+    [
+     "1 in 5 firms fell short on AML in 2025",
+     "https://www.accountingweb.co.uk/community/industry-insights/1-in-5-uk-accounting-firms-fail-aml-compliance-how-do-the-rest-get-it"
+    ],
+    [
+     "MTD for Income Tax: getting paper-loving clients digital",
+     "https://www.accountingweb.co.uk/community/industry-insights/preparing-non-digitalised-clients-for-mtd-for-income-tax"
+    ]
+   ],
+   "agents": [
+    [
+     "Records Chaser",
+     "Sends scheduled requests for missing statements, receipts and year-end info and logs what arrived.",
+     "medium",
+     "Client list, checklists"
+    ],
+    [
+     "AML Onboarding Pack",
+     "Collects ID and proof of address, builds the CDD file and flags gaps for the MLRO.",
+     "high",
+     "Intake form, documents"
+    ],
+    [
+     "AML Review Reminder",
+     "Tracks CDD refresh dates and drafts refresh requests.",
+     "medium",
+     "Client register"
+    ],
+    [
+     "MTD Readiness Tracker",
+     "Tracks which clients are in MTD, their software and quarterly dates.",
+     "medium",
+     "Client list"
+    ],
+    [
+     "Deadline Diary",
+     "Builds a filing calendar per client (SA, VAT, CT, accounts, payroll) and sends reminders.",
+     "low",
+     "Year ends, VAT periods"
+    ],
+    [
+     "Engagement Letters",
+     "Fills engagement letters from client data and chases signatures.",
+     "medium",
+     "Templates, e-sign"
+    ],
+    [
+     "Bank Feed Coder",
+     "Suggests categories for transactions into a review queue.",
+     "medium",
+     "Bookkeeping software"
+    ],
+    [
+     "Fee Billing",
+     "Drafts recurring fee invoices and chases overdue fees.",
+     "high",
+     "Accounts, fee schedule"
+    ],
+    [
+     "CIS Client Returns",
+     "For construction clients: collects subcontractor payments and prepares monthly CIS300 figures and statements for you to file.",
+     "high",
+     "Client invoices"
+    ],
+    [
+     "Payroll Inputs Chaser",
+     "Chases clients for hours, starters and leavers before each payroll run.",
+     "medium",
+     "Client list, payroll dates"
+    ]
+   ],
+   "rules": "MTD for VAT and Income Tax, HMRC deadlines, MLR 2017 AML (CDD, 5-year records), CIS, UK GDPR."
+  },
+  {
+   "id": "law",
+   "name": "Solicitors & small law firms",
+   "pains": [
+    [
+     "Weak customer due diligence is the main cause of SRA AML breaches",
+     "https://www.lawsociety.org.uk/topics/anti-money-laundering/lack-of-customer-due-diligence-identified-by-sra-as-main-cause-of-aml-breaches"
+    ],
+    [
+     "A firm was fined for not checking source of funds",
+     "https://todaysconveyancer.co.uk/navigating-compliance-small-law-firms/"
+    ],
+    [
+     "Small firms struggle to stay compliant",
+     "https://legl.com/articles/navigating-compliance-in-small-law-firms-how-1-25-employee-practices-can-stay-compliant-with-limited-resources"
+    ]
+   ],
+   "agents": [
+    [
+     "Client Intake",
+     "Sends terms and ID requests and builds the matter-opening checklist.",
+     "high",
+     "Intake form"
+    ],
+    [
+     "Source of Funds Collector",
+     "Requests and organises source-of-funds evidence and flags missing items.",
+     "high",
+     "Client documents"
+    ],
+    [
+     "CDD File Checker",
+     "Checks each file against your AML checklist and lists missing items.",
+     "medium",
+     "Matter documents"
+    ],
+    [
+     "Matter Updates",
+     "Drafts routine client progress updates from file notes for the solicitor to approve.",
+     "medium",
+     "File notes"
+    ],
+    [
+     "Key Dates Diary",
+     "Pulls key dates from documents into the diary. A person confirms every date.",
+     "medium",
+     "Documents"
+    ],
+    [
+     "Bills & Disbursements",
+     "Drafts interim bills and chases unpaid ones.",
+     "high",
+     "Fee data"
+    ],
+    [
+     "Conveyancing Chaser",
+     "Chases searches, replies and signed documents.",
+     "medium",
+     "Matter email"
+    ],
+    [
+     "Firm Compliance Calendar",
+     "Tracks practising certificates, indemnity insurance and AML reviews.",
+     "low",
+     "Firm dates"
+    ]
+   ],
+   "rules": "SRA Standards and Regulations, SRA Accounts Rules, MLR 2017, UK GDPR."
+  },
+  {
+   "id": "care",
+   "name": "Adult care homes & domiciliary care",
+   "pains": [
+    [
+     "Heavy records: care plans, medication, incidents, supervision, training",
+     "https://birdie.care/blog/cqc-reports"
+    ],
+    [
+     "Daily notes must be written at the visit, not later",
+     "https://www.birdie.care/blog/cqc-evidence-homecare"
+    ],
+    [
+     "Records must be shown to CQC on request",
+     "https://cqc.org.uk/node/3894"
+    ]
+   ],
+   "agents": [
+    [
+     "Training Matrix",
+     "Tracks each carer's mandatory training and books renewals.",
+     "low",
+     "Staff, certificates"
+    ],
+    [
+     "Staff Files",
+     "Checks each file for DBS, right to work, references and flags gaps.",
+     "medium",
+     "HR documents"
+    ],
+    [
+     "Care Plan Reviews",
+     "Lists care plans due for review and prepares the review pack for the manager.",
+     "medium",
+     "Care system dates"
+    ],
+    [
+     "Supervisions & Appraisals",
+     "Schedules supervisions, spot checks and appraisals.",
+     "low",
+     "Staff, Diary"
+    ],
+    [
+     "Visit Notes Auditor",
+     "Flags missing or late daily notes for the manager. Never rewrites notes.",
+     "high",
+     "Care notes"
+    ],
+    [
+     "Incident & Notifications",
+     "Turns incident reports into a log and a draft CQC notification for the manager.",
+     "high",
+     "Incident forms"
+    ],
+    [
+     "CQC Evidence Pack",
+     "Organises evidence against the CQC quality statements.",
+     "medium",
+     "Documents"
+    ],
+    [
+     "Family Updates",
+     "Drafts routine family updates and complaint acknowledgements.",
+     "high",
+     "Email"
+    ],
+    [
+     "Rota Gaps & Cover",
+     "Finds rota gaps and drafts cover requests.",
+     "medium",
+     "Rota"
+    ]
+   ],
+   "rules": "Health and Social Care Act 2008 Regs 2014 (Regs 17, 18, 19), CQC framework, DBS, UK GDPR special-category data, Mental Capacity Act."
+  },
+  {
+   "id": "childrens",
+   "name": "Children's homes & supported living",
+   "pains": [
+    [
+     "Reg 44 independent visit every month",
+     "https://www.gov.uk/government/publications/register-a-childrens-home/responsibilities-of-providers-and-managers-in-ofsted-registered-childrens-homes"
+    ],
+    [
+     "Reg 45 quality review every 6 months",
+     "https://socialcareinspection.blog.gov.uk/2024/10/11/regulation-45-reviews-and-reports-what-you-need-to-know/"
+    ]
+   ],
+   "agents": [
+    [
+     "Reg 44 Visit Prep",
+     "Books the monthly visit, gathers the pack and tracks follow-up actions.",
+     "medium",
+     "Home records"
+    ],
+    [
+     "Reg 45 Report Drafter",
+     "Pulls six months of data into a report skeleton for the manager.",
+     "medium",
+     "Logs"
+    ],
+    [
+     "Notification Prep",
+     "Turns an incident into a draft Ofsted notification for the manager.",
+     "high",
+     "Incident forms"
+    ],
+    [
+     "Staff Vetting & Training",
+     "Tracks DBS, references, training and supervision dates.",
+     "medium",
+     "Staff files"
+    ],
+    [
+     "Placement Paperwork",
+     "Tracks placement plans, risk assessments and review dates per child.",
+     "high",
+     "Child records"
+    ],
+    [
+     "Visits & Reviews Diary",
+     "Keeps social worker visits, reviews and appointments.",
+     "medium",
+     "Calendar"
+    ],
+    [
+     "Safer Recruitment Checker",
+     "Checks applicant files against the checklist. Never decides who to hire.",
+     "high",
+     "Applicant documents"
+    ],
+    [
+     "H&S Logger",
+     "Tracks fire drills, certificates and vehicle checks.",
+     "low",
+     "Certificates"
+    ]
+   ],
+   "rules": "Children's Homes (England) Regs 2015 (Regs 40, 44, 45), Ofsted SCCIF, safer recruitment, DBS, UK GDPR."
+  },
+  {
+   "id": "nurseries",
+   "name": "Nurseries & childminders",
+   "pains": [
+    [
+     "Funded-hours invoicing is complicated",
+     "https://nurseryworld.co.uk/content/features/making-ends-meet-part-7-managing-admin-costs"
+    ],
+    [
+     "Childminders find EYFS paperwork hard",
+     "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1123609/Voices_from_the_childminding_profession.pdf"
+    ]
+   ],
+   "agents": [
+    [
+     "Fee & Funding Invoicer",
+     "Drafts parent invoices from attendance with funded-hours splits.",
+     "high",
+     "Attendance, fee plans"
+    ],
+    [
+     "Funding Code Reminder",
+     "Reminds parents to re-validate 30-hour and tax-free childcare codes.",
+     "medium",
+     "Parent list"
+    ],
+    [
+     "Enquiries & Waiting List",
+     "Replies to enquiries, books viewings and manages the waiting list.",
+     "medium",
+     "Inbox"
+    ],
+    [
+     "Staff Checks",
+     "Tracks paediatric first aid, DBS and safeguarding training.",
+     "low",
+     "Staff records"
+    ],
+    [
+     "Parent Forms",
+     "Chases consents, allergies, medical forms and emergency contacts.",
+     "medium",
+     "Forms"
+    ],
+    [
+     "Accident Records",
+     "Turns staff notes into an accident record and a draft parent note.",
+     "high",
+     "Staff input"
+    ],
+    [
+     "Ofsted Folder",
+     "Keeps policies and risk assessments organised and flags reviews.",
+     "low",
+     "Documents"
+    ],
+    [
+     "Daily Diary",
+     "Drafts end-of-day parent summaries from staff notes.",
+     "medium",
+     "Notes"
+    ],
+    [
+     "Term & Holiday Notices",
+     "Drafts closure, fee-change and term-date notices.",
+     "low",
+     "Parent emails"
+    ]
+   ],
+   "rules": "EYFS framework, Ofsted registration, funding rules, DBS, UK GDPR, ICO registration."
+  },
+  {
+   "id": "tutors",
+   "name": "Tutors, driving instructors & training providers",
+   "pains": [
+    [
+     "Competitor apps sell on reminders, filling gaps and progress tracking",
+     "https://totaldrive.co.uk/"
+    ],
+    [
+     "Prepayment protects against late cancels",
+     "https://goroadie.com/pro"
+    ]
+   ],
+   "agents": [
+    [
+     "Lesson Reminders",
+     "Sends lesson and payment reminders and handles replies.",
+     "low",
+     "Diary"
+    ],
+    [
+     "Cancellation Filler",
+     "Offers freed slots to the waiting list.",
+     "medium",
+     "Diary"
+    ],
+    [
+     "Progress Notes",
+     "Turns quick notes into progress records and a summary for pupils or parents.",
+     "medium",
+     "Notes"
+    ],
+    [
+     "Test Booking Prep",
+     "Tracks theory pass dates, test dates and certificate expiry.",
+     "low",
+     "Pupil records"
+    ],
+    [
+     "Block Booking & Prepay",
+     "Drafts block-booking offers and tracks prepaid hours.",
+     "high",
+     "Payments"
+    ],
+    [
+     "Instructor Compliance",
+     "Tracks check tests, DBS, badge, insurance and MOT.",
+     "low",
+     "Documents"
+    ],
+    [
+     "Course Enrolment & Certificates",
+     "Collects learner details and sends certificate-expiry reminders.",
+     "medium",
+     "Learner list"
+    ],
+    [
+     "Safeguarding Records",
+     "Tracks DBS, parent consent and session logs for under-18s.",
+     "high",
+     "Client records"
+    ]
+   ],
+   "rules": "DVSA ADI rules, DBS, UK GDPR, CCRs, awarding-body records."
+  },
+  {
+   "id": "events",
+   "name": "Events, venues & wedding suppliers",
+   "pains": [
+    [
+     "Fast replies to enquiries win bookings",
+     "https://moposa.com/insider-view/automate-your-wedding-enquiries-3-ways-to-speed-up-your-response-times"
+    ],
+    [
+     "Records scattered across email, contracts and payments",
+     "https://guidesforbrides.co.uk/business-information/crm-systems-wedding-venues-suppliers"
+    ],
+    [
+     "Deposits fall through the cracks",
+     "https://www.studioninja.co/?p=11944"
+    ]
+   ],
+   "agents": [
+    [
+     "Enquiry Responder",
+     "Replies in minutes with availability, a price guide and viewing options.",
+     "medium",
+     "Inbox, Diary"
+    ],
+    [
+     "Quote & Contract",
+     "Builds quotes and contracts with clear fees and terms.",
+     "high",
+     "Templates"
+    ],
+    [
+     "Payment Schedule Chaser",
+     "Tracks deposits and instalments and sends reminders and receipts.",
+     "high",
+     "Bookings"
+    ],
+    [
+     "Supplier Coordination",
+     "Collects supplier details and arrival times into one run sheet.",
+     "medium",
+     "Supplier list"
+    ],
+    [
+     "Final Details Collector",
+     "Chases guest numbers, dietary needs and timings before the deadline.",
+     "low",
+     "Couple contacts"
+    ],
+    [
+     "Run Sheet Builder",
+     "Turns the details into a day plan and staff briefing.",
+     "low",
+     "Details"
+    ],
+    [
+     "Venue Documents",
+     "Tracks insurance, fire risk assessment, certificates and licences.",
+     "low",
+     "Documents"
+    ],
+    [
+     "Post-Event Follow-up",
+     "Sends thanks, asks for a testimonial and anniversary messages.",
+     "low",
+     "Client list"
+    ]
+   ],
+   "rules": "Licensing Act 2003, fire safety order, CCRs and CMA guidance on deposits, Natasha's Law, PPL/PRS, UK GDPR/PECR."
+  },
+  {
+   "id": "charities",
+   "name": "Charities & community groups",
+   "pains": [
+    [
+     "20% of charities find Gift Aid hard to claim",
+     "https://www.civilsociety.co.uk/news/one-fifth-of-charity-leaders-report-difficulties-in-claiming-gift-aid-cfg-survey-shows.html"
+    ],
+    [
+     "Volunteers, regulation and trustee time are top pressures",
+     "https://cfg.org.uk/small_charity_week_2026_what_we_heard_and_what_comes_next"
+    ]
+   ],
+   "agents": [
+    [
+     "Gift Aid Claim Prep",
+     "Checks donations against declarations and prepares the HMRC claim for you to submit.",
+     "high",
+     "Donations, declarations"
+    ],
+    [
+     "Donor Thank-yous",
+     "Drafts thank-yous and receipts and tracks lapsed donors.",
+     "medium",
+     "Donor list"
+    ],
+    [
+     "Volunteer Onboarding",
+     "Sends packs, collects references and tracks DBS and training.",
+     "high",
+     "Volunteer list"
+    ],
+    [
+     "Volunteer Rota",
+     "Schedules shifts, sends reminders and fills gaps.",
+     "low",
+     "Availability"
+    ],
+    [
+     "Trustee Meeting Packs",
+     "Drafts agendas, writes minutes from notes and tracks actions.",
+     "low",
+     "Notes"
+    ],
+    [
+     "Grant Tracker",
+     "Tracks deadlines and reporting dates and drafts report skeletons.",
+     "medium",
+     "Funder list"
+    ],
+    [
+     "Charity Compliance Calendar",
+     "Tracks annual return, accounts, insurance and trustee terms.",
+     "low",
+     "Key dates"
+    ],
+    [
+     "Safeguarding Records",
+     "Tracks safeguarding training and DBS renewals.",
+     "high",
+     "Staff/volunteer list"
+    ]
+   ],
+   "rules": "Charities Act 2011, Charity Commission returns, Gift Aid rules, Fundraising Regulator code, DBS, UK GDPR/PECR."
+  }
+ ]
+}
