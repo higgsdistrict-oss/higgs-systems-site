@@ -51,7 +51,7 @@ a{touch-action:manipulation}
   text-align:center;text-wrap:balance;
 }
 .demo-flag b{color:var(--mint);font-weight:700}
-.demo-flag a{color:#fff;display:inline-block;padding:10px 6px;margin:-10px 0;text-underline-offset:3px}
+.demo-flag a{color:#fff;display:inline-flex;align-items:center;min-height:44px;padding:10px 8px;margin:-10px 0;text-underline-offset:3px}
 .demo-flag a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:4px}
 .demo-flag .home{font-family:var(--font-display);font-weight:700;color:#fff;text-decoration:none}
 .demo-flag .home i{
@@ -87,7 +87,7 @@ nav.tabs{
   touch-action:pan-x pan-y;
 }
 nav.tabs button{
-  flex:none;min-height:40px;
+  flex:none;min-height:44px;
   border:1px solid rgba(10,26,22,.10);background:var(--paper);
   border-radius:999px;padding:7px 14px;
   font-family:var(--font-display);font-size:14px;font-weight:700;cursor:pointer;color:var(--ink2);
@@ -135,7 +135,7 @@ main{max-width:1020px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-le
 .btn:active{transform:scale(.97)}
 .btn.amber{background:var(--amber);color:#fff;box-shadow:0 2px 6px rgba(15,81,62,.24)}
 .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid rgba(10,26,22,.18)}
-.btn.sm{min-height:40px;padding:0 14px;font-size:13.5px}
+.btn.sm{min-height:44px;padding:0 14px;font-size:13.5px}
 .btn:disabled{opacity:.4;cursor:default;transform:none}
 @media (hover:hover){
   .btn:hover{background:var(--ink2)}
@@ -181,7 +181,7 @@ th,td:not(:first-child){overflow-wrap:normal}
 }
 .day-btn{
   position:relative;
-  min-height:42px;padding:6px 8px;
+  min-height:44px;padding:6px 8px;
   border:1px solid rgba(10,26,22,.10);border-radius:11px;
   background:var(--paper);color:var(--ink2);
   font-family:var(--font-display);font-size:13.5px;font-weight:700;
