@@ -22,7 +22,7 @@ main{max-width:1000px;margin:0 auto;padding:16px}
 .btn.amber{background:var(--amber);color:var(--ink)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.sm{min-height:34px;padding:0 12px;font-size:13.5px}
 .btn:disabled{opacity:.4;cursor:default}
 label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:8px 0 4px}
-input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 textarea{min-height:80px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
@@ -68,16 +68,16 @@ th,td:not(:first-child){overflow-wrap:normal}
 const LIST=[['Call-out / first hour',85],['Labour, per day (one tradesperson)',240],['Labour, per day (two-person team)',440],['Small works, half day',140],['Materials allowance (as agreed)',150],['Additional hour labour',45],['Site clear & waste removal',120],['Skip hire (6 yard)',280],['Snagging visit',75]];
 const VAT=0.2;
 const RATE=24;const h=n=>String(Math.round(n*100)/100);const DAYS=['Mon','Tue','Wed','Thu','Fri'];
-const tsSeed=()=>({staff:['Dan Mercer','Lee Ashworth','Sam Okafor','Kyle Brennan'],
- log:[['Kyle Brennan',211,'Mon',3],['Dan Mercer',212,'Mon',8],['Lee Ashworth',212,'Mon',8],['Dan Mercer',212,'Tue',8],['Lee Ashworth',212,'Tue',8],['Sam Okafor',210,'Tue',8],['Dan Mercer',212,'Wed',7.5],['Lee Ashworth',212,'Wed',7.5],['Sam Okafor',210,'Wed',8]],
- on:{'Sam Okafor':{job:210,start:'08:00'},'Kyle Brennan':{job:213,start:'09:05'}}});
+const tsSeed=()=>({staff:['Corin Halden','Ivo Fenlow','Tobin Quill','Perrin Lumen'],
+ log:[['Perrin Lumen',211,'Mon',3],['Corin Halden',212,'Mon',8],['Ivo Fenlow',212,'Mon',8],['Corin Halden',212,'Tue',8],['Ivo Fenlow',212,'Tue',8],['Tobin Quill',210,'Tue',8],['Corin Halden',212,'Wed',7.5],['Ivo Fenlow',212,'Wed',7.5],['Tobin Quill',210,'Wed',8]],
+ on:{'Tobin Quill':{job:210,start:'08:00'},'Perrin Lumen':{job:213,start:'09:05'}}});
 const seed=()=>({jobs:[
- {id:213,cust:'Hartley Lettings',addr:'Flat 2, 88 High St',lines:[[3,1]],status:'booked',when:'Thu 9am'},
- {id:212,cust:'R. Patel',addr:'4 Mill Lane',lines:[[2,3],[4,1]],status:'invoiced',age:1,rem:['Invoice texted & emailed','Polite reminder queued for day 3 and day 7']},
- {id:211,cust:'Mrs Adams',addr:'12 Elm Rd',lines:[[0,1],[5,2]],status:'paid',sent:'Mon',paid:'Wed'},
- {id:210,cust:'J. Clarke',addr:'27 Oak Ave',lines:[[1,3],[4,1]],status:'booked',when:'Tue to Thu'},
- {id:209,cust:'Brook Café',addr:'3 Canal St',lines:[[0,1],[5,1]],status:'invoiced',age:9,rem:['Day 3 and day 7 reminders sent']},
- {id:208,cust:'K. Hughes',addr:'16 Station Rd',lines:[[1,1],[4,1]],status:'invoiced',age:16,rem:['Day 3, 7 and 14 reminders sent']}],
+ {id:213,cust:'Fenlark Lettings',addr:'Flat 2, 88 High St',lines:[[3,1]],status:'booked',when:'Thu 9am'},
+ {id:212,cust:'K. Fenlow',addr:'4 Mill Lane',lines:[[2,3],[4,1]],status:'invoiced',age:1,rem:['Invoice texted & emailed','Polite reminder queued for day 3 and day 7']},
+ {id:211,cust:'M. Whitaker',addr:'12 Elm Rd',lines:[[0,1],[5,2]],status:'paid',sent:'Mon',paid:'Wed'},
+ {id:210,cust:'J. Quill',addr:'27 Oak Ave',lines:[[1,3],[4,1]],status:'booked',when:'Tue to Thu'},
+ {id:209,cust:'Lanternwick Café',addr:'3 Canal St',lines:[[0,1],[5,1]],status:'invoiced',age:9,rem:['Day 3 and day 7 reminders sent']},
+ {id:208,cust:'R. Dapple',addr:'16 Station Rd',lines:[[1,1],[4,1]],status:'invoiced',age:16,rem:['Day 3, 7 and 14 reminders sent']}],
  draft:{cust:'',addr:'',lines:[]},next:214,ts:tsSeed()});
 let S=JSON.parse(localStorage.getItem('h_delrae-enterprises-ltd-68371a_v3')||'null')||seed();if(!S.ts)S.ts=tsSeed();const save=()=>localStorage.setItem('h_delrae-enterprises-ltd-68371a_v3',JSON.stringify(S));
 const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -93,7 +93,7 @@ const ST={quote:['Quote sent','warn'],booked:['Booked','ok'],done:['Job done','o
 const lines=ls=>`<table><tr><th>Item</th><th>Qty</th><th style="text-align:right">Price</th></tr>${ls.map(([i,q])=>`<tr><td>${LIST[i][0]}</td><td>${q}</td><td style="text-align:right">${gbp(LIST[i][1]*q)}</td></tr>`).join('')}
  <tr><td colspan="2">Net</td><td style="text-align:right">${gbp(net(ls))}</td></tr><tr><td colspan="2">VAT 20% (sample setting)</td><td style="text-align:right">${gbp(net(ls)*VAT)}</td></tr><tr><td colspan="2"><b>Total</b></td><td style="text-align:right"><b>${gbp(tot(ls))}</b></td></tr></table>`;
 function render(){const A=$('#app'),D=S.draft;
-if(tab==='quote'){A.innerHTML=`<div class="card"><h2>New quote, on site</h2><div class="grid g2"><div><label>Customer</label><input id="c" value="${esc(D.cust)}" placeholder="e.g. Mr Jones"></div><div><label>Address</label><input id="a" value="${esc(D.addr)}" placeholder="Street"></div></div>
+if(tab==='quote'){A.innerHTML=`<div class="card"><h2>New quote, on site</h2><div class="grid g2"><div><label>Customer</label><input id="c" aria-label="Customer" value="${esc(D.cust)}" placeholder="e.g. Mr Jones"></div><div><label>Address</label><input id="a" aria-label="Address" value="${esc(D.addr)}" placeholder="Street"></div></div>
  <label>Add from your price list</label><div class="grid g2">${LIST.map((l,i)=>`<button class="slot" data-i="${i}" style="text-align:left">${l[0]}<br><span class="muted">${gbp(l[1])}</span></button>`).join('')}</div></div>
  <div class="card"><h2>Quote</h2>${D.lines.length?lines(D.lines)+`<p><button class="btn ghost sm" id="clr">Clear</button></p>`:'<p class="muted">Tap items above.</p>'}<p><button class="btn amber" id="send" ${D.lines.length?'':'disabled'}>Text quote to customer</button></p></div>`;
  const keep=()=>{D.cust=$('#c').value;D.addr=$('#a').value};$('#c').oninput=keep;$('#a').oninput=keep;
@@ -103,13 +103,13 @@ if(tab==='quote'){A.innerHTML=`<div class="card"><h2>New quote, on site</h2><div
   sheet(`<h2>Quote #${j.id} sent ✓</h2><p>${esc(j.cust)} would get a text with a link to view and accept it (demo, nothing sent): <b>${gbp(tot(j.lines))}</b> inc VAT.</p><p class="muted">Open <b>2 · Customer view</b> to see what they see, and accept it as them.</p>`);render()}}
 if(tab==='cust'){const q=S.jobs.find(j=>j.status==='quote');if(!q){A.innerHTML='<div class="card"><p class="muted">No open quotes. Make one in tab 1.</p></div>';return}
  A.innerHTML=`<div class="card" style="max-width:480px;margin:0 auto"><div class="phone"><div class="bubble">Delrae Enterprises Ltd: your quote #${q.id} is ready. Tap to view.</div></div><h2 style="margin-top:14px">Quote #${q.id} for ${esc(q.cust)}</h2>${lines(q.lines)}
- <label>Choose a date</label><select id="when"><option>Tue 9am</option><option>Wed 1pm</option><option>Fri 9am</option></select><p><button class="btn amber" id="acc">Accept quote &amp; book</button> <button class="btn ghost" id="q">Ask a question</button></p></div>`;
+ <label>Choose a date</label><select id="when" aria-label="Choose a date"><option>Tue 9am</option><option>Wed 1pm</option><option>Fri 9am</option></select><p><button class="btn amber" id="acc">Accept quote &amp; book</button> <button class="btn ghost" id="q">Ask a question</button></p></div>`;
  $('#acc').onclick=()=>{q.status='booked';q.when=$('#when').value;save();go('jobs');toast(`${q.cust} accepted. Booked ${q.when} ✓`)};$('#q').onclick=()=>toast('Their question would land in your inbox and on the job')}
 if(tab==='jobs'){A.innerHTML=S.jobs.map(j=>`<div class="card"><div class="row" style="padding-top:0"><div><b>#${j.id} · ${esc(j.cust)}</b><br><span class="muted">${[j.addr,j.when].filter(x=>x&&x!=='—').map(esc).join(' · ')}</span></div><span class="pill ${ST[j.status][1]}">${ST[j.status][0]}</span></div>
  <div class="row"><span>${j.lines.map(([i,q])=>LIST[i][0]+(q>1?' ×'+q:'')).join(', ')}</span><b>${gbp(tot(j.lines))}</b></div>
  ${j.notes?`<p class="muted">Notes: ${esc(j.notes)}</p>`:''}${j.status==='booked'?`<p><button class="btn sm" data-done="${j.id}">Mark job done</button></p>`:''}${j.status==='done'?`<p class="muted">${j.photos} photos attached</p><p><button class="btn amber sm" data-inv="${j.id}">Send invoice</button></p>`:''}
  ${j.status==='invoiced'?`<p class="muted">${(j.rem||['Reminder set for day 3 and day 7']).join(' · ')}</p><p><button class="btn ghost sm" data-pay="${j.id}">Customer pays (demo)</button></p>`:''}</div>`).join('');
- A.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const j=S.jobs.find(x=>x.id==b.dataset.done);sheet(`<h2>Finish job #${j.id}</h2><label>Notes</label><textarea id="nt">Work completed and checked with the customer. Site left clean.</textarea><label>Photos</label><p class="muted">Your version opens the phone camera. Demo adds 3 photos.</p><button class="btn" id="fin">Save &amp; finish</button>`);
+ A.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const j=S.jobs.find(x=>x.id==b.dataset.done);sheet(`<h2>Finish job #${j.id}</h2><label>Notes</label><textarea id="nt" aria-label="Notes">Work completed and checked with the customer. Site left clean.</textarea><label>Photos</label><p class="muted">Your version opens the phone camera. Demo adds 3 photos.</p><button class="btn" id="fin">Save &amp; finish</button>`);
   $('#fin').onclick=()=>{j.notes=$('#nt').value.trim();j.status='done';j.photos=3;save();closeSheet();render();toast('Job saved with photos and notes')}});
  A.querySelectorAll('[data-inv]').forEach(b=>b.onclick=()=>{const j=S.jobs.find(x=>x.id==b.dataset.inv);j.status='invoiced';j.age=0;j.rem=['Invoice texted & emailed','Polite reminder queued for day 3 and day 7'];save();render();
   sheet(`<h2>Invoice #${j.id}</h2><p class="muted">Would be sent to ${esc(j.cust)} with a pay-by-bank link (demo, nothing sent).</p>${lines(j.lines)}<p class="muted">Payment terms 7 days. Reminders go out by themselves until it's paid.</p>`)});
@@ -126,9 +126,9 @@ if(tab==='ts'){const T=S.ts,me=$('#who')?$('#who').value:(T.me||T.staff[0]);T.me
  const ppl=T.staff.map(n=>[n,...DAYS.map(d=>hrs(r=>r[0]===n&&r[2]===d)),hrs(r=>r[0]===n)]);
  const jobs=[...new Set(T.log.map(r=>r[1]))].sort().map(id=>{const j=S.jobs.find(x=>x.id===id),hh=hrs(r=>r[1]===id);return{id,c:j?j.cust:'Job',hh,cost:hh*RATE,val:j?net(j.lines):0}});
  A.innerHTML=`<div class="card" style="max-width:480px"><h2>Clock in on your phone</h2><p class="muted" style="margin:0 0 6px">What a team member sees. Time only, no GPS tracking.</p>
- <label>I am</label><select id="who">${T.staff.map(n=>`<option ${n===me?'selected':''}>${n}</option>`).join('')}</select>
+ <label>I am</label><select id="who" aria-label="I am">${T.staff.map(n=>`<option ${n===me?'selected':''}>${n}</option>`).join('')}</select>
  ${cur?`<div class="phone" style="margin-top:10px"><b>On site at #${cur.job}</b> · ${esc((S.jobs.find(x=>x.id===cur.job)||{}).cust||'')}<br><span class="muted">Clocked in ${cur.start}</span></div><p><button class="btn" id="cout">Clock out</button></p>`
- :`<label>Job</label><select id="job">${live.map(j=>`<option value="${j.id}">#${j.id} · ${esc(j.cust)}</option>`).join('')||'<option value="">No open jobs</option>'}</select><p><button class="btn amber" id="cin" ${live.length?'':'disabled'}>Clock in</button></p>`}</div>
+ :`<label>Job</label><select id="job" aria-label="Job">${live.map(j=>`<option value="${j.id}">#${j.id} · ${esc(j.cust)}</option>`).join('')||'<option value="">No open jobs</option>'}</select><p><button class="btn amber" id="cin" ${live.length?'':'disabled'}>Clock in</button></p>`}</div>
  <div class="card"><h2>On site now</h2>${Object.entries(T.on).map(([n,o])=>`<div class="row"><div><b>${esc(n)}</b><br><span class="muted">#${o.job} · ${esc((S.jobs.find(x=>x.id===o.job)||{}).cust||'')}</span></div><span class="pill ok">since ${o.start}</span></div>`).join('')||'<p class="muted">Nobody clocked in.</p>'}</div>
  <div class="card"><h2>This week per person</h2><div class="tsw"><table class="ts"><tr><th>Name</th>${DAYS.map(d=>`<th>${d}</th>`).join('')}<th style="text-align:right">Total</th></tr>${ppl.map(p=>`<tr><td>${esc(p[0])}</td>${p.slice(1,6).map(x=>`<td>${x?h(x):'·'}</td>`).join('')}<td style="text-align:right"><b>${h(p[6])}h</b></td></tr>`).join('')}</table></div><p><button class="btn ghost sm" id="tcsv">Download for wages (CSV)</button></p></div>
  <div class="card"><h2>Per job (job costing)</h2>${jobs.map(j=>`<div class="row"><div><b>#${j.id} · ${esc(j.c)}</b><br><span class="muted">${h(j.hh)} ${j.hh===1?'hour':'hours'} · labour cost ${gbp(j.cost)} at £${RATE}/h</span></div><span class="pill ${j.cost>j.val?'bad':'ok'}">${j.cost>j.val?'Over quote · ':''}quoted ${gbp(j.val)} ex VAT</span></div>`).join('')}<p class="muted">Your version uses each person's real pay rate.</p></div>`;

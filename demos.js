@@ -7,27 +7,27 @@ const row=(t,tag,cls)=>`<div class="row new"><span>${esc(t)}</span><span class="
 
 // Each demo: steps shown on the left, and per step the rows that appear/change on the phone.
 const DEMOS=[
- {id:'care',tab:'Care home',bar:['Rota','Oak Lodge · demo'],title:'A sick call at 6am, covered before breakfast',
+ {id:'care',tab:'Care home',bar:['Rota','Alderfen House · demo'],title:'A sick call at 6am, covered before breakfast',
   sub:'A support worker calls in sick. The system finds who can cover without breaking hours or training rules.',
   steps:[
-   ['Sam reports sick for the 8am shift',[['Sat 8am · Sam K.','Sick','bad'],['Sat 8am · 2:1 cover','1 short','warn']]],
-   ['System checks who is free, trained and under their hours',[['Priya R. · trained, 32h','Free','ok'],['Dan M. · first aid expired','Blocked','bad']]],
-   ['Priya accepts on her phone',[['Priya R. accepted','Covered','ok']]],
+   ['Callum reports sick for the 8am shift',[['Sat 8am · Callum D.','Sick','bad'],['Sat 8am · 2:1 cover','1 short','warn']]],
+   ['System checks who is free, trained and under their hours',[['Tamsin H. · trained, 32h','Free','ok'],['Declan V. · first aid expired','Blocked','bad']]],
+   ['Tamsin accepts on her phone',[['Tamsin H. accepted','Covered','ok']]],
    ['Manager sees it logged, with the audit trail',[['Rota updated · 06:14','Saved','ok']]]]},
- {id:'trades',tab:'Trades',bar:['Jobs','Hollis Plumbing · demo'],title:'Quote on site, paid by Friday',
+ {id:'trades',tab:'Trades',bar:['Jobs','Bramblewick Heating · demo'],title:'Quote on site, paid by Friday',
   sub:'From the customer\'s kitchen to money in the bank, without paperwork at night.',
   steps:[
    ['Quote built on site from your price list',[['Boiler service + valve','£185','warn']]],
-   ['Customer accepts by text link',[['Mrs Adams accepted','Booked Tue','ok']]],
+   ['Customer accepts by text link',[['M. Whitaker accepted','Booked Tue','ok']]],
    ['Job done: photos and gas cert attached',[['Job #214 complete','3 photos','ok']]],
    ['Invoice sent, reminder goes out by itself',[['Invoice #214 · £185','Sent','warn'],['Reminder day 3','Paid','ok']]]]},
- {id:'salon',tab:'Salon',bar:['Bookings','Studio Nine · demo'],title:'No-shows down, diary full',
+ {id:'salon',tab:'Salon',bar:['Bookings','Quillmere Studio · demo'],title:'No-shows down, diary full',
   sub:'Clients book themselves, pay a deposit and get reminders. Gaps get filled from your waiting list.',
   steps:[
    ['Client books online at 11pm',[['Fri 2pm · Cut & colour','Booked','ok']]],
    ['Deposit taken, reminder sent the day before',[['Deposit £15','Paid','ok'],['Reminder · Thu 2pm','Sent','ok']]],
    ['A 4pm client cancels',[['Fri 4pm · Restyle','Cancelled','bad']]],
-   ['Waiting list offered the slot; filled in minutes',[['Fri 4pm · Jess T.','Filled','ok']]]]}
+   ['Waiting list offered the slot; filled in minutes',[['Fri 4pm · Keira W.','Filled','ok']]]]}
 ];
 
 applyI18n();langSwitcher($('#lang'));
@@ -72,7 +72,8 @@ $('#heroFeed').innerHTML=HERO.map((r,k)=>row(...r).replace('class="row new"',`cl
 
 // Industries + pricing
 const S=window.SYS||{industries:[],tiers:{}};
-const IN=window.T('ind')||{};$('#indGrid').innerHTML=S.industries.map(i=>`<a class="ind" href="interview.html?industry=${i.id}"><h3>${esc(IN[i.id]||i.name)}</h3>${LANG==='en'?`<span>${esc((i.hook||'').split('.')[0])}</span>`:''}</a>`).join('');
+const IN=window.T('ind')||{};const PAGE={trades:'/trades/',salons:'/salons/',clinics:'/clinics/','adult-care':'/care/','childrens-homes':'/care/'};
+$('#indGrid').innerHTML=S.industries.map(i=>{const href=(LANG==='en'&&PAGE[i.id])?PAGE[i.id]:'interview.html?industry='+i.id;return `<a class="ind" href="${href}"><h3>${esc(IN[i.id]||i.name)}</h3>${LANG==='en'?`<span>${esc((i.hook||'').split('.')[0])}</span>`:''}</a>`}).join('');
 const tr=(k,e)=>window.T(k,e),TT=window.T('tiers')||{};const T=S.tiers,P=[
  ['essentials',['Up to 3 tools (e.g. bookings, reminders, invoices)','One location, unlimited staff','Phone and desktop','Email support','1 change a month included','Reminders sent for you, automatically','Reply within 2 working days']],
  ['professional',['Up to 7 tools, shaped to your workflow','Up to 3 locations','Customer or family portal','Owner dashboard and reports','Records moved over for you','3 changes a month included','Payments chased for you, automatically','Reply within 1 working day'],true],
@@ -82,6 +83,6 @@ $('#priceGrid').innerHTML=P.map(([k,f,best])=>{const t=T[k]||{};return `<div cla
 // On phones, keep the main button in reach whenever no other one is on screen.
 const seen=new Set(),dock=$('#dock');
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));dock.classList.toggle('on',!seen.size)});
-['.hero .cta','#industries','#pricing','.final','footer'].forEach(q=>io.observe($(q)));
+['.hero .cta','#see .cta','#industries','#pricing','.final','footer'].forEach(q=>{const el=$(q);if(el)io.observe(el)});
 $('#indAll').onclick=e=>{$('#indGrid').classList.add('all');e.target.remove()};
 })();

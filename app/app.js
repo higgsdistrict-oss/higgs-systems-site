@@ -1,25 +1,25 @@
 // Higgs Systems app demo. Everything here is demo data, clearly labelled. Nothing is sent anywhere.
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY = 'hubDemo1';
+const KEY = 'hubDemoFic1';
 let CAT, S = Object.assign({ind:'trades', tab:'today', plan:'team', agents:{}, done:{}, chat:[], conn:{}, trust:{}, declined:{}, offer:null}, JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 
 // Demo businesses (made up, labelled Demo)
-const BIZ = {trades:'Hughes Plumbing & Heating', salons:'Studio Nine Hair', accountants:'Clarke & Co Accountants', construction:'Ridgeway Build Ltd', cleaning:'Brightside Cleaning', transport:'Swift Move Removals', lettings:'Parkside Lettings', estate:'Oakfield Estate Agents', clinics:'Movewell Physio', gyms:'Forge Fitness', pets:'Happy Paws Kennels', food:'The Corner Café', shops:'Hedge & Thread Makers', law:'Barlow Legal', care:'Willow Lodge Care', childrens:'Harbour House', nurseries:'Little Acorns Nursery', tutors:'Steady Drive School', events:'The Old Barn Venue', charities:'Tamworth Community Pantry'};
+const BIZ = {trades:'Bramblewick Heating & Plumbing', salons:'Quillmere Studio', accountants:'Pellworth & Co Accountants', construction:'Thornbeck Build Ltd', cleaning:'Lumenfold Cleaning', transport:'Driftlane Removals', lettings:'Fenlark Lettings', estate:'Mossbarrow Estate Agents', clinics:'Nimbry Physio', gyms:'Cinderloft Fitness', pets:'Puddlewick Kennels', food:'The Lanternwick Café', shops:'Spindle & Bracken Makers', law:'Quenby Legal', care:'Alderfen House Care', childrens:'Pebblewick House', nurseries:'Dapplefern Nursery', tutors:'Lantern Mile School', events:'The Glasswick Venue', charities:'Northmere Community Pantry'};
 
 // Hand-written approval cards for the three lead demos. Others are built from the catalog.
 const CARDS = {
-  trades:[['Job Completion Invoicer','Invoice Mrs Patel £340','Boiler repair finished today. Quote £290 plus £50 for the extra valve you noted. Send invoice INV-1043 with your bank details?'],
-          ['Quote Chaser','Follow up the bathroom quote','Tom Reid has not replied to the £4,200 bathroom quote sent 3 days ago. Send a friendly follow-up?'],
+  trades:[['Job Completion Invoicer','Invoice Mrs Whitaker £340','Boiler repair finished today. Quote £290 plus £50 for the extra valve you noted. Send invoice INV-1043 with your bank details?'],
+          ['Quote Chaser','Follow up the bathroom quote','Corin Halden has not replied to the £4,200 bathroom quote sent 3 days ago. Send a friendly follow-up?'],
           ['Annual Service Reminder','6 boiler services due in January','Send each customer a booking link with your free slots in weeks 1 and 2?'],
-          ['Callback & Snagging','Kitchen tap leaking again','Mr Green says the tap you fitted on 12 Nov is dripping. Offer Thursday 9am as a no-charge callback?']],
-  salons:[['Deposit & No-Show','Amy L. missed her 2pm colour','Your terms say the £20 deposit is kept for no-shows. Keep it and send a polite rebook message?'],
-          ['Waitlist Filler','Saturday 11am is free','Jess B. is top of the waitlist for a Saturday cut. Offer her the slot for 30 minutes before trying the next person?'],
+          ['Callback & Snagging','Kitchen tap leaking again','Mr Vellacott says the tap you fitted on 12 Nov is dripping. Offer Thursday 9am as a no-charge callback?']],
+  salons:[['Deposit & No-Show','Elowen R. missed her 2pm colour','Your terms say the £20 deposit is kept for no-shows. Keep it and send a polite rebook message?'],
+          ['Waitlist Filler','Saturday 11am is free','Nia B. is top of the waitlist for a Saturday cut. Offer her the slot for 30 minutes before trying the next person?'],
           ['Patch Test Tracker','3 patch tests out of date','Three colour clients next week have a patch test over 12 months old. Book a test for each?'],
           ['Rebooking Nudge','14 clients are due a rebook','They usually visit every 6 weeks. Send the rebook message to the 14 who said yes to texts?']],
   accountants:[['Records Chaser','11 clients still owe bank statements','Self assessment deadline is 31 Jan. Send reminder 2 of 3 with their upload link?'],
-          ['CIS Client Returns','CIS300 for Ridgeway Build is ready','4 subcontractors, £1,860 deducted, all verified. Due 19 Dec. Check the figures before you file?'],
+          ['CIS Client Returns','CIS300 for Thornbeck Build is ready','4 subcontractors, £1,860 deducted, all verified. Due 19 Dec. Check the figures before you file?'],
           ['AML Review Reminder','5 CDD refreshes due','Five long-standing clients need updated ID. Send the refresh request?'],
           ['Fee Billing','December fee invoices ready','38 monthly clients, £6,410 in total. Send them all on 1 Dec as usual?']]
 };
@@ -30,24 +30,24 @@ const FEED = {
 };
 // What the owner sees when they tap View: the real thing that will be sent.
 const PREVIEW = {
-  'trades:0':{type:'doc', d:{kind:'Invoice', no:'INV-1043', ref:'Job 2291 · boiler repair', cust:'consumer', place:'home', to:['Mrs A. Patel','9 Rowan Close','Tamworth B77 2PQ'], lines:[['Labour: boiler repair, replace diverter valve',3,60],['Diverter valve (Worcester 87161429830)',1,110],['Pressure relief valve (extra, agreed on site)',1,50]], vat:false, terms:'Payment due within 14 days. Parts carry the maker\'s warranty; our labour is guaranteed for 12 months.'}},
-  'trades:1':{type:'msg', ch:'Email', to:'Tom Reid', attach:{kind:'Quote', no:'Q-0312', ref:'Bathroom refit', cust:'consumer', place:'home', to:['Tom Reid','41 Elm Close','Tamworth B79 8LT'], lines:[['Strip out existing bathroom and remove waste',1,650],['Supply and fit bath, basin, WC and taps (client-chosen range)',1,2350],['Thermostatic shower and screen',1,780],['Tiling: walls and floor, 18 m²',1,420]], vat:false, back:3, terms:'Quote valid for 30 days. Price includes the labour and materials listed.'}, subject:'Your bathroom quote', body:'Hi Tom,\n\nJust checking you got the quote for your bathroom (£4,200, sent on Friday). Happy to answer any questions or change anything.\n\nWe can start from 13 January if that suits.\n\nThanks,\nDave\nHughes Plumbing & Heating'},
-  'trades:2':{type:'list', marketing:true, intro:'These 6 customers get a text with your free slots:', rows:[['Mrs Bell','Last service 9 Jan 2026'],['K. Ahmed','Last service 12 Jan 2026'],['J. Shah','Last service 15 Jan 2026'],['P. Lowe','Last service 18 Jan 2026'],['R. Evans','Last service 20 Jan 2026'],['S. Clarke','Last service 24 Jan 2026']], msg:{ch:'Text', body:'Hi [name], your boiler service is due in January. Pick a slot here: [booking link]. Hughes Plumbing & Heating'}},
-  'trades:3':{type:'msg', ch:'Text', to:'Mr Green', body:'Hi Mr Green, sorry the tap is dripping. We will fix it free of charge. Can we come Thursday at 9am? Reply YES or suggest another time. Dave, Hughes Plumbing'},
-  'salons:0':{type:'msg', ch:'Text', to:'Amy L.', body:'Hi Amy, we missed you at 2pm today. As in our booking terms, the £20 deposit covers the missed slot. We would love to see you again: book here [link]. Studio Nine'},
-  'salons:1':{type:'msg', ch:'Text', to:'Jess B.', body:'Hi Jess, a Saturday 11am cut has come free. Want it? Reply YES in the next 30 minutes and it is yours. Studio Nine'},
-  'salons:2':{type:'list', intro:'Last patch test for these clients:', rows:[['Priya M.','Last test 2 Oct 2025'],['Hannah T.','Last test 14 Nov 2025'],['Lou F.','No test on record']], msg:{ch:'Text', body:'Hi [name], before your colour on [date] we need a quick patch test (5 minutes). Pick a time: [link]. Studio Nine'}},
-  'salons:3':{type:'list', marketing:true, intro:'Clients due a visit:', rows:[['Sarah K.','Last visit 6 weeks ago'],['Chloe R.','7 weeks ago'],['Mo A.','6 weeks ago'],['Ella P.','8 weeks ago'],['Zara N.','6 weeks ago']], more:9, msg:{ch:'Text', body:'Hi [name], it has been 6 weeks since your last visit. Book your next one here: [link]. Studio Nine'}},
-  'accountants:0':{type:'list', intro:'Still missing bank statements (reminder 2 of 3):', rows:[['B. Morgan','Apr-Jul statements'],['Hart Florists','Full year'],['L. Osei','Sep-Mar statements'],['K. Patel','Full year'],['T. Webb','Jan-Mar statements']], more:6, msg:{ch:'Email', subject:'Bank statements for your tax return', body:'Hi [name],\n\nWe still need [missing items] to finish your tax return before 31 January. Upload them here: [secure link].\n\nThanks,\nClarke & Co'}},
-  'accountants:1':{type:'table', title:'CIS300 · Ridgeway Build Ltd · month to 5 Dec', head:['Subcontractor','Rate','Gross','Materials','Deducted'], rows:[['A. Doyle Plastering','20%','£3,600','£400','£640'],['K. Singh Electrical','20%','£2,900','£500','£480'],['M. Price Roofing','20%','£2,450','£250','£440'],['J. Ward Groundworks','30%','£1,000','£0','£300']], total:['Total','','£9,950','£1,150','£1,860'], note:'All 4 verified with HMRC. You file the return; the agent then sends each subcontractor their statement.'},
-  'accountants:2':{type:'list', intro:'Client due diligence (ID) older than 3 years:', rows:[['Hart Florists','Last check 2022'],['B. Morgan','Last check 2021'],['Kirby Lettings','Last check 2022'],['T. Webb','Last check 2022'],['R. Green','Last check 2021']], msg:{ch:'Email', subject:'Quick ID update', body:'Hi [name],\n\nThe law asks us to update your ID details from time to time. Please upload photo ID and a recent proof of address here: [secure link]. It takes 2 minutes.\n\nThanks,\nClarke & Co'}},
-  'accountants:3':{type:'list', sample:{kind:'Invoice', no:'CC-2512-014', ref:'Monthly fee · December 2026', cust:'business', to:['Hart Florists Ltd','12 Market Street','Lichfield WS13 6LG'], lines:[['Monthly bookkeeping and VAT returns',1,150]], vat:true, terms:'Collected by Direct Debit on the due date. You do not need to do anything.', dd:true}, intro:'38 fee invoices, £6,410 in total. First 5:', rows:[['Hart Florists','£180'],['Kirby Lettings','£240'],['B. Morgan','£95'],['Ridgeway Build','£320'],['L. Osei','£85']], more:33}
+  'trades:0':{type:'doc', d:{kind:'Invoice', no:'INV-1043', ref:'Job 2291 · boiler repair', cust:'consumer', place:'home', to:['Mrs Q. Whitaker','9 Example Lane','Exampleton ZZ99 9ZZ'], lines:[['Labour: boiler repair, replace diverter valve',3,60],['Diverter valve (Worcester 87161429830)',1,110],['Pressure relief valve (extra, agreed on site)',1,50]], vat:false, terms:'Payment due within 14 days. Parts carry the maker\'s warranty; our labour is guaranteed for 12 months.'}},
+  'trades:1':{type:'msg', ch:'Email', to:'Corin Halden', attach:{kind:'Quote', no:'Q-0312', ref:'Bathroom refit', cust:'consumer', place:'home', to:['Corin Halden','41 Sample Close','Exampleton ZZ99 9ZZ'], lines:[['Strip out existing bathroom and remove waste',1,650],['Supply and fit bath, basin, WC and taps (client-chosen range)',1,2350],['Thermostatic shower and screen',1,780],['Tiling: walls and floor, 18 m²',1,420]], vat:false, back:3, terms:'Quote valid for 30 days. Price includes the labour and materials listed.'}, subject:'Your bathroom quote', body:'Hi Corin,\n\nJust checking you got the quote for your bathroom (£4,200, sent on Friday). Happy to answer any questions or change anything.\n\nWe can start from 13 January if that suits.\n\nThanks,\nIvo\nBramblewick Heating & Plumbing'},
+  'trades:2':{type:'list', marketing:true, intro:'These 6 customers get a text with your free slots:', rows:[['Mrs Harrow','Last service 9 Jan 2026'],['K. Fenlow','Last service 12 Jan 2026'],['J. Quill','Last service 15 Jan 2026'],['P. Lumen','Last service 18 Jan 2026'],['R. Dapple','Last service 20 Jan 2026'],['S. Pellworth','Last service 24 Jan 2026']], msg:{ch:'Text', body:'Hi [name], your boiler service is due in January. Pick a slot here: [booking link]. Bramblewick Heating & Plumbing'}},
+  'trades:3':{type:'msg', ch:'Text', to:'Mr Vellacott', body:'Hi Mr Vellacott, sorry the tap is dripping. We will fix it free of charge. Can we come Thursday at 9am? Reply YES or suggest another time. Ivo, Bramblewick Heating'},
+  'salons:0':{type:'msg', ch:'Text', to:'Elowen R.', body:'Hi Elowen, we missed you at 2pm today. As in our booking terms, the £20 deposit covers the missed slot. We would love to see you again: book here [link]. Quillmere Studio'},
+  'salons:1':{type:'msg', ch:'Text', to:'Nia B.', body:'Hi Nia, a Saturday 11am cut has come free. Want it? Reply YES in the next 30 minutes and it is yours. Quillmere Studio'},
+  'salons:2':{type:'list', intro:'Last patch test for these clients:', rows:[['Tamsin M.','Last test 2 Oct 2025'],['Isolde T.','Last test 14 Nov 2025'],['Tobin F.','No test on record']], msg:{ch:'Text', body:'Hi [name], before your colour on [date] we need a quick patch test (5 minutes). Pick a time: [link]. Quillmere Studio'}},
+  'salons:3':{type:'list', marketing:true, intro:'Clients due a visit:', rows:[['Sable N.','Last visit 6 weeks ago'],['Orla V.','7 weeks ago'],['Perrin U.','6 weeks ago'],['Sienna P.','8 weeks ago'],['Liora N.','6 weeks ago']], more:9, msg:{ch:'Text', body:'Hi [name], it has been 6 weeks since your last visit. Book your next one here: [link]. Quillmere Studio'}},
+  'accountants:0':{type:'list', intro:'Still missing bank statements (reminder 2 of 3):', rows:[['B. Harrow','Apr-Jul statements'],['Bracken Florists','Full year'],['L. Marlow','Sep-Mar statements'],['K. Whitaker','Full year'],['T. Selwyn','Jan-Mar statements']], more:6, msg:{ch:'Email', subject:'Bank statements for your tax return', body:'Hi [name],\n\nWe still need [missing items] to finish your tax return before 31 January. Upload them here: [secure link].\n\nThanks,\nPellworth & Co'}},
+  'accountants:1':{type:'table', title:'CIS300 · Thornbeck Build Ltd · month to 5 Dec', head:['Subcontractor','Rate','Gross','Materials','Deducted'], rows:[['A. Quenby Plastering','20%','£3,600','£400','£640'],['K. Voss Electrical','20%','£2,900','£500','£480'],['M. Calder Roofing','20%','£2,450','£250','£440'],['J. Pell Groundworks','30%','£1,000','£0','£300']], total:['Total','','£9,950','£1,150','£1,860'], note:'All 4 verified with HMRC. You file the return; the agent then sends each subcontractor their statement.'},
+  'accountants:2':{type:'list', intro:'Client due diligence (ID) older than 3 years:', rows:[['Bracken Florists','Last check 2022'],['B. Harrow','Last check 2021'],['Wispwell Lettings','Last check 2022'],['T. Selwyn','Last check 2022'],['R. Vellacott','Last check 2021']], msg:{ch:'Email', subject:'Quick ID update', body:'Hi [name],\n\nThe law asks us to update your ID details from time to time. Please upload photo ID and a recent proof of address here: [secure link]. It takes 2 minutes.\n\nThanks,\nPellworth & Co'}},
+  'accountants:3':{type:'list', sample:{kind:'Invoice', no:'CC-2512-014', ref:'Monthly fee · December 2026', cust:'business', to:['Bracken Florists Ltd','12 Demo Street','Exampleton ZZ99 9ZZ'], lines:[['Monthly bookkeeping and VAT returns',1,150]], vat:true, terms:'Collected by Direct Debit on the due date. You do not need to do anything.', dd:true}, intro:'38 fee invoices, £6,410 in total. First 5:', rows:[['Bracken Florists','£180'],['Wispwell Lettings','£240'],['B. Harrow','£95'],['Thornbeck Build','£320'],['L. Marlow','£85']], more:33}
 };
 // Business details: everything the law needs on an invoice or quote. Filled once at setup.
 const BIZDEF = {
-  trades:{type:'sole', legal:'Dave Hughes', trading:'Hughes Plumbing & Heating', addr:'14 Station Road, Tamworth B79 7AA', phone:'07700 900123', email:'hello@hughesplumbing.example', vat:false, vatNo:'', companyNo:'', regOffice:'', terms:14, sort:'12-34-56', acct:'12347890'},
-  salons:{type:'sole', legal:'Nina Shah', trading:'Studio Nine Hair', addr:'3 Market Street, Tamworth B79 7LU', phone:'07700 900456', email:'hello@studionine.example', vat:false, vatNo:'', companyNo:'', regOffice:'', terms:7, sort:'12-34-56', acct:'12341234'},
-  accountants:{type:'ltd', legal:'Clarke & Co Accountants Ltd', trading:'Clarke & Co Accountants', addr:'2 Church Street, Lichfield WS13 6ED', phone:'01543 000000', email:'office@clarkeco.example', vat:true, vatNo:'GB 123 4567 89', companyNo:'12345678', regOffice:'2 Church Street, Lichfield WS13 6ED', terms:14, sort:'12-34-56', acct:'12345678'}
+  trades:{type:'sole', legal:'Ivo Bramblewick', trading:'Bramblewick Heating & Plumbing', addr:'14 Demo Road, Exampleton ZZ99 9ZZ', phone:'07700 900123', email:'hello@bramblewick.example', vat:false, vatNo:'', companyNo:'', regOffice:'', terms:14, sort:'12-34-56', acct:'12347890'},
+  salons:{type:'sole', legal:'Elowen Quill', trading:'Quillmere Studio', addr:'3 Sample Street, Exampleton ZZ99 9ZZ', phone:'07700 900456', email:'hello@quillmere.example', vat:false, vatNo:'', companyNo:'', regOffice:'', terms:7, sort:'12-34-56', acct:'12341234'},
+  accountants:{type:'ltd', legal:'Pellworth & Co Accountants Ltd', trading:'Pellworth & Co Accountants', addr:'2 Placeholder Street, Exampleton ZZ99 9ZZ', phone:'01632 960123', email:'office@pellworth.example', vat:true, vatNo:'GB 123 4567 89', companyNo:'12345678', regOffice:'2 Placeholder Street, Exampleton ZZ99 9ZZ', terms:14, sort:'12-34-56', acct:'12345678'}
 };
 function bizOf(){
   S.bizd = S.bizd || {};
@@ -98,17 +98,17 @@ function docHTML(d){
 
 // Marketing permission records (PECR reg 22). Service messages (invoices, booking confirmations) need none.
 const CONSENT = {
-  'Mrs Bell':['consent','Ticked "yes, send me offers" on the booking form, 3 Mar 2026'],
-  'R. Evans':['optout','Replied STOP to a text, 2 Dec 2026'],
-  'S. Clarke':['service','Booking texts only. Never gave marketing permission'],
-  'Sarah K.':['consent','Said yes at the desk, recorded by Nina, 12 Jun 2026'],
-  'Ella P.':['optout','Asked by email to stop, 30 Nov 2026'],
-  'Zara N.':['service','Booking texts only. Never gave marketing permission'],
-  'K. Ahmed':['soft','Booked a service in Jan 2026. Opt-out offered on the booking form and in every message'],
-  'J. Shah':['soft','Booked a service in Jan 2026. Opt-out offered on the booking form and in every message'],
-  'P. Lowe':['soft','Booked a service in Jan 2026. Opt-out offered on the booking form and in every message'],
-  'Chloe R.':['soft','Client since 2024. Opt-out offered at booking and in every message'],
-  'Mo A.':['soft','Client since 2025. Opt-out offered at booking and in every message']
+  'Mrs Harrow':['consent','Ticked "yes, send me offers" on the booking form, 3 Mar 2026'],
+  'R. Dapple':['optout','Replied STOP to a text, 2 Dec 2026'],
+  'S. Pellworth':['service','Booking texts only. Never gave marketing permission'],
+  'Sable N.':['consent','Said yes at the desk, recorded by Elowen, 12 Jun 2026'],
+  'Sienna P.':['optout','Asked by email to stop, 30 Nov 2026'],
+  'Liora N.':['service','Booking texts only. Never gave marketing permission'],
+  'K. Fenlow':['soft','Booked a service in Jan 2026. Opt-out offered on the booking form and in every message'],
+  'J. Quill':['soft','Booked a service in Jan 2026. Opt-out offered on the booking form and in every message'],
+  'P. Lumen':['soft','Booked a service in Jan 2026. Opt-out offered on the booking form and in every message'],
+  'Orla V.':['soft','Client since 2024. Opt-out offered at booking and in every message'],
+  'Perrin U.':['soft','Client since 2025. Opt-out offered at booking and in every message']
 };
 const BASIS = {consent:['Yes: gave permission','ok'], soft:['Yes: past customer, opt-out offered','ok'], service:['Left out: no marketing permission','no'], optout:['Left out: asked to stop','no']};
 function consentOf(name){
@@ -209,14 +209,14 @@ function doAct(id, kind){
 }
 
 const DAY = {
-  trades:[['8:00','Boiler service, 14 Ash Road'],['10:30','Leak under sink, 3 Park Street'],['13:00','Quote visit: bathroom, Elm Close'],['15:00','Radiator swap, 22 Mill Lane']],
-  salons:[['9:30','Sarah K. · cut and blow-dry'],['11:00','Free slot: offered to waitlist'],['13:00','Grace W. · full colour (patch test in date)'],['16:30','Dan W. · skin fade']],
-  accountants:[['9:00','Call: Ridgeway Build, CIS figures'],['11:30','Year-end review: Hart Florists'],['14:00','New client meeting (AML pack sent)'],['17:00','VAT return due: Kirby Lettings']],
+  trades:[['8:00','Boiler service, 14 Example Road'],['10:30','Leak under sink, 3 Sample Street'],['13:00','Quote visit: bathroom, Sample Close'],['15:00','Radiator swap, 22 Demo Lane']],
+  salons:[['9:30','Sable N. · cut and blow-dry'],['11:00','Free slot: offered to waitlist'],['13:00','Nadia W. · full colour (patch test in date)'],['16:30','Declan W. · skin fade']],
+  accountants:[['9:00','Call: Thornbeck Build, CIS figures'],['11:30','Year-end review: Bracken Florists'],['14:00','New client meeting (AML pack sent)'],['17:00','VAT return due: Wispwell Lettings']],
   _:[['','Your bookings and jobs for today show here, from your calendar.'],['','The worked example is in Trades, Salons and Accountants.']]
 };
 const ASK = {
-  trades:[['Who hasn\'t paid?','3 invoices are overdue: Mrs Bell £180 (12 days), Kirby Lettings £960 (20 days), J. Shah £75 (8 days). Want me to chase all three?'],
-          ['What\'s on tomorrow?','4 jobs: 8am boiler service (Ash Rd), 10:30 leak (Park St), 1pm quote visit (Elm Close), 3pm radiator swap (Mill Lane).'],
+  trades:[['Who hasn\'t paid?','3 invoices are overdue: Mrs Harrow £180 (12 days), Wispwell Lettings £960 (20 days), J. Quill £75 (8 days). Want me to chase all three?'],
+          ['What\'s on tomorrow?','4 jobs: 8am boiler service (Example Rd), 10:30 leak (Sample St), 1pm quote visit (Sample Close), 3pm radiator swap (Demo Lane).'],
           ['How much did I make this month?','£7,840 invoiced, £6,210 paid so far. Materials on jobs: £1,930.']],
   salons:[['Any gaps this week?','Tuesday 3pm, Wednesday 10am and Thursday 4:30pm are free. 5 people on the waitlist could take them.'],
           ['Who is due a colour?','9 colour clients are over 6 weeks since their last visit. Want me to send the rebook message?'],

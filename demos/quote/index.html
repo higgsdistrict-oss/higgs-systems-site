@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quote to Paid · working demo · Higgs Systems</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%230b5d4e'/%3E%3Cg fill='none' stroke-linecap='round' %3E%3Cpath d='M30 60L70 40' stroke='%237be8bf' stroke-width='17' stroke-linecap='butt'/%3E%3Cpath d='M30 25V75M70 25V75' stroke='%23fff' stroke-width='16'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#0b2a24"><meta name="robots" content="noindex">
+<title>Quote to Paid · working demo · Higgs Systems</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%230a1a16'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M30 60L70 40' stroke='%235fd3a8' stroke-width='17' stroke-linecap='butt'/%3E%3Cpath d='M30 25V75M70 25V75' stroke='%23ffffff' stroke-width='16'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#0a1a16"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="../app.css"></head><body>
 <div class="demo-flag"><a class="home" href="../"><i></i>All demos</a> · <b>Working demo</b> · made-up firm and customers · no real messages or payments · <a href="#" id="reset">reset demo</a></div>
-<header class="bar"><div class="logo">HP</div><h1>Hollis Heating &amp; Plumbing <small>Quote to Paid by Higgs Systems</small></h1></header>
+<header class="bar"><div class="logo">BH</div><h1>Bramblewick Heating &amp; Plumbing <small>Quote to Paid by Higgs Systems</small></h1></header>
 <nav class="tabs" id="tabs"><button data-t="quote" class="on">1 · Quote on site</button><button data-t="cust">2 · Customer view</button><button data-t="jobs">3 · Jobs</button><button data-t="money">4 · Money owed</button><button data-t="price">Price</button></nav>
 <main id="app"></main>
 <footer class="f">Your version: your price list, logo, VAT setting, terms and payment details. Works on any phone, no app to install, unlimited staff.</footer>
@@ -12,25 +13,25 @@
 const LIST=[['Boiler service',95],['Gas safety certificate (CP12)',75],['Thermostatic radiator valve, supply & fit',48],['Power flush (up to 10 rads)',395],['Replace kitchen tap',120],['Call-out / first hour',85],['Additional hour labour',55],['Combi boiler supply & fit (mid-range)',2450],['Magnetic system filter, supply & fit',165]];
 const VAT=0.2;
 const seed=()=>({jobs:[
- {id:211,cust:'Mrs Adams',addr:'12 Elm Rd',lines:[[0,1],[2,2]],status:'paid',sent:'Mon',paid:'Wed'},
- {id:212,cust:'R. Patel',addr:'4 Mill Lane',lines:[[3,1]],status:'invoiced',sent:'Tue',rem:['Day 3 reminder sent']},
- {id:213,cust:'Kingsway Lettings Ltd',addr:'Flat 2, 88 High St',lines:[[1,1]],status:'booked',when:'Thu 9am'}],
+ {id:211,cust:'M. Whitaker',addr:'1 Example Lane',lines:[[0,1],[2,2]],status:'paid',sent:'Mon',paid:'Wed'},
+ {id:212,cust:'R. Halstead',addr:'2 Sample Close',lines:[[3,1]],status:'invoiced',sent:'Tue',rem:['Day 3 reminder sent']},
+ {id:213,cust:'Fenlark Lettings Ltd',addr:'Unit 4, Demo Yard',lines:[[1,1]],status:'booked',when:'Thu 9am'}],
  draft:{cust:'',addr:'',lines:[]},next:214});
-let S=JSON.parse(localStorage.getItem('h_quote')||'null')||seed();const save=()=>localStorage.setItem('h_quote',JSON.stringify(S));
+let S=JSON.parse(localStorage.getItem('h_quote_fic1')||'null')||seed();const save=()=>localStorage.setItem('h_quote_fic1',JSON.stringify(S));
 const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const gbp=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
 const net=ls=>ls.reduce((a,[i,q])=>a+LIST[i][1]*q,0);const tot=ls=>net(ls)*(1+VAT);
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
-function sheet(h){$('#sheetBody').innerHTML='<button class="x" aria-label="Close" onclick="closeSheet()">×</button>'+h;$('#sheet').classList.add('show')}
+function sheet(h){$('#sheetBody').innerHTML='<button class="x" aria-label="Close" onclick="closeSheet()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'+h;$('#sheet').classList.add('show')}
 function closeSheet(){$('#sheet').classList.remove('show')}
 let tab='quote';const go=t=>{tab=t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));render()};
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
-$('#reset').onclick=e=>{e.preventDefault();localStorage.removeItem('h_quote');S=seed();render();toast('Demo reset')};
+$('#reset').onclick=e=>{e.preventDefault();localStorage.removeItem('h_quote_fic1');S=seed();render();toast('Demo reset')};
 const ST={quote:['Quote sent','warn'],booked:['Booked','ok'],done:['Job done','ok'],invoiced:['Invoice sent','warn'],paid:['Paid','ok']};
 const lines=ls=>`<table><tr><th>Item</th><th>Qty</th><th style="text-align:right">Price</th></tr>${ls.map(([i,q])=>`<tr><td>${LIST[i][0]}</td><td>${q}</td><td style="text-align:right">${gbp(LIST[i][1]*q)}</td></tr>`).join('')}
  <tr><td colspan="2">Net</td><td style="text-align:right">${gbp(net(ls))}</td></tr><tr><td colspan="2">VAT 20%</td><td style="text-align:right">${gbp(net(ls)*VAT)}</td></tr><tr><td colspan="2"><b>Total</b></td><td style="text-align:right"><b>${gbp(tot(ls))}</b></td></tr></table>`;
 function render(){const A=$('#app'),D=S.draft;
-if(tab==='quote'){A.innerHTML=`<div class="card"><h2>New quote, in the customer's kitchen</h2><div class="grid g2"><div><label>Customer</label><input id="c" value="${esc(D.cust)}" placeholder="e.g. Mr Jones"></div><div><label>Address</label><input id="a" value="${esc(D.addr)}" placeholder="Street"></div></div>
+if(tab==='quote'){A.innerHTML=`<div class="card"><h2>New quote, in the customer's kitchen</h2><div class="grid g2"><div><label>Customer</label><input id="c" aria-label="Customer" value="${esc(D.cust)}" placeholder="e.g. Mr Halden"></div><div><label>Address</label><input id="a" aria-label="Address" value="${esc(D.addr)}" placeholder="Street"></div></div>
  <label>Add from your price list</label><div class="grid g2">${LIST.map((l,i)=>`<button class="slot" data-i="${i}" style="text-align:left">${l[0]}<br><span class="muted">${gbp(l[1])}</span></button>`).join('')}</div></div>
  <div class="card"><h2>Quote</h2>${D.lines.length?lines(D.lines)+`<p><button class="btn ghost sm" id="clr">Clear</button></p>`:'<p class="muted">Tap items above.</p>'}<p><button class="btn amber" id="send" ${D.lines.length?'':'disabled'}>Text quote to customer</button></p></div>`;
  const keep=()=>{D.cust=$('#c').value;D.addr=$('#a').value};$('#c').oninput=keep;$('#a').oninput=keep;
@@ -39,14 +40,14 @@ if(tab==='quote'){A.innerHTML=`<div class="card"><h2>New quote, in the customer'
  $('#send').onclick=()=>{keep();const j={id:S.next++,cust:D.cust||'Demo customer',addr:D.addr||'—',lines:D.lines,status:'quote',sent:'today'};S.jobs.unshift(j);S.draft={cust:'',addr:'',lines:[]};save();
   sheet(`<h2>Quote #${j.id} sent ✓</h2><p>${esc(j.cust)} gets a text with a link to view and accept it: <b>${gbp(tot(j.lines))}</b> inc VAT.</p><p class="muted">Open <b>2 · Customer view</b> to see what they see, and accept it as them.</p>`);render()}}
 if(tab==='cust'){const q=S.jobs.find(j=>j.status==='quote');if(!q){A.innerHTML='<div class="card"><p class="muted">No open quotes. Make one in tab 1.</p></div>';return}
- A.innerHTML=`<div class="card" style="max-width:480px;margin:0 auto"><div class="phone"><div class="bubble">Hollis Heating &amp; Plumbing: your quote #${q.id} is ready. Tap to view.</div></div><h2 style="margin-top:14px">Quote #${q.id} for ${esc(q.cust)}</h2>${lines(q.lines)}
- <label>Choose a date</label><select id="when"><option>Tue 9am</option><option>Wed 1pm</option><option>Fri 9am</option></select><p><button class="btn amber" id="acc">Accept quote &amp; book</button> <button class="btn ghost" id="q">Ask a question</button></p></div>`;
+ A.innerHTML=`<div class="card" style="max-width:480px;margin:0 auto"><div class="phone"><div class="bubble">Bramblewick Heating &amp; Plumbing: your quote #${q.id} is ready. Tap to view.</div></div><h2 style="margin-top:14px">Quote #${q.id} for ${esc(q.cust)}</h2>${lines(q.lines)}
+ <label>Choose a date</label><select id="when" aria-label="Choose a date"><option>Tue 9am</option><option>Wed 1pm</option><option>Fri 9am</option></select><p><button class="btn amber" id="acc">Accept quote &amp; book</button> <button class="btn ghost" id="q">Ask a question</button></p></div>`;
  $('#acc').onclick=()=>{q.status='booked';q.when=$('#when').value;save();toast(`${q.cust} accepted. Booked ${q.when} ✓`);go('jobs')};$('#q').onclick=()=>toast('Their question would land in your inbox and on the job')}
 if(tab==='jobs'){A.innerHTML=S.jobs.map(j=>`<div class="card"><div class="row" style="padding-top:0"><div><b>#${j.id} · ${esc(j.cust)}</b><br><span class="muted">${esc(j.addr)}${j.when?' · '+j.when:''}</span></div><span class="pill ${ST[j.status][1]}">${ST[j.status][0]}</span></div>
  <div class="row"><span>${j.lines.map(([i,q])=>LIST[i][0]+(q>1?' ×'+q:'')).join(', ')}</span><b>${gbp(tot(j.lines))}</b></div>
  ${j.notes?`<p class="muted">Notes: ${esc(j.notes)}</p>`:''}${j.status==='booked'?`<p><button class="btn sm" data-done="${j.id}">Mark job done</button></p>`:''}${j.status==='done'?`<p class="muted">${j.photos} photos · certificate attached</p><p><button class="btn amber sm" data-inv="${j.id}">Send invoice</button></p>`:''}
  ${j.status==='invoiced'?`<p class="muted">${(j.rem||['Reminder set for day 3 and day 7']).join(' · ')}</p><p><button class="btn ghost sm" data-pay="${j.id}">Customer pays (demo)</button></p>`:''}</div>`).join('');
- A.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const j=S.jobs.find(x=>x.id==b.dataset.done);sheet(`<h2>Finish job #${j.id}</h2><label>Notes</label><textarea id="nt">Work completed and tested. System running normally.</textarea><label>Photos</label><p class="muted">Your version opens the phone camera. Demo adds 3 photos.</p><button class="btn" id="fin">Save &amp; finish</button>`);
+ A.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const j=S.jobs.find(x=>x.id==b.dataset.done);sheet(`<h2>Finish job #${j.id}</h2><label>Notes</label><textarea id="nt" aria-label="Notes">Work completed and tested. System running normally.</textarea><label>Photos</label><p class="muted">Your version opens the phone camera. Demo adds 3 photos.</p><button class="btn" id="fin">Save &amp; finish</button>`);
   $('#fin').onclick=()=>{j.notes=$('#nt').value.trim();j.status='done';j.photos=3;save();closeSheet();render();toast('Job saved with photos and notes')}});
  A.querySelectorAll('[data-inv]').forEach(b=>b.onclick=()=>{const j=S.jobs.find(x=>x.id==b.dataset.inv);j.status='invoiced';j.sent='today';j.rem=['Invoice texted & emailed','Polite reminder queued for day 3 and day 7'];save();render();
   sheet(`<h2>Invoice #${j.id}</h2><p class="muted">Sent to ${esc(j.cust)} with a pay-by-bank link.</p>${lines(j.lines)}<p class="muted">Payment terms 7 days. Reminders go out by themselves until it's paid.</p>`)});

@@ -4,7 +4,7 @@
 // A customer's own demo, made in their browser from one of the 3 demo apps: yours/#quote/Smith%20Plumbing. Nothing is published per customer.
 // Does the same changes as systems/make_demo.py. The name is text only: it can never add code or links.
 (async () => {
-  const OLD = { quote: ['Hollis Heating &amp; Plumbing', 'HP'], book: ['Studio Nine', 'S9'], care: ['Oak Lodge', 'OL'] };
+  const OLD = { quote: ['Bramblewick Heating &amp; Plumbing', 'BH'], book: ['Quillmere Studio', 'QS'], care: ['Alderfen House', 'AH'] };
   try {
     const i = location.hash.indexOf('/'), kind = location.hash.slice(1, i), name = decodeURIComponent(location.hash.slice(i + 1)).replace(/[^\p{L}\p{N} &'’.,()-]/gu, '').trim().slice(0, 60);
     if (!Object.hasOwn(OLD, kind) || !name) throw 0;
@@ -14,7 +14,7 @@
     s = s.replaceAll('– ' + old, () => '– ' + name)  // inside a message, which the demo escapes itself
       .replaceAll(old, () => safe).replace('<div class="logo">' + mark + '</div>', () => '<div class="logo">' + words.slice(0, 2).map(w => w[0]).join('').toUpperCase() + '</div>')
       .replace(/<a class="home" href="..\/">.*?<\/a> · /, '').replace(/>Get (my|our) free version</, '>Yes, I want this<')
-      .replace(/'h_(quote|book|care2)'/g, () => "'h_yours_" + kind + '_' + words.join('').toLowerCase() + "'")
+      .replace(/'h_(quote|book|care)_fic1'/g, () => "'h_yours_" + kind + '_' + words.join('').toLowerCase() + "'")
       .replace(/<a class="btn ghost" href="[^"]*interview.html">.*?<\/a>/, '')
       .replace(/<div class="row">1\. .*?<\/div>/, '<div class="row">1. Try this version on your phone</div>')
       .replace(/<div class="row">2\. .*?<\/div>/, '<div class="row">2. Reply to our email with your services, prices and changes</div>')
