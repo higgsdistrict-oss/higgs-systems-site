@@ -1928,3 +1928,34 @@ section .card.reveal {
 
 /* v10: parallax stays inside the clipped scene, no sideways overflow */
 .bleed-scene img { transform: none; }
+
+
+/* Readability: legal and referral body copy over busy photos. Soft full-width veil, no panel. */
+.prose { position: relative; }
+.prose::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  top: -48px;
+  bottom: -36px;
+  background: linear-gradient(180deg, rgba(6,16,13,0) 0%, rgba(6,16,13,.62) 8%, rgba(6,16,13,.70) 92%, rgba(6,16,13,0) 100%);
+}
+.prose p,
+.prose li,
+.prose ul {
+  color: #f6faf8 !important;
+  font-weight: 500;
+  text-shadow: 0 1px 16px rgba(4, 12, 10, 0.7), 0 0 2px rgba(4, 12, 10, 0.5);
+}
+.prose h1, .prose h2, .prose h3 { color: #ffffff; }
+
+
+/* Readability: pricing note over photo */
+.plan-includes {
+  color: #f4f8f6 !important;
+  font-weight: 500;
+}

@@ -1226,3 +1226,89 @@ section .card.reveal {
 
 /* v10: parallax stays inside the clipped scene, no sideways overflow */
 .bleed-scene img { transform: none; }
+
+/* Sweep heading splits across the scroll */
+.sweep-title { position: relative; display: block; }
+.sweep-title .sweep-phrase { display: block; }
+.sweep-title .sweep-phrase-start { opacity: 1; transform: none; }
+.sweep-title .sweep-phrase-end { opacity: var(--sweep-end, 0); transform: translateY(calc((1 - var(--sweep-end, 0)) * 16px)); }
+@media (prefers-reduced-motion: reduce) {
+  .sweep-title .sweep-phrase { display: none; }
+  .sweep-title::after { content: "From paper chaos to one system."; display: block; }
+}
+
+/* Readability: soft full-width veil behind captions over busy photos, no panel */
+#macro .macro-lead,
+#industries .section-head .section-sub {
+  color: #f7faf8 !important;
+  font-weight: 500;
+  text-shadow: 0 1px 18px rgba(4, 12, 10, 0.72), 0 0 2px rgba(4, 12, 10, 0.55);
+}
+#macro .macro-lead { font-size: 17px; line-height: 1.55; }
+#industries .section-head .section-sub { font-size: 16.5px; line-height: 1.55; }
+#macro .macro-content,
+#industries .section-head { position: relative; }
+#macro .macro-content::before,
+#industries .section-head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  top: -36px;
+  bottom: -28px;
+  background: linear-gradient(180deg, rgba(6,16,13,0) 0%, rgba(6,16,13,.46) 22%, rgba(6,16,13,.58) 72%, rgba(6,16,13,0) 100%);
+}
+
+
+/* Readability: same soft treatment for similar captions over busy photos */
+#system .section-sub,
+#addons .section-sub,
+#guardians .section-sub,
+#dashboard .section-sub,
+#how .section-sub,
+#demo-split .demo-note {
+  color: #f7faf8 !important;
+  font-weight: 500;
+  font-size: 16.5px;
+  line-height: 1.55;
+  text-shadow: 0 1px 18px rgba(4, 12, 10, 0.72), 0 0 2px rgba(4, 12, 10, 0.55);
+}
+#demo-split .demo-note { font-size: 14.5px; }
+#system .section-head,
+#dashboard .section-head,
+#addons .addons-grid > div:first-child,
+#guardians .guardians-grid > div:first-child,
+#how {
+  position: relative;
+}
+#system .section-head::before,
+#dashboard .section-head::before,
+#addons .addons-grid > div:first-child::before,
+#guardians .guardians-grid > div:first-child::before,
+#how::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  top: -36px;
+  bottom: -28px;
+  background: linear-gradient(180deg, rgba(6,16,13,0) 0%, rgba(6,16,13,.50) 22%, rgba(6,16,13,.62) 72%, rgba(6,16,13,0) 100%);
+}
+
+
+/* Readability: remaining small captions over photos, text only */
+#addons .addon-menu-label,
+.addon-menu-label {
+  color: #f3f7f5 !important;
+  font-weight: 600;
+}
+.price-desc {
+  color: #eef4f1 !important;
+  font-weight: 500;
+}

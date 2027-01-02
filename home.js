@@ -59,6 +59,20 @@
       seam.style.opacity = seamOpacity.toFixed(3);
     }
     if (cueFill) cueFill.style.transform = "scaleX(" + clamped.toFixed(3) + ")";
+    const title = document.getElementById("transformationTitle");
+    if (title) {
+      if (prefersReduced) {
+        title.style.setProperty("--sweep-start", "0");
+        title.style.setProperty("--sweep-end", "1");
+        title.classList.add("is-final");
+      } else {
+        const t = Math.max(0, Math.min(1, (clamped - 0.05) / 0.30));
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        title.style.setProperty("--sweep-start", (1 - eased).toFixed(3));
+        title.style.setProperty("--sweep-end", eased.toFixed(3));
+        title.classList.toggle("is-final", eased > 0.98);
+      }
+    }
     if (btnChaos && btnCalm) {
       const isCalm = clamped >= 0.5;
       btnChaos.setAttribute("aria-pressed", String(!isCalm));
