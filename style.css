@@ -1356,7 +1356,7 @@ a { color: #5FD3A8; }
 /* Subtle top reading progress line (used on legal, about & how-it-works) */
 .scroll-progress-bar {
   position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 120;
-  background: linear-gradient(90deg, #5FD3A8 0%, #E8A85A 100%);
+  background: linear-gradient(90deg, #5FD3A8 0%, #85E4C1 100%);
   transform-origin: left; transform: scaleX(0); pointer-events: none;
 }
 
@@ -1497,7 +1497,7 @@ a { color: #5FD3A8; }
 .sec { background: #0A1A16 !important; color: #F4F7F5 !important; }
 .sec-surface { background: #0D201B !important; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .sec-pine {
-  background: radial-gradient(70% 60% at 15% 25%, rgba(232, 168, 90, 0.14) 0%, rgba(10, 26, 22, 0) 70%), #071410 !important;
+  background: radial-gradient(70% 60% at 15% 25%, rgba(95, 211, 168, 0.14) 0%, rgba(10, 26, 22, 0) 70%), #071410 !important;
   border-top: 1px solid var(--line);
 }
 
@@ -1579,9 +1579,9 @@ a { color: #5FD3A8; }
   box-shadow: inset 3px 0 0 #5FD3A8;
 }
 .sim-row.row-amber, .prow.row-amber {
-  background: linear-gradient(90deg, rgba(232, 168, 90, 0.16) 0%, rgba(232, 168, 90, 0.04) 100%) !important;
-  border-color: rgba(232, 168, 90, 0.28) !important;
-  box-shadow: inset 3px 0 0 #E8A85A;
+  background: rgba(232, 168, 90, 0.12) !important;
+  border-color: rgba(244, 247, 245, 0.12) !important;
+  box-shadow: none;
 }
 
 .compare { color: #C7D6D0 !important; border-collapse: separate !important; border-spacing: 0 6px !important; }

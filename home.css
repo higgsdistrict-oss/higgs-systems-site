@@ -282,7 +282,7 @@ button { user-select: none; -webkit-user-select: none; }
 
 .hero-seam {
   position: absolute; top: 0; bottom: 0; left: 0; width: 3px;
-  background: linear-gradient(180deg, rgba(95, 211, 168, 0) 0%, rgba(95, 211, 168, 0.92) 35%, rgba(232, 168, 90, 0.95) 70%, rgba(232, 168, 90, 0) 100%);
+  background: linear-gradient(180deg, rgba(95, 211, 168, 0) 0%, rgba(95, 211, 168, 0.92) 35%, rgba(95, 211, 168, 0.95) 70%, rgba(95, 211, 168, 0) 100%);
   box-shadow: 0 0 28px 6px rgba(95, 211, 168, 0.38);
   transform: translateX(0); opacity: 0; pointer-events: none;
   will-change: transform, opacity; z-index: 4;
@@ -327,9 +327,7 @@ button { user-select: none; -webkit-user-select: none; }
 
 .text-raw {
   color: #D2DDD8;
-  text-decoration: line-through;
-  text-decoration-color: rgba(232, 168, 90, 0.85);
-  text-decoration-thickness: clamp(3px, 0.5vw, 6px);
+  text-decoration: none;
 }
 .text-mint { color: var(--mint); }
 
@@ -500,7 +498,7 @@ button { user-select: none; -webkit-user-select: none; }
 .split-section {
   position: relative; padding-block: 80px 92px;
   background:
-    radial-gradient(65% 55% at 18% 35%, rgba(232, 168, 90, 0.16) 0%, rgba(10, 26, 22, 0) 70%),
+    radial-gradient(65% 55% at 18% 35%, rgba(95, 211, 168, 0.16) 0%, rgba(10, 26, 22, 0) 70%),
     linear-gradient(180deg, var(--bg-void) 0%, #0D1E19 100%);
   border-top: 1px solid var(--line);
 }
@@ -509,7 +507,7 @@ button { user-select: none; -webkit-user-select: none; }
 
 .split-visual-wrap {
   position: relative; border-radius: var(--radius-lg); overflow: hidden;
-  border: 1px solid rgba(232, 168, 90, 0.24);
+  border: 1px solid rgba(244, 247, 245, 0.12);
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55); aspect-ratio: 16 / 10;
 }
 .split-visual-wrap img { width: 100%; height: 100%; object-fit: cover; }
@@ -524,7 +522,7 @@ button { user-select: none; -webkit-user-select: none; }
   letter-spacing: -0.04em; text-transform: uppercase; color: var(--ink);
 }
 .split-visual-caption p { margin: 10px 0 0; max-width: 44ch; font-size: 0.92rem; color: var(--ink-soft); }
-.eyebrow-amber { color: var(--amber); }
+.eyebrow-amber { color: var(--mint); }
 
 /* Frosted Glass Booking Panel (no right-side pill badge) */
 .demo-panel {
@@ -707,11 +705,11 @@ button { user-select: none; -webkit-user-select: none; }
 .dash-table tbody tr.row-mint td:last-child { color: var(--mint); }
 
 .dash-table tbody tr.row-amber td {
-  background: linear-gradient(90deg, rgba(232, 168, 90, 0.16) 0%, rgba(232, 168, 90, 0.05) 100%);
-  border-color: rgba(232, 168, 90, 0.26);
+  background: rgba(232, 168, 90, 0.12);
+  border-color: rgba(244, 247, 245, 0.12);
 }
 .dash-table tbody tr.row-amber td:first-child {
-  box-shadow: inset 3px 0 0 var(--amber);
+  box-shadow: none;
 }
 .dash-table tbody tr.row-amber td:last-child { color: #F2BE7E; }
 
