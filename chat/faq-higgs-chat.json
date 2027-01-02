@@ -3,7 +3,7 @@
   "launcher": "Try me: ask a question",
   "brand_color": "#0e1a2b",
   "accent": "#e8a33d",
-  "email": "higgsdistrict@gmail.com",
+  "email": "jake@higgssystems.co.uk",
   "greeting": "Hi! I'm the Higgs Chat assistant. I answer questions about putting a chat assistant like me on your website. Try one of these, or type your own:",
   "suggestions": ["How much does it cost?", "How does it get my answers?", "Can I see one for my business?", "Do I need a monthly plan?"],
   "faqs": [
@@ -12,7 +12,7 @@
     {"q": "Do I need a monthly plan?", "a": "No. It's yours to keep once it's set up. The optional care plan is £30 a month: we update answers, prices and opening hours whenever you ask (within 2 working days) and check every month that the answers still match your website. Cancel any time.", "k": ["monthly", "monthly fee", "fee", "subscription", "subscriptions", "recurring", "care", "plan", "contract", "ongoing", "cancel"]},
     {"q": "How does it get my answers?", "a": "We build it from what's already on your website (FAQ page, prices, policies, opening hours), then you check every answer before it goes live. It answers only from what you've approved; if it isn't sure, it passes the question to you.", "k": ["train", "trained", "learn", "answers", "content", "data", "source", "made up", "accurate", "wrong"]},
     {"q": "Is this AI? Could it say something wrong?", "a": "It doesn't use a paid AI service. It matches the customer's question to your approved answers. If it isn't sure, it says so and offers your phone number or a message form, so it can't invent prices or promises.", "k": ["ai", "artificial", "intelligence", "chatgpt", "gpt", "robot", "risk", "wrong", "invent"]},
-    {"q": "Can I see one for my business?", "a": "Yes, free. Email higgsdistrict@gmail.com with your website address and we'll send you a working demo built from your own FAQs, usually within 2 working days. No obligation.", "k": ["demo", "try", "my site", "example", "free", "trial", "preview", "see", "test", "mine"]},
+    {"q": "Can I see one for my business?", "a": "Yes, free. Email jake@higgssystems.co.uk with your website address and we'll send you a working demo built from your own FAQs, usually within 2 working days. No obligation.", "k": ["demo", "try", "my site", "example", "free", "trial", "preview", "see", "test", "mine"]},
     {"q": "How do I add it to my website?", "a": "It's one line of code pasted before the end of your pages. It works on WordPress, Squarespace, Wix (custom code needs a paid Wix plan), Shopify and hand-built sites. We can paste it in for you if you give your web person the line, or send you click-by-click steps.", "k": ["install", "add", "website", "wordpress", "wix", "squarespace", "shopify", "code", "setup", "put"]},
     {"q": "How long does setup take?", "a": "Usually 2 to 5 working days from your go-ahead, depending on how many answers you want and how quickly you check them.", "k": ["long", "quick", "fast", "time", "days", "when", "ready"]},
     {"q": "What happens when it can't answer?", "a": "It says it isn't sure and offers your phone number, your booking page and a short message form, so the customer still reaches you.", "k": ["cant", "unknown", "fallback", "unsure", "dont know", "doesnt know", "stuck"]},
@@ -24,6 +24,6 @@
     {"q": "Does it work on phones?", "a": "Yes. On a phone it opens full screen with big buttons, and phone numbers and emails tap straight through to the phone's own apps.", "k": ["mobile", "phone", "iphone", "android", "tablet"]},
     {"q": "How do I pay?", "a": "Only after you've agreed in writing (an email is fine). We then send an invoice or a PayPal link. Nothing is charged before you've seen and approved your assistant.", "k": ["pay", "payment", "invoice", "paypal", "card", "bank", "transfer"]},
     {"q": "Who are you?", "a": "Higgs Systems, a small business in Tamworth, Staffordshire that builds websites, chat assistants and simple business software for UK firms. The quick replies here are automated, and a real person looks after every client.", "k": ["who", "company", "about", "based", "tamworth", "real", "person", "human"]},
-    {"q": "How do I get in touch?", "a": "Email higgsdistrict@gmail.com. We reply within one working day.", "k": ["contact", "email", "reach", "talk", "speak"]}
+    {"q": "How do I get in touch?", "a": "Email jake@higgssystems.co.uk. We reply within one working day.", "k": ["contact", "email", "reach", "talk", "speak"]}
   ]
 }
