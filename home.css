@@ -1003,3 +1003,223 @@ a.scroll-cue { display:inline-flex; align-items:center; min-height:44px; }
 .addon-menu li.is-addon .addon-row { background: var(--mint-tint); }
 .addon-row[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--mint-border); }
 .addon-detail { margin: 6px 12px 8px; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.45; }
+
+/* Full-bleed scenes: every major section carries an edge-to-edge visual */
+.has-bleed { position: relative; isolation: isolate; overflow: hidden; }
+.bleed-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bleed-scene img {
+  width: 100%;
+  height: 118%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.08);
+  will-change: transform;
+}
+.bleed-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6,16,13,.42) 0%, rgba(6,16,13,.28) 38%, rgba(6,16,13,.62) 100%),
+    linear-gradient(90deg, rgba(6,16,13,.38), rgba(6,16,13,.08) 70%);
+}
+.has-bleed > :not(.bleed-scene) { position: relative; z-index: 1; }
+.features-section::before, .addons-section::before, .guardians-section::before, .dash-section::before, .pricing-section::before,
+.sec::before, .sec-surface::before, .sec-pine::before { display: none !important; }
+
+/* Mock back office goes edge to edge on the phone */
+@media (max-width: 859px) {
+  #dashboard > .wrap { padding-inline: 0; }
+  #dashboard .section-head { padding-inline: 18px; }
+  #dashboard .dash-frame {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+  #demo-split .demo-panel { margin-left: 0; margin-right: 0; border-radius: 0; border-left: 0; border-right: 0; }
+}
+
+/* Industry carousel cards become taller cinematic frames, still swipeable */
+#industries .industry-card { aspect-ratio: 4 / 5; }
+
+/* Demo phone screens edge to edge */
+@media (max-width: 760px) {
+  .showcase-grid.card, article.showcase-grid {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .video-device {
+    width: 100vw !important;
+    max-width: none !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .video-screen { border-radius: 0 !important; }
+}
+
+.bleed-scene::after {
+  background:
+    linear-gradient(180deg, rgba(6,16,13,.28) 0%, rgba(6,16,13,.12) 42%, rgba(6,16,13,.46) 100%),
+    linear-gradient(90deg, rgba(6,16,13,.22), rgba(6,16,13,.04) 72%);
+}
+.feature-card, .addon-menu, .price-card, .dash-frame {
+  background: rgba(8, 21, 18, 0.62);
+}
+
+
+/* v5: stronger full-bleed pass */
+.macro-section > .macro-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+}
+.bleed-scene::after {
+  background:
+    linear-gradient(180deg, rgba(6,16,13,.18) 0%, rgba(6,16,13,.06) 40%, rgba(6,16,13,.34) 100%),
+    linear-gradient(90deg, rgba(6,16,13,.28), rgba(6,16,13,.02) 68%);
+}
+.feature-card, .addon-menu, .price-card, .dash-frame, .demo-panel, .card, .plan-standard, .plan-bespoke, .iv-card {
+  background: rgba(7, 18, 15, 0.38) !important;
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  border-color: rgba(244, 247, 245, 0.10) !important;
+}
+@media (max-width: 760px) {
+  .iv-card {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+  .wrap-narrow:has(.iv-card) { padding-left: 0; padding-right: 0; }
+  .iv-card .crumbs, section:has(.iv-card) .crumbs { padding-left: 18px; }
+}
+
+/* v6: phone panels and mock screens run edge to edge */
+@media (max-width: 760px) {
+  #demo-split .split-grid { gap: 0; }
+  #demo-split .split-visual-wrap,
+  #demo-split .demo-panel,
+  #system .feature-card,
+  #addons .addon-menu,
+  #dashboard .dash-frame,
+  #pricing .price-card,
+  .sec .card,
+  .sec-surface .card {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    box-shadow: none !important;
+  }
+  #demo-split .split-visual-wrap {
+    aspect-ratio: auto;
+    height: 78svh;
+    border-top: 0 !important;
+  }
+  #demo-split .demo-panel {
+    padding: 28px 20px 36px;
+  }
+  #system .feature-grid { gap: 0; margin-left: 0; margin-right: 0; }
+  #system .feature-card { padding: 26px 20px; }
+  #system .feature-card + .feature-card { border-top: 1px solid rgba(244,247,245,0.08) !important; }
+  #addons .addon-menu { padding: 18px 16px 12px; }
+  #dashboard .dash-frame { margin-top: 18px; }
+  .sec .grid-2, .sec-surface .grid-2 { gap: 0; }
+  .industries-page .card,
+  body .grid-2 > .card.card-link {
+    min-height: 62svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+}
+
+/* v7: remaining boxed panels run edge to edge; add-on rows look ordinary */
+.addon-menu li.is-addon .addon-row { background: transparent !important; }
+.addon-menu li.is-addon .addon-state { color: inherit; opacity: .72; }
+@media (max-width: 760px) {
+  #industries .industry-strip {
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    gap: 0 !important;
+    scroll-padding-inline: 0 !important;
+  }
+  #industries .industry-card {
+    flex: 0 0 86vw !important;
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    aspect-ratio: auto !important;
+    min-height: 62svh !important;
+  }
+  .table-wrap,
+  .offer-banner,
+  .faq-list,
+  .sec .card {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0 !important;
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+  .faq-list { gap: 0; }
+  details.faq {
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    background: rgba(7, 18, 15, 0.42) !important;
+  }
+  .table-wrap { background: rgba(7, 18, 15, 0.42) !important; }
+}
+
+.addon-menu li.is-addon { background: transparent !important; border-radius: 0 !important; }
+.addon-menu li.is-addon .addon-state { color: var(--ink-soft) !important; }
+
+/* v9: pricing plans read as glass bands over the photo; interview choices run edge to edge */
+article.card.plan-lite,
+article.card.plan-standard,
+article.card.plan-bespoke,
+section .card.reveal {
+  background: rgba(7, 18, 15, 0.16) !important;
+}
+@media (max-width: 760px) {
+  .iv-card label:not(.field-label) {
+    display: flex;
+    width: 100vw !important;
+    max-width: none !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0 !important;
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    padding-left: 22px !important;
+    box-sizing: border-box;
+  }
+}

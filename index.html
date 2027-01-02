@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="./home.css?v=1798859059">
+<link rel="stylesheet" href="./home.css?v=1798861379">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"Higgs Systems","url":"https://higgssystems.co.uk/","email":"higgsdistrict@gmail.com","areaServed":[{"@type":"City","name":"Tamworth"},{"@type":"AdministrativeArea","name":"West Midlands"},{"@type":"Country","name":"United Kingdom"}],"description":"Custom back-office software for UK small and multi-site businesses: food safety logs, rotas, bookings, quotes and invoicing."},{"@context":"https://schema.org","@type":"ProfessionalService","name":"Custom back-office software","provider":{"@type":"Organization","name":"Higgs Systems"},"areaServed":[{"@type":"City","name":"Tamworth"},{"@type":"AdministrativeArea","name":"West Midlands"},{"@type":"Country","name":"United Kingdom"}],"offers":[{"@type":"Offer","name":"Higgs Systems Standard Lite","price":29,"priceCurrency":"GBP","description":"No setup fee, £29 per site a month. Unlimited users, hosting and support."},{"@type":"Offer","name":"Higgs Systems Standard, 1 site","price":59,"priceCurrency":"GBP","description":"£495 setup, then £59 a month for 1 site. Unlimited users, hosting and support."},{"@type":"Offer","name":"Higgs Systems Standard, 2–9 sites","price":49,"priceCurrency":"GBP","description":"£495 setup, then £49 per site a month for 2–9 sites. Unlimited users, hosting and support."},{"@type":"Offer","name":"Higgs Systems Standard, 10+ sites","price":39,"priceCurrency":"GBP","description":"£995 setup, then £39 per site a month for 10+ sites. Unlimited users, hosting and support."},{"@type":"Offer","name":"Higgs Systems Bespoke","price":7500,"priceCurrency":"GBP","description":"From £7,500 for a small custom build, from £37,500 for a large multi-site system, then £60 per site a month (minimum £250 a month). Paid pilot from £3,000, taken off the setup fee if you go ahead."}],"url":"https://higgssystems.co.uk/"}]</script>
 </head>
 <body>
@@ -144,7 +144,7 @@
       <div class="macro-lines">
         <h2 class="macro-line">PAPER OUT.</h2>
         <p class="macro-line">CHECKS DONE.</p>
-        <p class="macro-line is-accent">ROTA SORTED.</p>
+        <p class="macro-line is-accent">DAY SORTED.</p>
       </div>
       <p class="macro-lead">Every daily check, weekly rota, booking, quote and invoice lives in one fast screen. Built to fit how your staff already work — no bloated enterprise menus, no training manuals.</p>
 
@@ -259,19 +259,19 @@
   <section id="addons" class="addons-section" aria-labelledby="addonsTitle">
     <div class="wrap addons-grid">
       <div>
-        <span class="eyebrow"><span class="eyebrow-dot"></span> Add-on menu items</span>
-        <h2 id="addonsTitle" class="section-title" style="margin-top:10px">Switch on<br>what you need.</h2>
-        <p class="section-sub" style="margin-top:14px">Extra features are add-on menu items inside your Higgs Systems app. They are not separate apps. Turn on the ones your business uses, and leave the rest off.</p>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Inside the app</span>
+        <h2 id="addonsTitle" class="section-title" style="margin-top:10px">One menu for<br>the whole day.</h2>
+        <p class="section-sub" style="margin-top:14px">Rota, food safety checks and stocktake sit in the same menu as today, bookings and invoices. They are ordinary parts of the system, shown only where a business uses them.</p>
       </div>
-      <div class="addon-menu" aria-label="Example of the app menu with add-on items">
+      <div class="addon-menu" aria-label="Example of the app menu">
         <p class="addon-menu-label">Your app menu · example</p>
         <ul>
           <li><button type="button" class="addon-row" aria-expanded="false"><span>Today</span><span class="addon-state">Always on</span></button><p class="addon-detail" hidden>The day's tasks, checks and reminders for each site.</p></li>
           <li><button type="button" class="addon-row" aria-expanded="false"><span>Bookings and jobs</span><span class="addon-state">Always on</span></button><p class="addon-detail" hidden>Bookings, jobs and follow-ups in one list.</p></li>
           <li><button type="button" class="addon-row" aria-expanded="false"><span>Invoices</span><span class="addon-state">Always on</span></button><p class="addon-detail" hidden>Quotes, invoices and payment reminders.</p></li>
-          <li class="is-addon"><button type="button" class="addon-row" aria-expanded="false"><span>Rota</span><span class="addon-state">Add-on</span></button><p class="addon-detail" hidden>An add-on menu item for shifts, swaps and cover.</p></li>
-          <li class="is-addon"><button type="button" class="addon-row" aria-expanded="false"><span>Food safety</span><span class="addon-state">Add-on</span></button><p class="addon-detail" hidden>An add-on menu item for daily food safety checks.</p></li>
-          <li class="is-addon"><button type="button" class="addon-row" aria-expanded="false"><span>Stocktake</span><span class="addon-state">Add-on</span></button><p class="addon-detail" hidden>An add-on menu item for stock counts and restock orders.</p></li>
+          <li class="is-addon"><button type="button" class="addon-row" aria-expanded="false"><span>Rota</span><span class="addon-state">Always on</span></button><p class="addon-detail" hidden>Shifts, swaps and cover, in the same menu.</p></li>
+          <li class="is-addon"><button type="button" class="addon-row" aria-expanded="false"><span>Food safety</span><span class="addon-state">Always on</span></button><p class="addon-detail" hidden>Daily food safety checks, in the same menu.</p></li>
+          <li class="is-addon"><button type="button" class="addon-row" aria-expanded="false"><span>Stocktake</span><span class="addon-state">Always on</span></button><p class="addon-detail" hidden>Stock counts and restock orders, in the same menu.</p></li>
         </ul>
       </div>
     </div>
@@ -606,10 +606,11 @@
   </div>
 </div>
 
-<script src="./assets/vendor/gsap.min.js?v=1798859059" defer></script>
-<script src="./assets/vendor/ScrollTrigger.min.js?v=1798859059" defer></script>
-<script src="./assets/vendor/lenis.min.js?v=1798859059" defer></script>
-<script src="./home.js?v=1798859059" defer></script>
-<script src="./panels.js?v=1798859059" defer></script>
+<script src="./assets/vendor/gsap.min.js?v=1798861379" defer></script>
+<script src="./assets/vendor/ScrollTrigger.min.js?v=1798861379" defer></script>
+<script src="./assets/vendor/lenis.min.js?v=1798861379" defer></script>
+<script src="./home.js?v=1798861379" defer></script>
+<script src="./panels.js?v=1798861379" defer></script>
+<script src="./bleed.js?v=1798861379" defer></script>
 </body>
 </html>
