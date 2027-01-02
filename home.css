@@ -893,3 +893,6 @@ button { user-select: none; -webkit-user-select: none; }
 }
 
 .industry-sheet-head { padding-bottom:10px; }
+
+a.scroll-cue { display:inline-flex; align-items:center; min-height:44px; }
+#industries .industry-card h3 a { display:flex; align-items:center; min-height:44px; margin-block:-6px; }
