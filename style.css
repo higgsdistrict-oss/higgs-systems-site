@@ -1681,14 +1681,14 @@ a { color: #5FD3A8; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: linear-gradient(180deg, rgba(6,16,13,.74), rgba(6,16,13,.9)), url("./assets/studio/hero-calm.webp");
+  background-image: linear-gradient(180deg, rgba(6,16,13,.74), rgba(6,16,13,.9)), url("./assets/studio/scene-demos-list.webp");
   background-size: cover;
   background-position: center;
   pointer-events: none;
 }
 
 body:not(:has(.page-cinema-hero)):not(:has(.hero-section)) {
-  background-image: linear-gradient(180deg, rgba(6,16,13,.55), rgba(10,26,22,.92)), url("./assets/studio/hero-calm.webp");
+  background-image: linear-gradient(180deg, rgba(6,16,13,.55), rgba(10,26,22,.92)), var(--page-scene, url("./assets/studio/scene-terms.webp"));
   background-size: cover;
   background-position: center top;
   background-attachment: scroll;
@@ -1846,16 +1846,16 @@ body:not(:has(.page-cinema-hero)):not(:has(.hero-section)) {
 
 @media (max-width: 760px) {
   a.card-link[href$="trades/"] {
-    background-image: linear-gradient(180deg, rgba(6,16,13,.15), rgba(6,16,13,.72)), url("../assets/studio/ind-trades.webp") !important;
+    background-image: linear-gradient(180deg, rgba(6,16,13,.15), rgba(6,16,13,.72)), url("./assets/studio/scene-industries-list.webp") !important;
   }
   a.card-link[href$="salons/"] {
-    background-image: linear-gradient(180deg, rgba(6,16,13,.15), rgba(6,16,13,.72)), url("../assets/studio/ind-salon.webp") !important;
+    background-image: linear-gradient(180deg, rgba(6,16,13,.15), rgba(6,16,13,.72)), url("./assets/studio/scene-industries-list.webp") !important;
   }
   a.card-link[href$="clinics/"] {
-    background-image: linear-gradient(180deg, rgba(6,16,13,.15), rgba(6,16,13,.72)), url("../assets/studio/ind-clinic.webp") !important;
+    background-image: linear-gradient(180deg, rgba(6,16,13,.15), rgba(6,16,13,.72)), url("./assets/studio/scene-industries-list.webp") !important;
   }
   a.card-link[href$="care/"] {
-    background-image: linear-gradient(180deg, rgba(6,16,13,.15), rgba(6,16,13,.72)), url("../assets/studio/ind-care.webp") !important;
+    background-image: linear-gradient(180deg, rgba(6,16,13,.15), rgba(6,16,13,.72)), url("./assets/studio/scene-industries-list.webp") !important;
   }
 }
 
@@ -1958,4 +1958,30 @@ section .card.reveal {
 .plan-includes {
   color: #f4f8f6 !important;
   font-weight: 500;
+}
+
+
+/* Distinct photographs: soft full-width veil and brighter secondary text */
+section[data-scene^="scene-"] > .bleed-scene::after {
+  background:
+    linear-gradient(180deg, rgba(6,16,13,.48) 0%, rgba(6,16,13,.40) 42%, rgba(6,16,13,.58) 100%),
+    linear-gradient(90deg, rgba(6,16,13,.18), rgba(6,16,13,.04) 75%);
+}
+section[data-scene^="scene-"] {
+  --ink-soft: #F1F5F3;
+  --ink-muted: #E4ECE8;
+  --muted: #F1F5F3;
+  --subtle: #E4ECE8;
+}
+section[data-scene^="scene-"] :is(.card p, .card li, .faq p, .lead, .section-sub, .field-label, .dash-meta, .price-sub, .plan-includes, .crumbs, .crumbs a) {
+  color: #F3F7F5 !important;
+}
+section[data-scene^="scene-"] :is(.eyebrow, .badge-mint, .industry-detail-action, .price-tier, .plan-kicker, a:not(.btn):not(.btn-primary):not([class*="btn"])) {
+  color: #A6F0D2 !important;
+}
+.page-cinema-hero:has(img[src*="/scene-"]) :is(.lead, .crumbs, .crumbs a) {
+  color: #F3F7F5 !important;
+}
+#demo-split > .wrap .split-visual-wrap::after {
+  background: linear-gradient(180deg, rgba(10,26,22,.05) 35%, rgba(6,16,13,.88) 100%);
 }

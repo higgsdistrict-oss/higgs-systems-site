@@ -992,11 +992,11 @@ a.scroll-cue { display:inline-flex; align-items:center; min-height:44px; }
   background-position: center;
   pointer-events: none;
 }
-.features-section::before { background-image: linear-gradient(180deg, rgba(6,16,13,.62), rgba(6,16,13,.86)), url("./assets/studio/macro-screen.webp"); }
+.features-section::before { background-image: linear-gradient(180deg, rgba(6,16,13,.62), rgba(6,16,13,.86)), url("./assets/studio/scene-home-system.webp"); }
 .addons-section::before { background-image: linear-gradient(180deg, rgba(6,16,13,.66), rgba(6,16,13,.88)), url("./assets/studio/ind-shop.webp"); }
-.guardians-section::before { background-image: linear-gradient(180deg, rgba(6,16,13,.62), rgba(6,16,13,.86)), url("./assets/studio/hero-calm.webp"); }
-.dash-section::before { background-image: linear-gradient(180deg, rgba(6,16,13,.72), rgba(6,16,13,.9)), url("./assets/studio/ind-cafe.webp"); }
-.pricing-section::before { background-image: linear-gradient(180deg, rgba(6,16,13,.7), rgba(6,16,13,.9)), url("./assets/studio/hero-calm.webp"); }
+.guardians-section::before { background-image: linear-gradient(180deg, rgba(6,16,13,.62), rgba(6,16,13,.86)), url("./assets/studio/scene-home-guardians.webp"); }
+.dash-section::before { background-image: linear-gradient(180deg, rgba(6,16,13,.72), rgba(6,16,13,.9)), url("./assets/studio/scene-home-dashboard.webp"); }
+.pricing-section::before { background-image: linear-gradient(180deg, rgba(6,16,13,.7), rgba(6,16,13,.9)), url("./assets/studio/scene-home-pricing.webp"); }
 
 .addon-row { width:100%; display:flex; justify-content:space-between; align-items:center; min-height:52px; padding:0 12px; border:0; border-radius:14px; background:transparent; color:var(--ink); font:inherit; font-weight:600; cursor:pointer; text-align:left; }
 .addon-menu li { padding:0; display:block; }
@@ -1312,3 +1312,33 @@ section .card.reveal {
   color: #eef4f1 !important;
   font-weight: 500;
 }
+
+
+/* Distinct photographs: soft full-width veil and brighter secondary text */
+section[data-scene^="scene-"] > .bleed-scene::after {
+  background:
+    linear-gradient(180deg, rgba(6,16,13,.48) 0%, rgba(6,16,13,.40) 42%, rgba(6,16,13,.58) 100%),
+    linear-gradient(90deg, rgba(6,16,13,.18), rgba(6,16,13,.04) 75%);
+}
+section[data-scene^="scene-"] {
+  --ink-soft: #F1F5F3;
+  --ink-muted: #E4ECE8;
+  --muted: #F1F5F3;
+  --subtle: #E4ECE8;
+}
+section[data-scene^="scene-"] :is(.card p, .card li, .faq p, .lead, .section-sub, .field-label, .dash-meta, .price-sub, .plan-includes, .crumbs, .crumbs a) {
+  color: #F3F7F5 !important;
+}
+section[data-scene^="scene-"] :is(.eyebrow, .badge-mint, .industry-detail-action, .price-tier, .plan-kicker, a:not(.btn):not(.btn-primary):not([class*="btn"])) {
+  color: #A6F0D2 !important;
+}
+.page-cinema-hero:has(img[src*="/scene-"]) :is(.lead, .crumbs, .crumbs a) {
+  color: #F3F7F5 !important;
+}
+#demo-split > .wrap .split-visual-wrap::after {
+  background: linear-gradient(180deg, rgba(10,26,22,.05) 35%, rgba(6,16,13,.88) 100%);
+}
+/* Readability: remaining homepage captions */
+#hero .eyebrow, #macro .eyebrow { color: #A6F0D2 !important; }
+#hero .hero-sub { color: #FFFFFF !important; font-weight: 500; }
+#addons .addon-state { color: #E8EFEC !important; }

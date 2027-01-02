@@ -1,17 +1,6 @@
-/* Full-bleed section scenes with gentle scroll-linked parallax. */
+/* Full-bleed section scenes with gentle scroll-linked parallax. Each section has its own photograph. */
 (function () {
-  var photos = [
-    "hero-calm.webp",
-    "ind-cafe.webp",
-    "macro-screen.webp",
-    "ind-trades.webp",
-    "ind-salon.webp",
-    "hero-chaos.webp",
-    "ind-shop.webp",
-    "ind-clinic.webp",
-    "ind-care.webp",
-    "ind-pub.webp"
-  ];
+  var photos = {      "": {          "2": "ind-pub.webp",          "5": "ind-shop.webp",          "3": "scene-home-industries.webp",          "4": "scene-home-system.webp",          "6": "scene-home-guardians.webp",          "7": "scene-home-demo.webp",          "8": "scene-home-dashboard.webp",          "9": "scene-home-pricing.webp",          "10": "scene-home-contact.webp"      },      "pricing/": {          "1": "scene-pricing-plans.webp",          "2": "scene-pricing-compare.webp",          "3": "scene-pricing-faq.webp"      },      "industries/": {          "1": "scene-industries-list.webp"      },      "trades/": {          "1": "scene-trades-work.webp"      },      "salons/": {          "1": "scene-salons-work.webp"      },      "clinics/": {          "1": "scene-clinics-work.webp"      },      "care/": {          "1": "scene-care-work.webp"      },      "how-it-works/": {          "1": "scene-how-process.webp",          "2": "scene-how-security.webp",          "3": "scene-how-faq.webp"      },      "about/": {          "1": "scene-about-work.webp"      },      "referrals/": {          "1": "scene-referrals-share.webp",          "2": "scene-referrals-terms.webp"      },      "demos/": {          "1": "scene-demos-list.webp",          "2": "scene-demos-pricing.webp"      },      "terms.html": {          "0": "scene-terms.webp"      },      "interview.html": {          "0": "scene-interview.webp"      },      "privacy.html": {          "0": "scene-privacy.webp"      }  };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function prefix() {
     var path = location.pathname;
@@ -20,6 +9,12 @@
     return "./";
   }
   var root = prefix();
+  var path = location.pathname.replace(/\/index\.html$/, "/");
+  var page = "";
+  var legal = path.match(/(?:^|\/)((?:terms|privacy|interview)\.html)$/);
+  var match = path.match(/(?:^|\/)(pricing|industries|trades|salons|clinics|care|demos|how-it-works|about|referrals)\/?$/);
+  if (legal) page = legal[1];
+  else if (match) page = match[1] + "/";
   var sections = Array.prototype.slice.call(document.querySelectorAll("main section, body > section, section"));
   var seen = [];
   sections.forEach(function (sec) {
@@ -28,31 +23,40 @@
     if (sec.id === "hero" || sec.id === "transformation") return;
     if (sec.querySelector(":scope > .bleed-scene")) return;
     if (sec.classList.contains("page-cinema-hero")) return;
+    var pick = (photos[page] || {})[String(seen.length - 1)];
+    if (!pick) return;
     var layer = document.createElement("div");
     layer.className = "bleed-scene";
     layer.setAttribute("aria-hidden", "true");
     var img = document.createElement("img");
-    var pick = photos[seen.length % photos.length];
-    if (sec.id === "macro") pick = "ind-pub.webp";
-    if (sec.id === "industries") pick = "ind-cafe.webp";
-    if (sec.id === "system") pick = "ind-cafe.webp";
-    if (sec.id === "addons") pick = "ind-shop.webp";
-    if (sec.id === "guardians") pick = "hero-calm.webp";
-    if (sec.id === "dashboard") pick = "ind-trades.webp";
-    if (sec.id === "pricing") pick = "hero-calm.webp";
-    if (sec.id === "how") pick = "ind-salon.webp";
-    if (sec.id === "demo-split") pick = "hero-calm.webp";
-    if (/pricing/.test(location.pathname)) {
-      var pricingPhotos = ["ind-pub.webp", "ind-salon.webp", "hero-calm.webp", "ind-cafe.webp"];
-      pick = pricingPhotos[seen.indexOf(sec) % pricingPhotos.length];
-    }
     img.src = root + "assets/studio/" + pick;
     img.alt = "";
     img.decoding = "async";
     img.loading = "lazy";
+    img.dataset.scene = pick.replace(".webp", "");
     layer.appendChild(img);
+    sec.setAttribute("data-scene", img.dataset.scene);
     sec.insertBefore(layer, sec.firstChild);
     sec.classList.add("has-bleed");
+    if (legal) document.body.style.setProperty("--page-scene", 'url("' + new URL(img.src, location.href).href + '")');
+  });
+
+  var lightText = {
+    "rgb(182, 200, 192)": "#F3F7F5",
+    "rgb(199, 214, 208)": "#F3F7F5",
+    "rgb(147, 171, 161)": "#E8EFEC",
+    "rgb(143, 168, 158)": "#E8EFEC",
+    "rgb(95, 211, 168)": "#A6F0D2"
+  };
+  sections.forEach(function (sec) {
+    if (!(sec.getAttribute("data-scene") || "").startsWith("scene-")) return;
+    var elements = sec.querySelectorAll("p, li, span, label, strong, a, button, h2, h3, td, th, summary, figcaption");
+    var changes = [];
+    Array.prototype.forEach.call(elements, function (el) {
+      var replacement = lightText[getComputedStyle(el).color];
+      if (replacement) changes.push([el, replacement]);
+    });
+    changes.forEach(function (change) { change[0].style.setProperty("color", change[1], "important"); });
   });
 
   var scenes = Array.prototype.slice.call(document.querySelectorAll(".bleed-scene img, .page-cinema-bg img"));
