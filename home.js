@@ -6,13 +6,63 @@
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // 1. Floating header scroll state
-  const nav = document.querySelector(".site-nav");
-  const onScrollNav = () => {
-    if (!nav) return;
-    nav.classList.toggle("is-scrolled", window.scrollY > 24);
+
+  // One shared scroll loop. Geometry is cached outside scrolling.
+  const scrollBus = (() => {
+    const subscribers = [];
+    let raf = 0;
+    let dirty = true;
+    let last = -1;
+    function frame(now) {
+      raf = 0;
+      if (dirty) {
+        subscribers.forEach(s => { if (s.measure) s.measure(); });
+        dirty = false;
+      }
+      const y = window.scrollY;
+      const changed = y !== last;
+      last = y;
+      let active = false;
+      for (const s of subscribers) {
+        try { if (s.update(y, now, changed)) active = true; }
+        catch (e) { console.error(e); }
+      }
+      if (active) wake();
+    }
+    function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+    function invalidate() { dirty = true; wake(); forceAll(); }
+    function forceAll() { last = -1; }
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("resize", invalidate, { passive: true });
+    window.addEventListener("load", invalidate, { once: true });
+    if ("ResizeObserver" in window) {
+      let first = true;
+      new ResizeObserver(() => { if (first) { first = false; return; } invalidate(); }).observe(document.body);
+    }
+    return {
+      add(s) { subscribers.push(s); invalidate(); },
+      wake,
+      invalidate
+    };
+  })();
+  window.__hsScroll = scrollBus;
+  const documentTop = el => {
+    let top = 0;
+    for (let n = el; n; n = n.offsetParent) top += n.offsetTop;
+    return top;
   };
-  window.addEventListener("scroll", onScrollNav, { passive: true });
-  onScrollNav();
+  scrollBus.top = documentTop;
+
+  const nav = document.querySelector(".site-nav");
+  let navScrolled = null;
+  scrollBus.add({ update(y) {
+    const next = y > 24;
+    if (nav && next !== navScrolled) {
+      nav.classList.toggle("is-scrolled", next);
+      navScrolled = next;
+    }
+    return false;
+  }});
 
   // 2. Left-handed mobile drawer
   const menuBtn = document.getElementById("menuBtn");
@@ -47,19 +97,27 @@
   const btnChaos = document.getElementById("btnChaos");
   const btnCalm = document.getElementById("btnCalm");
   const heroEl = document.getElementById("hero");
+  const sweepTitle = document.getElementById("transformationTitle");
+  let sweepWidth = 0;
+  let lastAppliedWipe = -1;
+  let wipeDirty = true;
 
   const applyWipe = (p) => {
     const clamped = Math.max(0, Math.min(1, p));
     currentWipe = clamped;
+    if (!wipeDirty && Math.abs(clamped - lastAppliedWipe) < 0.00001) return;
+    wipeDirty = false;
+    lastAppliedWipe = clamped;
+    if (!sweepWidth && sweepFrame) sweepWidth = sweepFrame.clientWidth;
     const rightInset = ((1 - clamped) * 100).toFixed(2);
     if (calmLayer) calmLayer.style.clipPath = "inset(0 " + rightInset + "% 0 0)";
     if (seam) {
-      seam.style.transform = "translateX(" + (clamped * (sweepFrame ? sweepFrame.clientWidth : 0)).toFixed(2) + "px)";
+      seam.style.transform = "translateX(" + (clamped * sweepWidth).toFixed(2) + "px)";
       const seamOpacity = clamped > 0.01 && clamped < 0.99 ? Math.sin(clamped * Math.PI) : 0;
       seam.style.opacity = seamOpacity.toFixed(3);
     }
     if (cueFill) cueFill.style.transform = "scaleX(" + clamped.toFixed(3) + ")";
-    const title = document.getElementById("transformationTitle");
+    const title = sweepTitle;
     if (title) {
       if (prefersReduced) {
         title.style.setProperty("--sweep-start", "0");
@@ -74,9 +132,11 @@
       }
     }
     if (btnChaos && btnCalm) {
-      const isCalm = clamped >= 0.5;
-      btnChaos.setAttribute("aria-pressed", String(!isCalm));
-      btnCalm.setAttribute("aria-pressed", String(isCalm));
+      const isCalm = String(clamped >= 0.5);
+      if (btnChaos.getAttribute("aria-pressed") !== isCalm) {
+        btnChaos.setAttribute("aria-pressed", String(clamped < 0.5));
+        btnCalm.setAttribute("aria-pressed", isCalm);
+      }
     }
   };
 
@@ -100,55 +160,80 @@
   btnChaos?.addEventListener("click", () => tweenWipeTo(0));
   btnCalm?.addEventListener("click", () => tweenWipeTo(1));
 
-  // Gentle unpinned sweep: progress is spread across a long stretch of scroll,
-  // eased at both ends, and smoothed so it follows the page without jumping.
+  // Gentle unpinned sweep, driven by the shared scroll loop.
   const sweepSection = document.getElementById("transformation");
   let lastY = window.scrollY;
   let wipeTarget = 0;
   let wipeShown = 0;
-  let wipeRaf = 0;
+  let sweepTop = 0, sweepHeight = 0, sweepVH = window.innerHeight;
+  let wipeTime = 0, wipeJump = 0;
   const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  const wipeTick = () => {
-    wipeRaf = 0;
-    if (manualOverride) return;
-    const d = wipeTarget - wipeShown;
-    if (Math.abs(d) < 0.0015) {
-      wipeShown = wipeTarget;
+  const syncHeroWipe = () => scrollBus.wake();
+  scrollBus.add({
+    measure() {
+      if (sweepSection) {
+        sweepTop = documentTop(sweepSection);
+        sweepHeight = sweepSection.offsetHeight;
+      }
+      sweepVH = window.innerHeight;
+      sweepWidth = sweepFrame ? sweepFrame.clientWidth : 0;
+    },
+    update(y, now, changed) {
+      if (!heroEl || !sweepSection) return false;
+      if (Math.abs(y - lastY) > 2) {
+        if (manualTween) { manualTween.kill(); manualTween = null; }
+        manualOverride = false;
+        lastY = y;
+      }
+      if (manualOverride) return false;
+      const start = sweepVH * 0.92;
+      const end = -Math.max(sweepHeight * 0.72, sweepVH * 0.85);
+      const raw = (start - (sweepTop - y)) / Math.max(1, start - end);
+      wipeTarget = easeInOut(Math.max(0, Math.min(1, raw)));
+      if (prefersReduced) {
+        wipeShown = wipeTarget;
+        applyWipe(wipeShown);
+        return false;
+      }
+      const d = wipeTarget - wipeShown;
+      if (Math.abs(d) < 0.0015) {
+        if (wipeShown !== wipeTarget || lastAppliedWipe < 0) {
+          wipeShown = wipeTarget;
+          applyWipe(wipeShown);
+        }
+        wipeTime = 0;
+        wipeJump = 0;
+        return false;
+      }
+      const dt = wipeTime ? Math.max(1, Math.min(50, now - wipeTime)) : 16.67;
+      wipeTime = now;
+      if (!wipeJump && Math.abs(d) > 0.12) wipeJump = now;
+      let k;
+      if (wipeJump) {
+        const elapsed = now - wipeJump;
+        const remaining = Math.max(0, 220 - elapsed);
+        if (remaining <= 1) {
+          wipeShown = wipeTarget;
+          applyWipe(wipeShown);
+          wipeJump = 0;
+          return false;
+        }
+        k = Math.min(1, dt / remaining);
+      } else {
+        k = 1 - Math.pow(1 - 0.12, dt / 16.67);
+      }
+      wipeShown += d * k;
       applyWipe(wipeShown);
-      return;
+      return true;
     }
-    wipeShown += d * 0.08;
-    applyWipe(wipeShown);
-    wipeRaf = requestAnimationFrame(wipeTick);
-  };
-  const syncHeroWipe = () => {
-    if (!heroEl || !sweepSection) return;
-    if (Math.abs(window.scrollY - lastY) > 2) {
-      manualOverride = false;
-      lastY = window.scrollY;
-    }
-    if (manualOverride) return;
-    const r = sweepSection.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const start = vh * 0.92;
-    const end = -Math.max(r.height * 0.72, vh * 0.85);
-    const raw = (start - r.top) / Math.max(1, start - end);
-    wipeTarget = easeInOut(Math.max(0, Math.min(1, raw)));
-    if (prefersReduced) {
-      wipeShown = wipeTarget;
-      applyWipe(wipeShown);
-      return;
-    }
-    if (!wipeRaf) wipeRaf = requestAnimationFrame(wipeTick);
-  };
-  window.addEventListener("scroll", syncHeroWipe, { passive: true });
-  syncHeroWipe();
-
+  });
 
   // Keep both layers aligned and the entire laptop inside the frame at every size.
   const fitSweep = () => {
     if (!sweepFrame) return;
     const w = sweepFrame.clientWidth, ht = sweepFrame.clientHeight;
+    sweepWidth = w;
+    wipeDirty = true;
     const ratio = 1600 / 900;
     let iw = w, ih = ht;
     if (w / ht < ratio) iw = ht * ratio;
@@ -279,11 +364,10 @@
       window.__hsLenis = lenis;
       lenis.on("scroll", () => {
         ScrollTrigger.update();
-        syncHeroWipe();
+        scrollBus.wake();
       });
       gsap.ticker.add((time) => {
         lenis.raf(time * 1000);
-        syncHeroWipe();
       });
       gsap.ticker.lagSmoothing(0);
     }
@@ -308,29 +392,8 @@
           );
         }
 
-        gsap.from(".macro-line", {
-          y: 24, opacity: 0, duration: 0.65, stagger: 0.08, ease: "power3.out",
-          scrollTrigger: { trigger: ".macro-lines", start: "top 82%", once: true },
-        });
+        // Keep section content visible immediately; avoid overlapping reveal animations.
 
-        // Scene 3: Industry cards entrance
-        gsap.from(".industry-card", {
-          y: 20, opacity: 0, scale: 0.97, duration: 0.55, stagger: 0.05, ease: "power3.out",
-          scrollTrigger: { trigger: ".industry-strip", start: "top 85%", once: true },
-        });
-
-        // Scene 4: Glass booking panel entrance
-        gsap.from(".demo-panel", {
-          x: isDesktop ? 28 : 0, y: isDesktop ? 0 : 18, opacity: 0,
-          duration: 0.55, ease: "power3.out",
-          scrollTrigger: { trigger: "#demo-split", start: "top 80%", once: true },
-        });
-
-        // Scene 5: Dashboard reveal
-        gsap.from(".dash-frame", {
-          y: 20, scale: 0.98, opacity: 0, duration: 0.55, ease: "power3.out",
-          scrollTrigger: { trigger: ".dash-frame", start: "top 84%", once: true },
-        });
       }
     );
 

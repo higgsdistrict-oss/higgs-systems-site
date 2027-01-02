@@ -31,6 +31,8 @@
     var img = document.createElement("img");
     img.src = root + "assets/studio/" + pick;
     img.alt = "";
+    img.width = 1600;
+    img.height = 900;
     img.decoding = "async";
     img.loading = "lazy";
     img.dataset.scene = pick.replace(".webp", "");
@@ -59,6 +61,98 @@
     changes.forEach(function (change) { change[0].style.setProperty("color", change[1], "important"); });
   });
 
+  var bus = window.__hsScroll;
+  if (bus) {
+    // Decode homepage photographs ahead of a fast scrollbar jump.
+    var warm = function () {
+      var imgs = Array.prototype.slice.call(document.images);
+      var n = 0;
+      var next = function () {
+        if (n >= imgs.length) return;
+        var img = imgs[n++];
+        if (img.closest && img.closest("#macro.has-cinema > .macro-bg")) { next(); return; }
+        img.decoding = "async";
+        if (img.loading === "lazy") img.loading = "eager";
+        var done = function () { setTimeout(next, 60); };
+        if (img.decode) img.decode().then(done, done);
+        else done();
+      };
+      next();
+    };
+    if (document.readyState === "complete") setTimeout(warm, 500);
+    else window.addEventListener("load", function () { setTimeout(warm, 500); }, { once: true });
+  }
+
+  if (bus && !reduce) {
+    var items = Array.prototype.slice.call(document.querySelectorAll(".bleed-scene img")).filter(function (img) {
+      var host = img.closest("section");
+      if (!host || host.id === "macro") return false;
+      var prev = host.previousElementSibling, next = host.nextElementSibling;
+      return !((prev && prev.id === "macro") || (next && next.id === "macro"));
+    }).map(function (img) { return { img: img, host: img.parentElement, top: 0, h: 0, current: 0, written: null, jump: 0 }; });
+    var cinemaSec = document.getElementById("macro");
+    var sweepSec = document.getElementById("transformation");
+    var blocked = [];
+    var vHeight = window.innerHeight, prevT = 0;
+
+    bus.add({
+      measure: function () {
+        vHeight = window.innerHeight || 1;
+        items.forEach(function (it) { it.top = bus.top(it.host); it.h = it.host.offsetHeight; });
+        blocked = [cinemaSec, sweepSec].filter(Boolean).map(function (el) {
+          return { top: bus.top(el), h: el.offsetHeight };
+        });
+      },
+      update: function (y, now) {
+        var best = null, bestVisible = 0;
+        items.forEach(function (it) {
+          var visible = Math.min(vHeight, it.top + it.h - y) - Math.max(0, it.top - y);
+          if (visible > bestVisible) { bestVisible = visible; best = it; }
+        });
+        blocked.forEach(function (b) {
+          var visible = Math.min(vHeight, b.top + b.h - y) - Math.max(0, b.top - y);
+          if (visible > bestVisible) best = null, bestVisible = visible;
+        });
+        // Prefer the primary filmed and sweep scenes whenever they occupy a substantial part of the view.
+        blocked.forEach(function (b) {
+          var visible = Math.min(vHeight, b.top + b.h - y) - Math.max(0, b.top - y);
+          if (visible > vHeight * 0.2) best = null;
+        });
+        if (!best) {
+          items.forEach(function (it) { it.jump = 0; });
+          prevT = 0;
+          return false;
+        }
+        var dt = prevT ? Math.max(1, Math.min(50, now - prevT)) : 16.67;
+        prevT = now;
+        var t = ((best.top - y + best.h / 2) - vHeight / 2) / vHeight;
+        var goal = Math.max(-1, Math.min(1, t)) * 28;
+        var diff = goal - best.current;
+        if (Math.abs(diff) < 0.15) {
+          best.current = goal;
+          best.jump = 0;
+        } else {
+          if (!best.jump && Math.abs(diff) > 12) best.jump = now;
+          var k = 1 - Math.pow(1 - 0.12, dt / 16.67);
+          if (best.jump) {
+            var rem = Math.max(1, 220 - (now - best.jump));
+            k = Math.min(1, dt / rem);
+            if (rem <= dt) { k = 1; best.jump = 0; }
+          }
+          best.current += diff * k;
+        }
+        var value = best.current.toFixed(2);
+        if (value !== best.written) {
+          best.img.style.transform = "translate3d(0," + value + "px,0)";
+          best.written = value;
+        }
+        items.forEach(function (it) { if (it !== best) it.jump = 0; });
+        if (best.current !== goal) return true;
+        prevT = 0;
+        return false;
+      }
+    });
+  } else if (!bus) {
   var scenes = Array.prototype.slice.call(document.querySelectorAll(".bleed-scene img, .page-cinema-bg img")).filter(function (img) { var host = img.closest && img.closest("section"); if (!host) return true; if (host.classList.contains("has-cinema")) return false; var prev = host.previousElementSibling, next = host.nextElementSibling; if ((prev && prev.classList.contains("has-cinema")) || (next && next.classList.contains("has-cinema"))) return false; return true; });
   if (reduce || !scenes.length) return;
   var ticking = false;
@@ -84,4 +178,6 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   paint();
+
+  }
 })();

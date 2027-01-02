@@ -1,223 +1,203 @@
-/* Smooth filmed scenes.
-   Two homepage sections play a filmed camera move as the page scrolls:
-   macro     = push-in through a trades van,
-   dashboard = pull-back from one shop window over a town at dusk.
-   One requestAnimationFrame loop eases toward the scroll position (lerp 0.12)
-   and crossfades adjacent pre-decoded frames. The loop stops while the scene is off screen.
-   Reduced motion or data saver shows one still. Nothing pins the page. */
+/* Smooth van push-in. Native page scrolling is never intercepted.
+   Geometry is cached on load and resize; each shared animation frame only uses scrollY. */
 (function () {
-  var SCENES = [
-    { id: "macro", name: "push", focal: [0.5, 0.62] },
-    
-  ];
-  var COUNT = 144;
-  var LERP = 0.12;
+  var bus = window.__hsScroll;
+  var sec = document.getElementById("macro");
+  if (!sec || !bus) return;
+  var name = "push", COUNT = 144, base = "./assets/cinema/";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saveData = navigator.connection && navigator.connection.saveData;
-  var base = "./assets/cinema/";
-  var phone = Math.min(window.innerWidth, window.innerHeight) < 1024 && window.innerWidth < 1024;
+  var phone = window.innerWidth < 1024;
+  var layer = sec.querySelector(":scope > .bleed-scene");
+  if (!layer) {
+    layer = document.createElement("div");
+    layer.className = "bleed-scene";
+    layer.setAttribute("aria-hidden", "true");
+    sec.insertBefore(layer, sec.firstChild);
+    sec.classList.add("has-bleed");
+  }
+  sec.classList.add("has-cinema");
+  sec.setAttribute("data-cinema", name);
+  var old = layer.querySelector("img");
+  var still = old || document.createElement("img");
+  still.classList.add("cinema-still");
+  still.removeAttribute("srcset");
+  still.decoding = "async";
+  still.alt = "";
+  still.width = 720;
+  still.height = 1280;
+  still.src = base + name + "-still.webp";
+  still.style.transform = "none";
+  if (!old) layer.appendChild(still);
+  if (reduce || saveData || !window.createImageBitmap) return;
+
+  var canvas = document.createElement("canvas");
+  canvas.className = "cinema-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  layer.appendChild(canvas);
+  var ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
+  var bitmaps = new Array(COUNT), blobs = new Array(COUNT);
+  var secTop = 0, secH = 1, vh = window.innerHeight, canvasH = vh;
+  var target = 0, smooth = 0, lastT = 0, jumpStart = 0;
+  var lastKey = "", lastOffset = -1, wasVisible = false, started = false, ready = false;
 
   function pad(i) { return (i < 10 ? "00" : i < 100 ? "0" : "") + i; }
-  function frameSrc(name, i) { return base + name + "-" + pad(i) + ".webp"; }
 
-  function layerFor(sec) {
-    var layer = sec.querySelector(":scope > .bleed-scene");
-    if (!layer) {
-      layer = document.createElement("div");
-      layer.className = "bleed-scene";
-      layer.setAttribute("aria-hidden", "true");
-      sec.insertBefore(layer, sec.firstChild);
-      sec.classList.add("has-bleed");
+  function measure() {
+    secTop = bus.top(sec);
+    secH = sec.offsetHeight || 1;
+    vh = window.innerHeight || 1;
+    var cw = canvas.clientWidth || document.documentElement.clientWidth;
+    canvasH = canvas.clientHeight || vh;
+    var dpr = phone ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(1, Math.round(cw * dpr));
+    var h = Math.max(1, Math.round(canvasH * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
     }
-    return layer;
+    lastKey = "";
   }
 
-  function setStill(layer, name) {
-    var src = base + name + "-still.webp";
-    var old = layer.querySelector("img");
-    if (old) {
-      old.classList.add("cinema-still");
-      old.removeAttribute("srcset");
-      old.src = src;
-      old.style.transform = "none";
-    } else {
-      var img = document.createElement("img");
-      img.className = "cinema-still";
-      img.alt = "";
-      img.decoding = "async";
-      img.loading = "lazy";
-      img.src = src;
-      layer.appendChild(img);
+  function drawOne(bmp, alpha) {
+    var cw = canvas.width, ch = canvas.height;
+    var s = Math.max(cw / bmp.width, ch / bmp.height);
+    var dw = bmp.width * s, dh = bmp.height * s;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(bmp, (cw - dw) / 2, (ch - dh) * 0.62, dw, dh);
+    ctx.globalAlpha = 1;
+  }
+
+  function nearestReady(i) {
+    if (bitmaps[i]) return i;
+    for (var d = 1; d < COUNT; d++) {
+      if (bitmaps[i - d]) return i - d;
+      if (bitmaps[i + d]) return i + d;
+    }
+    return -1;
+  }
+
+  function paint() {
+    var f = smooth * (COUNT - 1);
+    var i0 = Math.floor(f), frac = f - i0;
+    var i1 = Math.min(COUNT - 1, i0 + 1);
+    var a = bitmaps[i0] ? i0 : nearestReady(i0);
+    if (a < 0) return;
+    var b = frac > 0.01 && i1 !== i0 && bitmaps[i1] && a === i0 ? i1 : -1;
+    var key = a + "/" + b + "/" + (b >= 0 ? frac.toFixed(3) : "0");
+    if (key === lastKey) return;
+    lastKey = key;
+    drawOne(bitmaps[a], 1);
+    if (b >= 0) drawOne(bitmaps[b], frac);
+    if (!ready) {
+      ready = true;
+      canvas.classList.add("is-ready");
     }
   }
 
-  SCENES.forEach(function (sc) {
-    var sec = document.getElementById(sc.id);
-    if (!sec) return;
-    var layer = layerFor(sec);
-    sec.classList.add("has-cinema");
-    sec.setAttribute("data-cinema", sc.name);
-    setStill(layer, sc.name);
-    if (reduce || saveData || !window.createImageBitmap) return;
+  function progress(y) {
+    return Math.max(0, Math.min(1, (y + vh - secTop) / (vh + secH)));
+  }
 
-    var canvas = document.createElement("canvas");
-    canvas.className = "cinema-canvas";
-    canvas.style.position = "absolute";
-    canvas.style.left = "0";
-    canvas.style.width = "100%";
-    canvas.style.height = "100svh";
-    canvas.setAttribute("aria-hidden", "true");
-    layer.appendChild(canvas);
-    var ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
-
-    var blobs = new Array(COUNT);
-    var bitmaps = new Array(COUNT);
-    var pending = new Array(COUNT);
-    var started = false;
-    var raf = 0;
-    var onScreen = false;
-    var target = 0, smooth = 0, lastT = 0;
-    var lastKey = "";
-    var decodeW = phone ? 540 : 720;
-
-    function sizeCanvas() {
-      var dpr = phone ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-      var w = Math.max(1, Math.round(canvas.clientWidth * dpr));
-      var h = Math.max(1, Math.round(canvas.clientHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-        lastKey = "";
+  function load() {
+    if (started) return;
+    started = true;
+    // Coarse frames first, so even an early jump has a nearby decoded frame.
+    var order = [], seen = {};
+    [16, 8, 4, 2, 1].forEach(function (step) {
+      for (var i = 0; i < COUNT; i += step) {
+        if (!seen[i]) { seen[i] = true; order.push(i); }
+      }
+    });
+    if (!seen[COUNT - 1]) order.push(COUNT - 1);
+    var next = 0, active = 0;
+    function pump() {
+      while (active < 4 && next < order.length) {
+        (function (i) {
+          active++;
+          fetch(base + name + "-" + pad(i) + ".webp")
+            .then(function (r) {
+              if (!r.ok) throw new Error("frame unavailable");
+              return r.blob();
+            })
+            .then(function (blob) {
+              blobs[i] = blob;
+              return createImageBitmap(blob, { resizeWidth: phone ? 540 : 720, resizeQuality: "medium" });
+            })
+            .then(function (bmp) {
+              bitmaps[i] = bmp;
+              blobs[i] = null;
+              if (wasVisible) { lastKey = ""; bus.wake(); }
+            })
+            .catch(function () {})
+            .then(function () { active--; pump(); });
+        })(order[next++]);
       }
     }
+    pump();
+  }
 
-    function drawOne(bmp, alpha) {
-      var cw = canvas.width, ch = canvas.height;
-      var s = Math.max(cw / bmp.width, ch / bmp.height);
-      var dw = bmp.width * s, dh = bmp.height * s;
-      var x = (cw - dw) / 2;
-      var y = (ch - dh) * sc.focal[1];
-      if (alpha < 1) ctx.globalAlpha = alpha;
-      ctx.drawImage(bmp, x, y, dw, dh);
-      ctx.globalAlpha = 1;
-    }
-
-    function decode(i) {
-      if (i < 0 || i >= COUNT || bitmaps[i] || pending[i] || !blobs[i]) return;
-      pending[i] = true;
-      createImageBitmap(blobs[i], { resizeWidth: decodeW, resizeQuality: "medium" }).then(function (bmp) {
-        bitmaps[i] = bmp;
-        pending[i] = false;
-        lastKey = "";
-        if (onScreen) kick();
-      }).catch(function () { pending[i] = false; });
-    }
-
-    function nearestReady(i) {
-      if (bitmaps[i]) return i;
-      for (var d = 1; d < COUNT; d++) {
-        if (bitmaps[i - d]) return i - d;
-        if (bitmaps[i + d]) return i + d;
-      }
-      return -1;
-    }
-
-    function paint() {
-      var f = smooth * (COUNT - 1);
-      var i0 = Math.floor(f);
-      var frac = f - i0;
-      var i1 = Math.min(COUNT - 1, i0 + 1);
-      var a = bitmaps[i0] ? i0 : nearestReady(i0);
-      if (a < 0) return;
-      var b = frac > 0.01 && i1 !== i0 && bitmaps[i1] && a === i0 ? i1 : -1;
-      var key = a + "/" + b + "/" + frac.toFixed(3) + "/" + canvas.width + "x" + canvas.height;
-      if (key === lastKey) return;
-      lastKey = key;
-      drawOne(bitmaps[a], 1);
-      if (b >= 0) drawOne(bitmaps[b], frac);
-      if (!canvas.classList.contains("is-ready")) canvas.classList.add("is-ready");
-    }
-
-    function progress() {
-      var r = sec.getBoundingClientRect();
-      var vh = window.innerHeight || 1;
-      var p = (vh - r.top) / (vh + r.height);
-      return Math.max(0, Math.min(1, p));
-    }
-
-    function follow() {
-      var top = -sec.getBoundingClientRect().top;
-      var max = Math.max(0, sec.offsetHeight - canvas.offsetHeight);
-      canvas.style.top = Math.max(0, Math.min(max, top)).toFixed(1) + "px";
-    }
-
-    function tick(now) {
-      raf = 0;
-      if (!onScreen) return;
-      follow();
-      var dt = lastT ? Math.min(64, now - lastT) : 16.67;
-      lastT = now;
-      target = progress();
-      var k = 1 - Math.pow(1 - LERP, dt / 16.67);
-      smooth += (target - smooth) * k;
-      if (Math.abs(target - smooth) < 0.0006) smooth = target;
-      var c = Math.round(smooth * (COUNT - 1));
-      for (var d = -3; d <= 5; d++) if (!bitmaps[c + d]) decode(c + d);
-      sizeCanvas();
-      paint();
-      raf = requestAnimationFrame(tick);
-    }
-    function kick() {
-      if (!raf && onScreen) { lastT = 0; raf = requestAnimationFrame(tick); }
-    }
-
-    function load() {
-      if (started) return;
-      started = true;
-      var next = 0, active = 0;
-      function pump() {
-        while (active < 6 && next < COUNT) {
-          (function (i) {
-            active++;
-            fetch(frameSrc(sc.name, i)).then(function (r) { return r.blob(); }).then(function (b) {
-              blobs[i] = b;
-              active--;
-              decode(i);
-              pump();
-            }).catch(function () { active--; pump(); });
-          })(next++);
+  bus.add({
+    measure: measure,
+    update: function (y, now) {
+      var top = secTop - y;
+      var visible = top < vh && top + secH > 0;
+      if (!started && top < vh * 3) load();
+      target = progress(y);
+      if (!visible) {
+        if (wasVisible) {
+          // Keep the edge frame ready for the next entry.
+          smooth = target;
         }
+        wasVisible = false;
+        lastT = 0;
+        jumpStart = 0;
+        return false;
       }
-      pump();
-    }
-
-    if ("IntersectionObserver" in window) {
-      // Preload and pre-decode well before the scene enters the viewport.
-      var pre = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { load(); pre.disconnect(); }
-        });
-      }, { rootMargin: "220% 0px 220% 0px" });
-      pre.observe(sec);
-      var vis = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          onScreen = e.isIntersecting;
-          if (onScreen) {
-            load();
-            target = smooth = progress();
-            kick();
-          } else if (raf) {
-            cancelAnimationFrame(raf);
-            raf = 0;
+      if (!wasVisible) {
+        wasVisible = true;
+        lastT = 0;
+      }
+      var offset = Math.round(Math.max(0, Math.min(Math.max(0, secH - canvasH), -top)) * 10) / 10;
+      if (offset !== lastOffset) {
+        canvas.style.transform = "translate3d(0," + offset + "px,0)";
+        lastOffset = offset;
+      }
+      var dt = lastT ? Math.max(1, Math.min(50, now - lastT)) : 16.67;
+      lastT = now;
+      var d = target - smooth;
+      if (!jumpStart && Math.abs(d) > 0.12) jumpStart = now - dt;
+      if (jumpStart) {
+        var remaining = 220 - (now - jumpStart);
+        if (remaining <= 1) {
+          smooth = target;
+          jumpStart = 0;
+        } else {
+          // Capped ease: each step shortens as the target approaches.
+          var t = 1 - remaining / 220;
+          var k = Math.min(0.35, Math.max(dt / remaining, 0.18 + t * 0.12));
+          smooth += d * k;
+          if (Math.abs(target - smooth) < 0.012) {
+            smooth = target;
+            jumpStart = 0;
           }
-        });
-      }, { rootMargin: "0px" });
-      vis.observe(sec);
-    } else {
-      load();
-      onScreen = true;
-      kick();
+        }
+      } else {
+        smooth += d * (1 - Math.pow(1 - 0.12, dt / 16.67));
+      }
+      if (Math.abs(target - smooth) < 0.0006) smooth = target;
+      paint();
+      if (smooth !== target) return true;
+      lastT = 0;
+      return false;
     }
-    window.addEventListener("resize", function () { lastKey = ""; sizeCanvas(); if (onScreen) { paint(); } }, { passive: true });
   });
+
+  // Start after the initial page load, before the visitor can jump down.
+  function prepare() {
+    var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 300); };
+    idle(load, { timeout: 1500 });
+  }
+  if (document.readyState === "complete") prepare();
+  else window.addEventListener("load", prepare, { once: true });
 })();
