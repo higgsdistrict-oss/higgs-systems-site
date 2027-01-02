@@ -1660,3 +1660,36 @@ a { color: #5FD3A8; }
 .industry-detail-action { color:#5FD3A8; font-size:.85rem; }
 .sec.sec-surface { background:linear-gradient(180deg,#0A1A16 0%,#0D201B 18%,#0D201B 82%,#0A1A16 100%) !important; border:0 !important; }
 .footer-legal { border-top:0 !important; }
+
+
+/* v4: edge-to-edge cinematic look on every page */
+.page-cinema-hero {
+  min-height: 72svh;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 0;
+}
+.page-cinema-bg img { opacity: 0.78; }
+.page-cinema-bg::after {
+  background:
+    linear-gradient(180deg, rgba(6, 16, 13, 0.28) 0%, rgba(10, 26, 22, 0.42) 48%, #0A1A16 100%),
+    linear-gradient(90deg, rgba(6, 16, 13, 0.55) 0%, rgba(6, 16, 13, 0.12) 70%);
+}
+.sec, .sec-surface, .sec-pine { position: relative; overflow: hidden; isolation: isolate; }
+.sec::before, .sec-surface::before, .sec-pine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(180deg, rgba(6,16,13,.74), rgba(6,16,13,.9)), url("./assets/studio/hero-calm.webp");
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+
+body:not(:has(.page-cinema-hero)):not(:has(.hero-section)) {
+  background-image: linear-gradient(180deg, rgba(6,16,13,.55), rgba(10,26,22,.92)), url("./assets/studio/hero-calm.webp");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: scroll;
+}

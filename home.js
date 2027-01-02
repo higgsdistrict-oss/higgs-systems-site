@@ -86,24 +86,46 @@
   btnChaos?.addEventListener("click", () => tweenWipeTo(0));
   btnCalm?.addEventListener("click", () => tweenWipeTo(1));
 
-  // Direct fluid unpinned scroll sync (whole screen scrolls while wipe sweeps across!)
+  // Gentle unpinned sweep: progress is spread across a long stretch of scroll,
+  // eased at both ends, and smoothed so it follows the page without jumping.
+  const sweepSection = document.getElementById("transformation");
   let lastY = window.scrollY;
+  let wipeTarget = 0;
+  let wipeShown = 0;
+  let wipeRaf = 0;
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const wipeTick = () => {
+    wipeRaf = 0;
+    if (manualOverride) return;
+    const d = wipeTarget - wipeShown;
+    if (Math.abs(d) < 0.0015) {
+      wipeShown = wipeTarget;
+      applyWipe(wipeShown);
+      return;
+    }
+    wipeShown += d * 0.08;
+    applyWipe(wipeShown);
+    wipeRaf = requestAnimationFrame(wipeTick);
+  };
   const syncHeroWipe = () => {
-    if (prefersReduced || !heroEl) return;
+    if (!heroEl || !sweepSection) return;
     if (Math.abs(window.scrollY - lastY) > 2) {
       manualOverride = false;
       lastY = window.scrollY;
     }
     if (manualOverride) return;
-    if (!sweepFrame) return;
-    const r = sweepFrame.getBoundingClientRect();
-    const headerHeight = nav ? nav.getBoundingClientRect().height : 64;
-    const start = window.innerHeight - 12 - r.height;
-    const end = headerHeight + 12;
+    const r = sweepSection.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const start = vh * 0.92;
+    const end = -Math.max(r.height * 0.72, vh * 0.85);
     const raw = (start - r.top) / Math.max(1, start - end);
-    // Start just after the whole image enters and finish while it is still fully visible.
-    const p = Math.max(0, Math.min(1, (raw - 0.05) / 0.77));
-    applyWipe(p);
+    wipeTarget = easeInOut(Math.max(0, Math.min(1, raw)));
+    if (prefersReduced) {
+      wipeShown = wipeTarget;
+      applyWipe(wipeShown);
+      return;
+    }
+    if (!wipeRaf) wipeRaf = requestAnimationFrame(wipeTick);
   };
   window.addEventListener("scroll", syncHeroWipe, { passive: true });
   syncHeroWipe();
@@ -434,17 +456,146 @@
     if (demoSuccess) demoSuccess.hidden = true;
   });
 
-  // 6. Interactive Dashboard Filter Tabs
+  // 6. Dashboard views, filters and sideways swipe
+  const views = {
+    today: {
+      title: "Operations queue",
+      sub: "Every site, one quiet view",
+      head: ["Business", "Task", "Owner", "Time", "Status"],
+      rows: [
+        ["Oak & Bean Roasters", "Café · 2 sites", "Opening fridge & probe logs", "Priya Shah", "07:15", "Done", "done", "row-mint"],
+        ["Loom Hair Studio", "Salon · 1 site", "Saturday bookings & SMS reminders (18)", "Callum Reid", "09:00", "Confirmed", "done", "row-mint"],
+        ["Marrow Plumbing & Heat", "Trades · 4 vans", "3 quotes waiting 48h follow-up", "Owen Brooks", "11:30", "Follow up", "attention", "row-amber"],
+        ["The Copper Kettle", "Pub · 3 sites", "Next week's bar & kitchen rota", "Tessa Ward", "14:00", "Published", "done", "row-mint"],
+        ["Alder & Pine Goods", "Shop · 1 site", "Low-stock supplier restock order", "Nadia Bell", "16:00", "Draft", "attention", "row-glass"]
+      ]
+    },
+    checks: {
+      title: "Checks",
+      sub: "Daily checks across every site",
+      head: ["Business", "Check", "Owner", "Time", "Status"],
+      rows: [
+        ["Oak & Bean Roasters", "Café · 2 sites", "Morning temperature log", "Priya Shah", "07:20", "Done", "done", "row-mint"],
+        ["Loom Hair Studio", "Salon · 1 site", "Station clean-down", "Callum Reid", "09:10", "Done", "done", "row-mint"],
+        ["Marrow Plumbing & Heat", "Trades · 4 vans", "Van safety check", "Owen Brooks", "08:05", "Needs you", "attention", "row-amber"],
+        ["The Copper Kettle", "Pub · 3 sites", "Cellar temperature log", "Tessa Ward", "10:40", "Done", "done", "row-mint"],
+        ["Alder & Pine Goods", "Shop · 1 site", "Closing alarm check", "Nadia Bell", "17:30", "Needs you", "attention", "row-glass"]
+      ]
+    },
+    rota: {
+      title: "Staff rota",
+      sub: "Who is on, and what still needs cover",
+      head: ["Business", "Shift", "Owner", "Time", "Status"],
+      rows: [
+        ["Oak & Bean Roasters", "Café · 2 sites", "Saturday early shift", "Priya Shah", "07:00", "Published", "done", "row-mint"],
+        ["Loom Hair Studio", "Salon · 1 site", "Two stylists booked", "Callum Reid", "09:00", "Published", "done", "row-mint"],
+        ["Marrow Plumbing & Heat", "Trades · 4 vans", "Friday cover for Owen", "Owen Brooks", "08:00", "Needs you", "attention", "row-amber"],
+        ["The Copper Kettle", "Pub · 3 sites", "Weekend bar rota", "Tessa Ward", "12:00", "Published", "done", "row-mint"],
+        ["Alder & Pine Goods", "Shop · 1 site", "Sunday shop cover", "Nadia Bell", "10:00", "Needs you", "attention", "row-glass"]
+      ]
+    },
+    money: {
+      title: "Money",
+      sub: "Quotes, invoices and payments",
+      head: ["Business", "Item", "Owner", "Due", "Status"],
+      rows: [
+        ["Oak & Bean Roasters", "Café · 2 sites", "Weekly supplier invoice", "Priya Shah", "Fri", "Paid", "done", "row-mint"],
+        ["Loom Hair Studio", "Salon · 1 site", "Card takings reconciled", "Callum Reid", "Today", "Done", "done", "row-mint"],
+        ["Marrow Plumbing & Heat", "Trades · 4 vans", "3 quotes waiting 48h follow-up", "Owen Brooks", "Today", "Follow up", "attention", "row-amber"],
+        ["The Copper Kettle", "Pub · 3 sites", "Monthly rent reminder", "Tessa Ward", "Mon", "Done", "done", "row-mint"],
+        ["Alder & Pine Goods", "Shop · 1 site", "Overdue customer invoice", "Nadia Bell", "Tue", "Needs you", "attention", "row-glass"]
+      ]
+    }
+  };
+  const dashBody = document.getElementById("dashBody");
+  const dashTitle = document.getElementById("dashTitle");
+  const dashSub = document.querySelector(".dash-title-wrap span");
+  const dashHead = document.querySelector(".dash-table thead tr");
+  const railBtns = Array.from(document.querySelectorAll(".dash-rail .rail-btn"));
   const dashFilterBtns = Array.from(document.querySelectorAll(".dash-filter-btn"));
-  const dashRows = Array.from(document.querySelectorAll("#dashBody tr"));
+  let currentView = "today";
+  let currentFilter = "all";
+
+  function esc(v) { return String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+  function renderDash() {
+    const view = views[currentView] || views.today;
+    if (dashTitle) dashTitle.textContent = view.title;
+    if (dashSub) dashSub.textContent = view.sub;
+    if (dashHead) dashHead.innerHTML = view.head.map((h) => "<th>" + esc(h) + "</th>").join("");
+    if (dashBody) {
+      dashBody.innerHTML = view.rows.map((r) => {
+        const hidden = currentFilter !== "all" && r[6] !== currentFilter ? " hidden" : "";
+        return '<tr class="' + r[7] + '" data-status="' + r[6] + '"' + hidden + '><td><span class="dash-biz">' + esc(r[0]) + '</span><span class="dash-meta">' + esc(r[1]) + '</span></td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td><td>' + esc(r[4]) + '</td><td>' + esc(r[5]) + '</td></tr>';
+      }).join("");
+    }
+    const done = view.rows.filter((r) => r[6] === "done").length;
+    const need = view.rows.filter((r) => r[6] === "attention").length;
+    dashFilterBtns.forEach((b) => {
+      const f = b.dataset.filter;
+      if (f === "all") b.textContent = "All (" + view.rows.length + ")";
+      if (f === "done") b.textContent = "Done (" + done + ")";
+      if (f === "attention") b.textContent = "Needs you (" + need + ")";
+      const on = f === currentFilter;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    updateSwipe();
+  }
+  function selectTab(list, btn, attr) {
+    list.forEach((b) => {
+      const on = b === btn;
+      b.setAttribute(attr, String(on));
+      b.classList.toggle("is-active", on && b.classList.contains("rail-btn"));
+      b.tabIndex = on ? 0 : -1;
+    });
+  }
+  railBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentView = btn.dataset.view || "today";
+      currentFilter = "all";
+      selectTab(railBtns, btn, "aria-selected");
+      const panel = document.getElementById("dashPanel");
+      if (panel) panel.setAttribute("aria-labelledby", btn.id);
+      renderDash();
+    });
+  });
   dashFilterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const filter = btn.dataset.filter || "all";
-      dashFilterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      dashRows.forEach((row) => {
-        const status = row.dataset.status || "";
-        row.hidden = filter !== "all" && status !== filter;
+      currentFilter = btn.dataset.filter || "all";
+      renderDash();
+    });
+  });
+
+  const wrap = document.getElementById("dashTableWrap");
+  const shell = document.getElementById("dashTableShell");
+  function updateSwipe() {
+    if (!wrap || !shell) return;
+    const can = wrap.scrollWidth - wrap.clientWidth > 4;
+    shell.classList.toggle("can-scroll", can);
+    shell.classList.toggle("at-end", !can || wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 4);
+    wrap.classList.toggle("is-scrollable", can);
+  }
+  wrap?.addEventListener("scroll", updateSwipe, { passive: true });
+  window.addEventListener("resize", updateSwipe);
+  wrap?.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { wrap.scrollBy({ left: 120, behavior: "smooth" }); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { wrap.scrollBy({ left: -120, behavior: "smooth" }); e.preventDefault(); }
+  });
+  renderDash();
+
+  document.querySelectorAll(".addon-row").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") === "true";
+      document.querySelectorAll(".addon-row").forEach((other) => {
+        other.setAttribute("aria-expanded", "false");
+        const d = other.parentElement.querySelector(".addon-detail");
+        if (d) d.hidden = true;
       });
+      if (!open) {
+        btn.setAttribute("aria-expanded", "true");
+        const d = btn.parentElement.querySelector(".addon-detail");
+        if (d) d.hidden = false;
+      }
     });
   });
 })();
