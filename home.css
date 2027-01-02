@@ -320,6 +320,10 @@ button { user-select: none; -webkit-user-select: none; }
   text-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
 }
 .hero-headline-before { position: relative; will-change: opacity, transform; }
+.hero-seo-text {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
 .hero-headline-after {
   position: absolute; inset: 0; opacity: 0;
   transform: translateY(16px); will-change: opacity, transform;

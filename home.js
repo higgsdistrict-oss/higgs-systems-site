@@ -427,6 +427,11 @@
   const successHeading = document.getElementById("successHeading");
   const successSummary = document.getElementById("successSummary");
   const resetDemoBtn = document.getElementById("resetDemoBtn");
+  const demoRef = document.getElementById("demoRef");
+  if (demoRef) {
+    demoRef.defaultValue = (new URLSearchParams(location.search).get("ref") || "").trim().slice(0, 80);
+    demoRef.value = demoRef.defaultValue;
+  }
 
   demoForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -454,8 +459,7 @@
       "Shop / other": ["other", "Shop / other"],
     };
     const industry = industries[selectedType] || ["other", selectedType];
-    const qs = new URLSearchParams(location.search);
-    const ref = (qs.get("ref") || "").trim().slice(0, 80);
+    const ref = (demoRef?.value || "").trim().slice(0, 80);
     const other = "Number of sites: " + selectedSites + (noteText ? ". " + noteText : "");
     const contact = { name: rawName, email: rawEmail, business: "" };
     const rec = {
