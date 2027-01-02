@@ -68,7 +68,7 @@
       var mid = r.top + r.height / 2;
       var t = (mid - vh / 2) / vh;
       var shift = Math.max(-1, Math.min(1, t)) * 28;
-      img.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0) scale(1.08)";
+      img.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
     });
   }
   function onScroll() {

@@ -1925,3 +1925,6 @@ section .card.reveal {
     box-sizing: border-box;
   }
 }
+
+/* v10: parallax stays inside the clipped scene, no sideways overflow */
+.bleed-scene img { transform: none; }
