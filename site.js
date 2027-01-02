@@ -220,7 +220,7 @@
 
   // Determine relative path to assets/vendor/
   var scriptEl = document.querySelector('script[src*="site.js"]');
-  var prefix = scriptEl && scriptEl.getAttribute('src').indexOf('../') === 0 ? '../' : './';
+  var prefix = scriptEl ? '../'.repeat(scriptEl.getAttribute('src').split('../').length - 1) || './' : './';
 
   function loadScript(src, cb) {
     var s = document.createElement('script');

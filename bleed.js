@@ -4,8 +4,8 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function prefix() {
     var path = location.pathname;
-    if (/\/(pricing|industries|trades|salons|clinics|care|demos|how-it-works|about|referrals)\/?/.test(path) && !/\/demos\/(book|quote|care)/.test(path)) return "../";
-    if (/\/demos\/(book|quote|care)/.test(path)) return "../../";
+    if (/\/(pricing|industries|trades|salons|clinics|care|demos|how-it-works|about|referrals|hotels|pubs|restaurants|takeaways)\/?/.test(path) && !/\/demos\/(book|quote|care|hotels|pubs|restaurants|takeaways)/.test(path)) return "../";
+    if (/\/demos\/(book|quote|care|hotels|pubs|restaurants|takeaways)/.test(path)) return "../../";
     return "./";
   }
   var root = prefix();
@@ -15,6 +15,7 @@
   var match = path.match(/(?:^|\/)(pricing|industries|trades|salons|clinics|care|demos|how-it-works|about|referrals)\/?$/);
   if (legal) page = legal[1];
   else if (match) page = match[1] + "/";
+  else if (!legal && !/^\/(index\.html)?$/.test(path)) page = "none/";
   var sections = Array.prototype.slice.call(document.querySelectorAll("main section, body > section, section"));
   var seen = [];
   sections.forEach(function (sec) {

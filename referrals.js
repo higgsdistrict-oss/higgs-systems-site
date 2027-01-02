@@ -129,7 +129,7 @@
       if (!ok) {
         error.textContent = "Couldn't send just now. Your details are still here. Please try again, or email ";
         var a = document.createElement('a');
-        a.href = 'mailto:higgsdistrict@gmail.com'; a.textContent = 'higgsdistrict@gmail.com';
+        a.href = 'mailto:jake@higgssystems.co.uk'; a.textContent = 'jake@higgssystems.co.uk';
         error.append(a, '.');
         return;
       }

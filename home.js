@@ -508,8 +508,8 @@
       if (demoError) {
         demoError.textContent = "Couldn't send just now. Please try again, or email ";
         const a = document.createElement("a");
-        a.href = "mailto:higgsdistrict@gmail.com";
-        a.textContent = "higgsdistrict@gmail.com";
+        a.href = "mailto:jake@higgssystems.co.uk";
+        a.textContent = "jake@higgssystems.co.uk";
         a.style.color = "var(--mint)";
         a.style.textDecoration = "underline";
         demoError.append(a, ".");

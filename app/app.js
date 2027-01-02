@@ -6,7 +6,7 @@ let CAT, S = Object.assign({ind:'trades', tab:'today', plan:'team', agents:{}, d
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 
 // Demo businesses (made up, labelled Demo)
-const BIZ = {trades:'Bramblewick Heating & Plumbing', salons:'Quillmere Studio', accountants:'Pellworth & Co Accountants', construction:'Thornbeck Build Ltd', cleaning:'Lumenfold Cleaning', transport:'Driftlane Removals', lettings:'Fenlark Lettings', estate:'Mossbarrow Estate Agents', clinics:'Nimbry Physio', gyms:'Cinderloft Fitness', pets:'Puddlewick Kennels', food:'The Lanternwick Café', shops:'Spindle & Bracken Makers', law:'Quenby Legal', care:'Alderfen House Care', childrens:'Pebblewick House', nurseries:'Dapplefern Nursery', tutors:'Lantern Mile School', events:'The Glasswick Venue', charities:'Northmere Community Pantry'};
+const BIZ = {trades:'Bramblewick Heating & Plumbing', salons:'Quillmere Studio', accountants:'Pellworth & Co Accountants', construction:'Thornbeck Build Ltd', cleaning:'Lumenfold Cleaning', transport:'Driftlane Removals', lettings:'Fenlark Lettings', estate:'Mossbarrow Estate Agents', clinics:'Nimbry Physio', gyms:'Cinderloft Fitness', pets:'Puddlewick Kennels', food:'The Lanternwick Café', hotels:'Fernhollow House', pubs:'The Hollin Gate', restaurants:'The Marlpit Kitchen', takeaways:'Copperlane Kitchen', shops:'Spindle & Bracken Makers', law:'Quenby Legal', care:'Alderfen House Care', childrens:'Pebblewick House', nurseries:'Dapplefern Nursery', tutors:'Lantern Mile School', events:'The Glasswick Venue', charities:'Northmere Community Pantry'};
 
 // Hand-written approval cards for the three lead demos. Others are built from the catalog.
 const CARDS = {
@@ -21,12 +21,28 @@ const CARDS = {
   accountants:[['Records Chaser','11 clients still owe bank statements','Self assessment deadline is 31 Jan. Send reminder 2 of 3 with their upload link?'],
           ['CIS Client Returns','CIS300 for Thornbeck Build is ready','4 subcontractors, £1,860 deducted, all verified. Due 19 Dec. Check the figures before you file?'],
           ['AML Review Reminder','5 CDD refreshes due','Five long-standing clients need updated ID. Send the refresh request?'],
-          ['Fee Billing','December fee invoices ready','38 monthly clients, £6,410 in total. Send them all on 1 Dec as usual?']]
+          ['Fee Billing','December fee invoices ready','38 monthly clients, £6,410 in total. Send them all on 1 Dec as usual?']],
+  hotels:[['Guest Bills & Deposits','Deposit reminder for Guest Seven','Guest Seven has not paid the £70.00 deposit for Room 4 from Tuesday. Send a reminder?'],
+          ['Housekeeping Board','Room 3 needs a supervisor check','Room 3 was cleaned at 11:20. Mark it ready once the supervisor has checked it?'],
+          ['Room Check Log','Garden Suite check found a fault','The Garden Suite check found a dripping shower. Log a repair and keep the room out of sale until it is fixed?']],
+  pubs:[['Order Checker','6 kegs of Example Lager flagged','Example Drinks Co order is 6 kegs, usually 2. Ask the manager for a reason before it is approved?'],
+        ['Weekly Pay','Weekly pay ready for approval','Weekly pay for 9 staff is drafted from clocked hours. It needs two approvals before export.'],
+        ['Rota & Sick Cover','Cover found for Saturday night','Demo Staff One is off sick on Saturday. Demo Staff Two is free and trained on the bar. Offer the shift?']],
+  restaurants:[['Table Bookings & Deposits','Party of 8 on Saturday','A party of 8 asked for Saturday at 19:30. Two tables can be joined. Ask for the £40 deposit?'],
+               ['Allergen Matrix','Recipe change needs an allergen check','The soup recipe now uses a different stock. Check the allergen matrix before the menu is printed?'],
+               ['Food Safety Log','Fridge temperature out of range','Fridge 2 read 9°C at opening. Record the corrective action before the check is closed?']],
+  takeaways:[['Delivery App Menu Sync','Lamb bhuna sold out','Lamb bhuna is sold out tonight. Mark it sold out on the ordering page and delivery apps?'],
+             ['Supplier Reorder','Chicken running low','Chicken is below the minimum after tonight\'s orders. Draft the supplier order?'],
+             ['Food Safety Log','Closing check not done','Last night\'s closing check was not signed off. Ask the closing manager to complete it?']],
 };
 const FEED = {
   trades:[['In','Inbox sorted 23 emails: 4 new leads, 2 supplier invoices, 9 spam.'],['£','Money matched 3 payments to invoices. £1,120 came in yesterday.'],['Di','Diary sent tomorrow\'s 4 job reminders with your arrival window.'],['Ad','Admin: your Gas Safe card renews in 41 days. Reminder set.']],
   salons:[['In','Inbox turned 7 messages into bookings.'],['Di','Diary sent 22 appointment reminders. 2 people moved their slot.'],['Re','Reviews asked all 9 clients from yesterday for a Google review. 3 left one.'],['St','Stock: Wella 7/1 is running low. Draft order ready.']],
-  accountants:[['In','Inbox filed 41 client emails into the right client folders.'],['Re','Records Chaser logged 6 bank statements that arrived overnight.'],['DD','Deadline Diary: ' + Math.ceil((new Date(new Date().getFullYear() + (new Date().getMonth() > 0 ? 1 : 0), 0, 31) - new Date()) / 864e5) + ' days to 31 Jan. 19 returns not started.'],['£','Money: 3 fee invoices are 14+ days late. Chasers drafted.']]
+  accountants:[['In','Inbox filed 41 client emails into the right client folders.'],['Re','Records Chaser logged 6 bank statements that arrived overnight.'],['DD','Deadline Diary: ' + Math.ceil((new Date(new Date().getFullYear() + (new Date().getMonth() > 0 ? 1 : 0), 0, 31) - new Date()) / 864e5) + ' days to 31 Jan. 19 returns not started.'],['£','Money: 3 fee invoices are 14+ days late. Chasers drafted.']],
+  hotels:[['Di','Bookings added 3 new stays and warned about 1 clash before it was saved.'],['Hk','Housekeeping turned 6 departures into cleaning jobs. 4 rooms are ready.'],['Ch','Room checks logged every room today. 1 fault went to repairs.'],['£','Bills matched 5 deposits to bookings.']],
+  pubs:[['St','Stock take found a 1 keg difference on Example Pale Ale.'],['Or','Order checker flagged 1 unusually large order for a manager.'],['Ro','Rota found cover for Saturday night.'],['Li','Licences: the premises licence summary is due for its annual check.']],
+  restaurants:[['Di','Table bookings took 14 bookings and filled 2 from the waiting list.'],['Al','Allergens: 1 recipe change is waiting for your check.'],['Fs','Food safety: opening checks done, 1 fridge out of range.'],['Re','Reviews drafted replies to 3 new reviews for approval.']],
+  takeaways:[['Or','Orders took 38 orders tonight across collection and delivery.'],['Pk','Packing checks caught 2 missing items before the bags left.'],['Dr','Drivers finished 4 runs, all bags handed over.'],['St','Stock marked lamb bhuna sold out on the ordering page.']],
 };
 // What the owner sees when they tap View: the real thing that will be sent.
 const PREVIEW = {
@@ -212,7 +228,11 @@ const DAY = {
   trades:[['8:00','Boiler service, 14 Example Road'],['10:30','Leak under sink, 3 Sample Street'],['13:00','Quote visit: bathroom, Sample Close'],['15:00','Radiator swap, 22 Demo Lane']],
   salons:[['9:30','Sable N. · cut and blow-dry'],['11:00','Free slot: offered to waitlist'],['13:00','Nadia W. · full colour (patch test in date)'],['16:30','Declan W. · skin fade']],
   accountants:[['9:00','Call: Thornbeck Build, CIS figures'],['11:30','Year-end review: Bracken Florists'],['14:00','New client meeting (AML pack sent)'],['17:00','VAT return due: Wispwell Lettings']],
-  _:[['','Your bookings and jobs for today show here, from your calendar.'],['','The worked example is in Trades, Salons and Accountants.']]
+  _:[['','Your bookings and jobs for today show here, from your calendar.'],['','The worked example is in Trades, Salons and Accountants.']],
+  hotels:[['11:00','Check-out: Room 2 and Room 5'],['14:00','Housekeeping: 6 rooms to clean'],['15:00','Arrival: Guest Eleven, Room 2'],['16:00','Arrival: Guest Six, Room 1']],
+  pubs:[['10:00','Cellar delivery, Example Drinks Co'],['11:30','Opening checks and allergen check'],['17:00','Staff arrive for the evening shift'],['23:30','Closing checks and takings']],
+  restaurants:[['10:00','Prep and deliveries'],['12:00','Lunch service, 9 tables booked'],['15:00','Allergen check on the new soup'],['18:30','Dinner service, party of 8 at 19:30']],
+  takeaways:[['16:00','Prep and opening checks'],['17:00','Orders open for collection and delivery'],['19:30','Busiest hour: drivers on 2 runs'],['22:30','Closing checks and end of night']],
 };
 const ASK = {
   trades:[['Who hasn\'t paid?','3 invoices are overdue: Mrs Harrow £180 (12 days), Wispwell Lettings £960 (20 days), J. Quill £75 (8 days). Want me to chase all three?'],

@@ -3,7 +3,7 @@
   const S = window.SYS;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const EMAIL = 'higgsdistrict@gmail.com';
+  const EMAIL = 'jake@higgssystems.co.uk';
   const A = JSON.parse(localStorage.getItem('hs-iv2') || '{}');
   const qs = new URLSearchParams(location.search);
   const pre = qs.get('industry');

@@ -5,7 +5,7 @@
    "Inbox",
    "Sorts email into leads, clients, suppliers and spam, drafts replies, and turns requests into jobs or bookings.",
    "medium",
-   "Gmail or Outlook"
+   "Email or Outlook"
   ],
   [
    "Money",
@@ -740,6 +740,286 @@
   {
    "id": "food",
    "name": "Cafés, restaurants & takeaways",
+   "pains": [
+    [
+     "Temperature and cleaning logs take time",
+     "https://www.foodstandards.gov.scot/science-and-evidence/research-into-the-use-and-perceptions-of-guidance-on-food-safety-and-standards/section-8"
+    ],
+    [
+     "Written food safety records are expected",
+     "https://www.gov.uk/government/publications/safer-food-better-business-for-caterers"
+    ],
+    [
+     "Allergen info must stay current, also on delivery apps",
+     "https://www.food.gov.uk/business-guidance/allergen-checklist-for-food-businesses"
+    ]
+   ],
+   "agents": [
+    [
+     "Food Safety Log",
+     "Prompts staff for opening, closing and fridge checks and builds the SFBB diary.",
+     "medium",
+     "Staff entries"
+    ],
+    [
+     "Allergen Matrix",
+     "Keeps the allergen matrix up to date when a recipe or supplier changes. You verify every change.",
+     "high",
+     "Recipes, supplier specs"
+    ],
+    [
+     "Supplier Invoices",
+     "Matches invoices to orders and flags price rises and credits due.",
+     "medium",
+     "Inbox, accounts"
+    ],
+    [
+     "Staff Certificates",
+     "Tracks food hygiene, allergen training and right-to-work documents.",
+     "low",
+     "Documents"
+    ],
+    [
+     "Rota Draft",
+     "Drafts the rota from availability and bookings and handles swaps.",
+     "low",
+     "Availability"
+    ],
+    [
+     "Table Bookings & Deposits",
+     "Handles party bookings, deposits and no-show follow-up.",
+     "high",
+     "Diary, payment link"
+    ],
+    [
+     "Delivery App Menu Sync",
+     "Keeps prices and allergen text the same on every delivery app.",
+     "medium",
+     "Platform access"
+    ],
+    [
+     "Supplier Reorder",
+     "Drafts weekly orders from stock levels and sales.",
+     "medium",
+     "Stock, sales"
+    ],
+    [
+     "Inspection Prep",
+     "Builds an inspection-ready folder and flags gaps.",
+     "low",
+     "Logs"
+    ]
+   ],
+   "rules": "Food Safety Act 1990, HACCP/SFBB, Natasha's Law and 14 allergens, hygiene rating, right to work, UK GDPR."
+  },
+  {
+   "id": "hotels",
+   "name": "Hotels, B&Bs & guest houses",
+   "pains": [
+    [
+     "Room bookings, arrivals and housekeeping are tracked on paper or in separate diaries",
+     "https://higgssystems.co.uk/hotels/"
+    ],
+    [
+     "Check-out times and room readiness are hard to see at a glance",
+     "https://higgssystems.co.uk/hotels/"
+    ]
+   ],
+   "agents": [
+    [
+     "Room Booking Calendar",
+     "Keeps every room, night, rate and deposit in one calendar and warns before two guests get the same room.",
+     "medium",
+     "Bookings"
+    ],
+    [
+     "Arrivals & Check-out Times",
+     "Lists arrivals, departures and each guest's check-out time, and tells housekeeping which rooms are leaving.",
+     "low",
+     "Bookings"
+    ],
+    [
+     "Housekeeping Board",
+     "Turns departures into cleaning jobs and marks a room ready only after a supervisor check.",
+     "low",
+     "Room status"
+    ],
+    [
+     "Room Check Log",
+     "Records when each room was last checked, by whom, and anything found.",
+     "low",
+     "Room checks"
+    ],
+    [
+     "Repairs & Lost Property",
+     "Logs faults and lost items against the room and follows them until closed.",
+     "low",
+     "Staff reports"
+    ],
+    [
+     "Guest Bills & Deposits",
+     "Drafts bills, deposit requests and balance reminders for you to approve.",
+     "high",
+     "Bookings, payments"
+    ],
+    [
+     "Breakfast & Supplies",
+     "Tracks breakfast numbers and supplies, and drafts supplier orders.",
+     "low",
+     "Bookings, stock"
+    ],
+    [
+     "Fire & Safety Checks",
+     "Reminds staff of fire alarm, emergency lighting and legionella checks and keeps the log.",
+     "low",
+     "Check schedule"
+    ]
+   ],
+   "rules": "Fire Safety Order 2005, HSE L8 legionella, gas safety for accommodation, UK GDPR, Consumer Rights Act."
+  },
+  {
+   "id": "pubs",
+   "name": "Pubs, bars & inns",
+   "pains": [
+    [
+     "Stock takes, cellar counts and supplier orders are done by hand",
+     "https://higgssystems.co.uk/pubs/"
+    ],
+    [
+     "Licensing, allergen and safety records are spread across folders",
+     "https://higgssystems.co.uk/pubs/"
+    ]
+   ],
+   "agents": [
+    [
+     "Stock Take & Cellar",
+     "Compares counted stock with expected stock, flags differences and drafts reorders.",
+     "medium",
+     "Stock counts, deliveries"
+    ],
+    [
+     "Order Checker",
+     "Flags unusually large supplier orders for a manager to approve with a reason.",
+     "medium",
+     "Orders"
+    ],
+    [
+     "Licences & Safety",
+     "Tracks the premises licence, personal licences, gas, electrical and fire checks and renewal dates.",
+     "low",
+     "Documents"
+    ],
+    [
+     "Weekly Pay",
+     "Works out weekly pay from hours and sends it for export only after two approvals.",
+     "high",
+     "Hours, pay rates"
+    ],
+    [
+     "Rota & Sick Cover",
+     "Drafts the rota and finds available cover when someone calls in sick.",
+     "low",
+     "Availability"
+    ],
+    [
+     "Checks & Allergens",
+     "Prompts opening and closing checks and keeps allergen information current.",
+     "medium",
+     "Checks, recipes"
+    ],
+    [
+     "Maintenance & Incidents",
+     "Logs repairs, events and incidents and follows them until closed.",
+     "low",
+     "Staff reports"
+    ],
+    [
+     "Takings & Visits",
+     "Records daily takings and visits and compares them with last week.",
+     "medium",
+     "Till reports"
+    ]
+   ],
+   "rules": "Licensing Act 2003, Food Safety Act 1990, Natasha's Law and 14 allergens, weights and measures, UK GDPR."
+  },
+  {
+   "id": "restaurants",
+   "name": "Restaurants & cafés",
+   "pains": [
+    [
+     "Temperature and cleaning logs take time",
+     "https://www.foodstandards.gov.scot/science-and-evidence/research-into-the-use-and-perceptions-of-guidance-on-food-safety-and-standards/section-8"
+    ],
+    [
+     "Written food safety records are expected",
+     "https://www.gov.uk/government/publications/safer-food-better-business-for-caterers"
+    ],
+    [
+     "Allergen info must stay current, also on delivery apps",
+     "https://www.food.gov.uk/business-guidance/allergen-checklist-for-food-businesses"
+    ]
+   ],
+   "agents": [
+    [
+     "Food Safety Log",
+     "Prompts staff for opening, closing and fridge checks and builds the SFBB diary.",
+     "medium",
+     "Staff entries"
+    ],
+    [
+     "Allergen Matrix",
+     "Keeps the allergen matrix up to date when a recipe or supplier changes. You verify every change.",
+     "high",
+     "Recipes, supplier specs"
+    ],
+    [
+     "Supplier Invoices",
+     "Matches invoices to orders and flags price rises and credits due.",
+     "medium",
+     "Inbox, accounts"
+    ],
+    [
+     "Staff Certificates",
+     "Tracks food hygiene, allergen training and right-to-work documents.",
+     "low",
+     "Documents"
+    ],
+    [
+     "Rota Draft",
+     "Drafts the rota from availability and bookings and handles swaps.",
+     "low",
+     "Availability"
+    ],
+    [
+     "Table Bookings & Deposits",
+     "Handles party bookings, deposits and no-show follow-up.",
+     "high",
+     "Diary, payment link"
+    ],
+    [
+     "Delivery App Menu Sync",
+     "Keeps prices and allergen text the same on every delivery app.",
+     "medium",
+     "Platform access"
+    ],
+    [
+     "Supplier Reorder",
+     "Drafts weekly orders from stock levels and sales.",
+     "medium",
+     "Stock, sales"
+    ],
+    [
+     "Inspection Prep",
+     "Builds an inspection-ready folder and flags gaps.",
+     "low",
+     "Logs"
+    ]
+   ],
+   "rules": "Food Safety Act 1990, HACCP/SFBB, Natasha's Law and 14 allergens, hygiene rating, right to work, UK GDPR."
+  },
+  {
+   "id": "takeaways",
+   "name": "Takeaways & delivery kitchens",
    "pains": [
     [
      "Temperature and cleaning logs take time",
