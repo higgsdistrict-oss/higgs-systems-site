@@ -1394,3 +1394,45 @@ section[data-scene^="scene-"] :is(.eyebrow, .badge-mint, .industry-detail-action
   -webkit-backdrop-filter: none !important;
   background: rgba(6, 16, 13, 0.78) !important;
 }
+
+/* Faster scrolling: semi-opaque surfaces instead of backdrop blur */
+.site-nav, .site-nav *, .site-nav.is-scrolled,
+.drawer-backdrop, .mobile-drawer, .hs-sheet,
+main *, main *::before, main *::after, body > footer, body > footer * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.site-nav.is-scrolled { background: rgba(10, 26, 22, 0.94); transition: background-color 280ms var(--ease-out), border-color 280ms var(--ease-out); }
+.nav-menu-btn { background: rgba(16, 36, 30, 0.90); }
+.nav-links { background: rgba(16, 36, 30, 0.86); }
+.feature-card, .addon-menu, .price-card, .demo-panel {
+  background: rgba(7, 18, 15, 0.80) !important;
+}
+#dashboard, #dashboard *, #dashboard *::before, #dashboard *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#dashboard .dash-frame {
+  background: rgba(6, 16, 13, 0.88) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  transition: none;
+}
+#dashboard > .bleed-scene::after {
+  background: linear-gradient(180deg, rgba(6,16,13,.52) 0%, rgba(6,16,13,.38) 42%, rgba(6,16,13,.60) 100%);
+}
+#dashboard .section-title, #dashboard .section-sub, #dashboard .eyebrow {
+  text-shadow: 0 1px 2px rgba(3,10,8,.9), 0 0 16px rgba(3,10,8,.75);
+}
+#dashboard .section-sub { color: #F3F7F5 !important; }
+.price-card.is-featured {
+  background: linear-gradient(180deg, rgba(20, 58, 46, 0.94) 0%, rgba(10, 28, 22, 0.94) 100%) !important;
+}
+#drawerBackdrop.drawer-backdrop {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(10, 26, 22, 0.72);
+}
+#drawerClose.drawer-close::before, #sheetClose.x::before {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
