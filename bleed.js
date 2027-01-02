@@ -59,7 +59,7 @@
     changes.forEach(function (change) { change[0].style.setProperty("color", change[1], "important"); });
   });
 
-  var scenes = Array.prototype.slice.call(document.querySelectorAll(".bleed-scene img, .page-cinema-bg img"));
+  var scenes = Array.prototype.slice.call(document.querySelectorAll(".bleed-scene img, .page-cinema-bg img")).filter(function (img) { var host = img.closest && img.closest("section"); if (!host) return true; if (host.classList.contains("has-cinema")) return false; var prev = host.previousElementSibling, next = host.nextElementSibling; if ((prev && prev.classList.contains("has-cinema")) || (next && next.classList.contains("has-cinema"))) return false; return true; });
   if (reduce || !scenes.length) return;
   var ticking = false;
   function paint() {

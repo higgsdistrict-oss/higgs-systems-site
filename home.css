@@ -1342,3 +1342,55 @@ section[data-scene^="scene-"] :is(.eyebrow, .badge-mint, .industry-detail-action
 #hero .eyebrow, #macro .eyebrow { color: #A6F0D2 !important; }
 #hero .hero-sub { color: #FFFFFF !important; font-weight: 500; }
 #addons .addon-state { color: #E8EFEC !important; }
+
+
+/* Smooth filmed scenes: van push-in and town pull-back. No backdrop blur over the canvases. */
+#macro.has-cinema > .macro-bg { display: none !important; }
+.has-cinema > .bleed-scene .cinema-still {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  transform: none !important; will-change: auto;
+}
+.has-cinema > .bleed-scene .cinema-canvas {
+  position: absolute; top: 0; left: 0;
+  display: block;
+  width: 100%; height: 100vh; height: 100svh;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.has-cinema > .bleed-scene .cinema-canvas.is-ready { opacity: 1; }
+#macro.has-cinema > .bleed-scene::after,
+#dashboard.has-cinema > .bleed-scene::after {
+  background:
+    linear-gradient(180deg, rgba(6,16,13,.62) 0%, rgba(6,16,13,.42) 36%, rgba(6,16,13,.46) 72%, rgba(6,16,13,.66) 100%);
+}
+#dashboard.has-cinema .dash-frame,
+#dashboard.has-cinema .dash-rail,
+#dashboard.has-cinema .dash-filter-btn {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#dashboard.has-cinema .dash-frame {
+  background: rgba(6, 16, 13, 0.82) !important;
+}
+#macro.has-cinema .macro-line,
+#macro.has-cinema .macro-lead,
+#macro.has-cinema .macro-stat-val,
+#macro.has-cinema .macro-stat-lbl,
+#dashboard.has-cinema .section-title,
+#dashboard.has-cinema .section-sub,
+#dashboard.has-cinema .eyebrow {
+  text-shadow: 0 1px 2px rgba(3,10,8,.9), 0 0 16px rgba(3,10,8,.75);
+}
+#macro.has-cinema .macro-lead,
+#macro.has-cinema .macro-stat-lbl,
+#dashboard.has-cinema .section-sub { color: #F3F7F5 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .has-cinema > .bleed-scene .cinema-canvas { display: none !important; }
+}
+#macro.has-cinema .macro-stat {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(6, 16, 13, 0.78) !important;
+}

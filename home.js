@@ -295,7 +295,7 @@
         const { isDesktop } = ctx.conditions;
 
         // Scene 2: Macro screen push & staggered punch lines
-        const macroImg = document.getElementById("macroImg");
+        const macroImg = document.getElementById("macro") && document.getElementById("macro").classList.contains("has-cinema") ? null : document.getElementById("macroImg");
         if (macroImg) {
           gsap.fromTo(
             macroImg,
