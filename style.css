@@ -1646,3 +1646,8 @@ a { color: #5FD3A8; }
 @media (hover: hover) {
   .card-link:hover, .card a:not(.btn):hover { color: #85E4C1 !important; }
 }
+
+
+/* Comfortable footer tap targets on phones. */
+.site-footer .footer-links a { display:flex !important; align-items:center; min-height:44px; width:fit-content; }
+.site-footer .footer-legal a { display:inline-flex; align-items:center; min-height:44px; vertical-align:middle; margin:0 2px; }

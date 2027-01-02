@@ -798,3 +798,8 @@ button { user-select: none; -webkit-user-select: none; }
 .faq-home { padding-block: 64px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .faq-home-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .faq-home a:not(.btn-primary):not(.btn-ghost) { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* Comfortable footer tap targets on phones. */
+.site-footer .footer-links a { display:flex !important; align-items:center; min-height:44px; width:fit-content; }
+.site-footer .footer-legal a { display:inline-flex; align-items:center; min-height:44px; vertical-align:middle; margin:0 2px; }

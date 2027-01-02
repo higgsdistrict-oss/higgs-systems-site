@@ -89,6 +89,16 @@
     }
   }
 
+  $('#q').addEventListener('change', (e) => {
+    if (i === 0 && e.target.matches('input[name="v"]')) {
+      collect();
+      i = 1;
+      render();
+      const heading = $('#q h1');
+      if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+    }
+  });
+
   function collect() {
     if (i === 0) {
       const r = document.querySelector('input[name="v"]:checked');
