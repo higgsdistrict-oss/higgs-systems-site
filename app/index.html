@@ -205,7 +205,13 @@ nav.tabs{background:rgba(247,245,240,.94);border:0;box-shadow:0 -6px 20px rgba(1
 <meta name="twitter:image" content="https://higgssystems.co.uk/og/higgs-home-0f5f3ed6.jpg">
 <meta name="twitter:image:alt" content="Higgs Systems: One system for your whole business. Shown beside a Higgs Systems app screen with example data.">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-</head>
+<style>
+.plan .top{flex-wrap:wrap;justify-content:space-between;row-gap:4px}
+.plan .price small{white-space:normal}
+.plan-setup{margin:3px 0 0;color:var(--muted);font-size:13.5px}
+.plan-offer{margin-top:12px}
+.plan-offer p{margin:5px 0 0;font-size:14.5px;line-height:1.45}
+</style></head>
 <body>
 <div class="app">
   <header>
@@ -220,7 +226,7 @@ nav.tabs{background:rgba(247,245,240,.94);border:0;box-shadow:0 -6px 20px rgba(1
 <input type="file" id="logoIn" accept="image/*" hidden>
 <input type="file" id="tplIn" accept=".pdf,.doc,.docx,image/*" hidden>
 <input type="file" id="snap" accept="image/*" capture="environment" hidden>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 <script src="../panels.js" defer></script>
 </body>
 </html>

@@ -255,9 +255,9 @@ const ICONS = {
 };
 const TABS = [['today','Today'],['approve','Approve'],['team','Team'],['ask','Ask'],['plan','Plan']];
 const PLANS = [
-  ['starter','Starter',39,['The 5 core agents: Inbox, Money, Diary, Reviews, Admin','You approve every job','Unlimited staff logins']],
-  ['team','Team',89,['Core agents plus every agent for your industry','Trusted simple jobs can send by themselves (10-minute undo)','Unlimited staff logins'],'Best for most'],
-  ['office','Whole Office',179,['Everything in Team','A website built for you: bookings, quotes and enquiries go straight to your agents','Agents from any industry','More than one location','Monthly check-in call']]
+  ['starter','Standard Lite',29,['No setup fee','Unlimited users, hosting and support','Phone and desktop'],'', '£29<small> per site a month</small>'],
+  ['team','Standard',59,['1 site: £59 a month','2–9 sites: £49 per site a month','10+ sites: £39 per site a month, £995 setup','Unlimited users, hosting and support'],'', '£495<small> setup</small>'],
+  ['office','Bespoke',60,['Then £60 per site a month (minimum £250)','Built around your business','Unlimited users, hosting and support'],'', '<small>from </small>£7,500']
 ];
 
 // Setup: 4 connections, each done once and shared by every agent.
@@ -303,7 +303,7 @@ function agentList(){
   const own = ind().agents.map(a => ({name:a[0], does:a[1], risk:a[2], needs:a[3]}));
   return core.concat(own);
 }
-const unlocked = a => a.core || S.plan !== 'starter';
+const unlocked = a => true;
 function agentState(a){
   const k = S.ind + ':' + a.name;
   if (!S.agents[k]) S.agents[k] = {on: unlocked(a), auto:false};
@@ -355,7 +355,7 @@ const V = {
     const list = agentList();
     const row = a => { const s = agentState(a), u = unlocked(a);
       return `<div class="card ag ${s.on&&u&&ready(a)?'':'off'}"><span class="av">${initials(a.name)}</span><div class="t"><b>${esc(a.name)}</b><p>${esc(a.does)}</p>
-        <div class="meta"><span class="risk ${a.risk}">${rw(a)}</span>${!u ? `<span class="lock">In the Team plan</span>` : !ready(a) ? `<button class="mode need" data-setup="${esc(a.name)}">Set up: ${missing(a).length} step${missing(a).length>1?'s':''}</button>` : !s.on ? `<span class="lock">Off</span>` : noAuto(a) ? `<span class="lock">You approve each one</span>` : `<button class="mode ${s.auto?'auto':''}" data-mode="${esc(a.name)}">${s.auto?'Sends by itself':'You approve'} &rsaquo;</button>`}</div></div>
+        <div class="meta"><span class="risk ${a.risk}">${rw(a)}</span>${!u ? `<span class="lock">Available in this demo</span>` : !ready(a) ? `<button class="mode need" data-setup="${esc(a.name)}">Set up: ${missing(a).length} step${missing(a).length>1?'s':''}</button>` : !s.on ? `<span class="lock">Off</span>` : noAuto(a) ? `<span class="lock">You approve each one</span>` : `<button class="mode ${s.auto?'auto':''}" data-mode="${esc(a.name)}">${s.auto?'Sends by itself':'You approve'} &rsaquo;</button>`}</div></div>
         <button class="sw ${s.on&&u&&ready(a)?'on':''}" data-sw="${esc(a.name)}" role="switch" aria-checked="${s.on&&u&&ready(a)}" aria-label="${esc(a.name)} on or off"></button></div>`; };
     return `<h1>Your team</h1><p class="sub">${list.length} agents for ${esc(ind().name.split(' (')[0].toLowerCase())}. Switch any on or off.</p>
       <button class="card brandrow" data-setupbrand="1"><span class="blogo sm">${(S.brand||{}).logo?`<img src="${S.brand.logo}" alt="">`:'Logo'}</span><span><b>Your branding</b><small>${!S.conn.brand?'Not set yet: add your logo once':(S.brand||{}).mode==='theirs'?'Your own layouts, used on everything':'Our layout with your logo, used on everything'}</small></span><span class="chev2">Change</span></button>
@@ -373,10 +373,10 @@ const V = {
       <form class="ask" id="askF"><input id="askI" placeholder="Ask your office…" autocomplete="off" enterkeyhint="send"><button class="b pri" style="flex:none">Ask</button></form>`;
   },
   plan(){
-    return `<h1>Plans</h1><p class="sub">Free setup. 14-day free trial. Monthly prices, no VAT charged. Renews monthly until you cancel in the app.</p>` +
-      PLANS.map(p => `<div class="card plan ${S.plan===p[0]?'on':''}"><div class="top"><b>${p[1]}</b>${p[4]?`<span class="tag">${p[4]}</span>`:''}<span class="price">£${p[2]}<small>/month</small></span></div>
-        <ul>${p[3].map(f => `<li>${f}</li>`).join('')}</ul><button class="b ${S.plan===p[0]?'sec':'pri'}" style="width:100%" data-plan="${p[0]}">${S.plan===p[0]?'Your plan in this demo':'Try this plan in the demo'}</button></div>`).join('') +
-      `<div class="card never"><b>What your agents never do</b><ul><li>Send money or make payments</li><li>Send invoices, chasers, legal, marketing or sensitive messages without your tap</li><li>Pretend to be a person</li></ul><p class="note" style="margin:0">Your data stays yours. Export or delete it any time.</p></div><p class="note">Monthly prices, no VAT added. Yearly billing gets 2 months free. The 14-day trial ends with a reminder before any charge. Cancel in the app in two taps.</p>`;
+    return `<h1>Plans</h1><p class="sub">No VAT to add. No long contract.</p>` +
+      PLANS.map(p => `<div class="card plan ${S.plan===p[0]?'on':''}"><div class="top"><b>${p[1]}</b><span class="price">${p[5]}</span></div>
+        ${p[0]==='team'?'<p class="plan-setup">Setup price for 1–9 sites.</p>':''}<ul>${p[3].map(f => `<li>${f}</li>`).join('')}</ul><button class="b ${S.plan===p[0]?'sec':'pri'}" style="width:100%" data-plan="${p[0]}">${S.plan===p[0]?'Your plan in this demo':'Try this plan in the demo'}</button></div>`).join('') +
+      `<div class="card plan-offer"><b>Founding offer: 25% off setup</b><p>For our next 3 clients, in return for a written case study and an honest review.</p></div><div class="card never"><b>What your agents never do</b><ul><li>Send money or make payments</li><li>Send invoices, chasers, legal, marketing or sensitive messages without your tap</li><li>Pretend to be a person</li></ul><p class="note" style="margin:0">Your data stays yours. Export or delete it any time.</p></div><p class="note">Every plan includes unlimited users, hosting and support. Monthly plans run month to month. <a href="../pricing/">See full pricing</a></p>`;
   }
 };
 
@@ -416,7 +416,7 @@ document.addEventListener('click', e => {
   }
   if (t.dataset.sw){
     const a = agentList().find(x => x.name === t.dataset.sw);
-    if (!unlocked(a)){ toast('This agent is in the Team plan'); return; }
+    if (!unlocked(a)){ toast('This agent is unavailable'); return; }
     if (!ready(a)){ openSetup(a); return; }
     const s = agentState(a); s.on = !s.on; render(); toast(a.name + (s.on ? ' is on' : ' is off')); return;
   }
@@ -442,12 +442,10 @@ document.addEventListener('click', e => {
   if (t.dataset.mode){
     const a = agentList().find(x => x.name === t.dataset.mode), s = agentState(a);
     if (noAuto(a)){ toast('Money, legal, marketing and sensitive jobs always wait for your tap'); return; }
-    if (S.plan === 'starter'){ toast('Autopilot is in the Team plan'); return; }
     s.auto = !s.auto; render(); toast(a.name + (s.auto ? ': autopilot on' : ': you approve each job')); return;
   }
   if (t.dataset.plan){
     S.plan = t.dataset.plan;
-    if (S.plan === 'starter') Object.values(S.agents).forEach(s => s.auto = false);
     render(); toast('Demo now shows the ' + PLANS.find(p => p[0] === S.plan)[1] + ' plan'); return;
   }
   if (t.dataset.offer){
