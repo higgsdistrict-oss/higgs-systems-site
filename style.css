@@ -1651,3 +1651,12 @@ a { color: #5FD3A8; }
 /* Comfortable footer tap targets on phones. */
 .site-footer .footer-links a { display:flex !important; align-items:center; min-height:44px; width:fit-content; }
 .site-footer .footer-legal a { display:inline-flex; align-items:center; min-height:44px; vertical-align:middle; margin:0 2px; }
+
+.industry-detail-list { list-style:none; padding:0; margin:16px 0; }
+.industry-detail-list li { scroll-margin-top:88px; border-radius:12px; }
+.industry-detail-list li:target { background:rgba(95,211,168,.10); }
+.industry-detail-list a { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 16px; min-height:52px; padding:10px 12px; color:#F4F7F5; text-decoration:none; border-radius:12px; }
+.industry-detail-list a:hover { background:rgba(95,211,168,.08); }
+.industry-detail-action { color:#5FD3A8; font-size:.85rem; }
+.sec.sec-surface { background:linear-gradient(180deg,#0A1A16 0%,#0D201B 18%,#0D201B 82%,#0A1A16 100%) !important; border:0 !important; }
+.footer-legal { border-top:0 !important; }

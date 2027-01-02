@@ -41,8 +41,8 @@
   // 3. Hero Wipe Helper (fluid scroll + manual Before/Calm buttons)
   const calmLayer = document.getElementById("heroCalmLayer");
   const seam = document.getElementById("heroSeam");
-  const titleBefore = document.getElementById("titleBefore");
-  const titleAfter = document.getElementById("titleAfter");
+  const sweepFrame = document.getElementById("sweepFrame");
+  let currentWipe = 0;
   const cueFill = document.getElementById("scrollCueFill");
   const btnChaos = document.getElementById("btnChaos");
   const btnCalm = document.getElementById("btnCalm");
@@ -50,22 +50,13 @@
 
   const applyWipe = (p) => {
     const clamped = Math.max(0, Math.min(1, p));
+    currentWipe = clamped;
     const rightInset = ((1 - clamped) * 100).toFixed(2);
     if (calmLayer) calmLayer.style.clipPath = "inset(0 " + rightInset + "% 0 0)";
     if (seam) {
-      seam.style.transform = "translateX(" + (clamped * 100).toFixed(2) + "vw)";
+      seam.style.transform = "translateX(" + (clamped * (sweepFrame ? sweepFrame.clientWidth : 0)).toFixed(2) + "px)";
       const seamOpacity = clamped > 0.01 && clamped < 0.99 ? Math.sin(clamped * Math.PI) : 0;
       seam.style.opacity = seamOpacity.toFixed(3);
-    }
-    if (titleBefore) {
-      const bOp = Math.max(0, Math.min(1, 1 - (clamped - 0.14) * 3.5));
-      titleBefore.style.opacity = bOp.toFixed(3);
-      titleBefore.style.transform = "translateY(" + (-clamped * 14).toFixed(1) + "px)";
-    }
-    if (titleAfter) {
-      const aOp = Math.max(0, Math.min(1, (clamped - 0.40) * 4.5));
-      titleAfter.style.opacity = aOp.toFixed(3);
-      titleAfter.style.transform = "translateY(" + ((1 - aOp) * 14).toFixed(1) + "px)";
     }
     if (cueFill) cueFill.style.transform = "scaleX(" + clamped.toFixed(3) + ")";
     if (btnChaos && btnCalm) {
@@ -84,7 +75,7 @@
       return;
     }
     if (manualTween) manualTween.kill();
-    const state = { p: target === 1 ? 0 : 1 };
+    const state = { p: currentWipe };
     manualTween = window.gsap.to(state, {
       p: target,
       duration: 0.65,
@@ -104,13 +95,131 @@
       lastY = window.scrollY;
     }
     if (manualOverride) return;
-    const scrolled = Math.max(0, -heroEl.getBoundingClientRect().top);
-    const travel = Math.max(240, heroEl.offsetHeight * 0.46);
-    const p = Math.max(0, Math.min(1, scrolled / travel));
+    if (!sweepFrame) return;
+    const r = sweepFrame.getBoundingClientRect();
+    const headerHeight = nav ? nav.getBoundingClientRect().height : 64;
+    const start = window.innerHeight - 12 - r.height;
+    const end = headerHeight + 12;
+    const raw = (start - r.top) / Math.max(1, start - end);
+    // Start just after the whole image enters and finish while it is still fully visible.
+    const p = Math.max(0, Math.min(1, (raw - 0.05) / 0.77));
     applyWipe(p);
   };
   window.addEventListener("scroll", syncHeroWipe, { passive: true });
   syncHeroWipe();
+
+
+  // Keep both layers aligned and the entire laptop inside the frame at every size.
+  const fitSweep = () => {
+    if (!sweepFrame) return;
+    const w = sweepFrame.clientWidth, ht = sweepFrame.clientHeight;
+    const ratio = 1600 / 900;
+    let iw = w, ih = ht;
+    if (w / ht < ratio) iw = ht * ratio;
+    else ih = w / ratio;
+    const clamp = v => Math.max(0, Math.min(100, v));
+    const px = iw > w + 1 ? clamp((w / 2 - 0.445 * iw) / (w - iw) * 100) : 50;
+    const py = ih > ht + 1 ? clamp((ht / 2 - 0.485 * ih) / (ht - ih) * 100) : 50;
+    sweepFrame.querySelectorAll("img").forEach(img => { img.style.objectPosition = px.toFixed(2) + "% " + py.toFixed(2) + "%"; });
+    applyWipe(currentWipe);
+  };
+  fitSweep();
+  window.addEventListener("resize", () => { fitSweep(); syncHeroWipe(); });
+
+  // Industry carousel: native touch scrolling with snap, plus mouse dragging and buttons.
+  const carousel = document.getElementById("industryCarousel");
+  if (carousel) {
+    const slides = Array.from(carousel.querySelectorAll(".industry-card"));
+    const prev = document.getElementById("carouselPrev");
+    const next = document.getElementById("carouselNext");
+    const progress = document.getElementById("carouselProgress");
+    const count = document.getElementById("carouselCount");
+    const positions = () => {
+      const first = slides[0].offsetLeft;
+      const max = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
+      return slides.map(el => Math.min(max, el.offsetLeft - first));
+    };
+    const current = () => {
+      const pos = positions();
+      let best = 0;
+      pos.forEach((v, i) => { if (Math.abs(v - carousel.scrollLeft) < Math.abs(pos[best] - carousel.scrollLeft)) best = i; });
+      return best;
+    };
+    const go = index => {
+      const i = Math.max(0, Math.min(slides.length - 1, index));
+      carousel.scrollTo({ left: positions()[i], behavior: prefersReduced ? "auto" : "smooth" });
+    };
+    const updateCarousel = () => {
+      const max = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
+      const atEnd = carousel.scrollLeft >= max - 3;
+      const i = current();
+      prev.disabled = carousel.scrollLeft <= 3;
+      next.disabled = atEnd;
+      const fraction = Math.min(1, carousel.clientWidth / Math.max(1, carousel.scrollWidth));
+      const width = Math.max(.2, fraction);
+      progress.style.width = (width * 100).toFixed(1) + "%";
+      progress.style.left = ((max ? carousel.scrollLeft / max : 0) * (1 - width) * 100).toFixed(1) + "%";
+      const label = (i + 1) + " / " + slides.length;
+      if (count.textContent !== label) count.textContent = label;
+    };
+    prev.addEventListener("click", () => go(current() - 1));
+    next.addEventListener("click", () => go(current() + 1));
+    carousel.addEventListener("scroll", updateCarousel, { passive: true });
+    carousel.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        go(current() + (e.key === "ArrowRight" ? 1 : -1));
+      } else if (e.key === "Home" || e.key === "End") {
+        e.preventDefault();
+        go(e.key === "Home" ? 0 : slides.length - 1);
+      }
+    });
+    let mouse = null, suppress = false;
+    carousel.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      mouse = { id: e.pointerId, x: e.clientX, left: carousel.scrollLeft, start: current(), moved: false };
+    });
+    window.addEventListener("pointermove", e => {
+      if (!mouse || e.pointerId !== mouse.id) return;
+      const dx = e.clientX - mouse.x;
+      if (!mouse.moved && Math.abs(dx) < 6) return;
+      mouse.moved = true;
+      carousel.classList.add("is-dragging");
+      carousel.scrollLeft = mouse.left - dx;
+      e.preventDefault();
+    });
+    const endMouse = e => {
+      if (!mouse || e.pointerId !== mouse.id) return;
+      const m = mouse; mouse = null;
+      if (!m.moved) return;
+      suppress = true;
+      setTimeout(() => { suppress = false; }, 300);
+      const dx = e.clientX - m.x;
+      let target = current();
+      if (target === m.start && Math.abs(dx) > 45) target += dx < 0 ? 1 : -1;
+      carousel.classList.remove("is-dragging");
+      go(target);
+    };
+    window.addEventListener("pointerup", endMouse);
+    window.addEventListener("pointercancel", endMouse);
+    carousel.addEventListener("click", e => {
+      if (suppress) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    updateCarousel();
+    window.addEventListener("resize", updateCarousel);
+  }
+
+  const industrySheet = document.getElementById("sheet");
+  const openIndustries = document.getElementById("openIndustries");
+  if (industrySheet && openIndustries) {
+    const total = industrySheet.querySelectorAll("#industrySheetList > li").length;
+    document.getElementById("industryCount").textContent = String(total);
+    openIndustries.addEventListener("click", () => industrySheet.classList.add("open"));
+    document.getElementById("sheetClose").addEventListener("click", () => industrySheet.classList.remove("open"));
+    new MutationObserver(() => {
+      openIndustries.setAttribute("aria-expanded", String(industrySheet.classList.contains("open")));
+    }).observe(industrySheet, { attributes: true, attributeFilter: ["class"] });
+  }
 
   // 4. GSAP + ScrollTrigger + Fluid Lenis (NO dead pin on hero!)
   if (!prefersReduced && typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
@@ -124,7 +233,14 @@
         smoothWheel: true,
         syncTouch: true,
         touchMultiplier: 1.15,
+        virtualScroll: (data) => {
+          const e = data.event;
+          const inCarousel = e && e.target instanceof Element && e.target.closest(".industry-strip");
+          if (inCarousel && e.type === "wheel" && (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey)) return false;
+          return true;
+        },
       });
+      window.__hsLenis = lenis;
       lenis.on("scroll", () => {
         ScrollTrigger.update();
         syncHeroWipe();
@@ -141,20 +257,6 @@
       { isDesktop: "(min-width: 960px)", isMobile: "(max-width: 959px)" },
       (ctx) => {
         const { isDesktop } = ctx.conditions;
-
-        // Subtle vertical parallax on hero media
-        const heroMedia = document.querySelector(".hero-media");
-        if (heroMedia) {
-          gsap.fromTo(
-            heroMedia,
-            { yPercent: 0 },
-            {
-              yPercent: isDesktop ? 8 : 5,
-              ease: "none",
-              scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 0.4 },
-            }
-          );
-        }
 
         // Scene 2: Macro screen push & staggered punch lines
         const macroImg = document.getElementById("macroImg");

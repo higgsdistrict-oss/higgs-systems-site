@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="./home.css?v=1798856304">
+<link rel="stylesheet" href="./home.css?v=1798856951">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"Higgs Systems","url":"https://higgssystems.co.uk/","email":"higgsdistrict@gmail.com","areaServed":[{"@type":"City","name":"Tamworth"},{"@type":"AdministrativeArea","name":"West Midlands"},{"@type":"Country","name":"United Kingdom"}],"description":"Custom back-office software for UK small and multi-site businesses: food safety logs, rotas, bookings, quotes and invoicing."},{"@context":"https://schema.org","@type":"ProfessionalService","name":"Custom back-office software","provider":{"@type":"Organization","name":"Higgs Systems"},"areaServed":[{"@type":"City","name":"Tamworth"},{"@type":"AdministrativeArea","name":"West Midlands"},{"@type":"Country","name":"United Kingdom"}],"offers":[{"@type":"Offer","name":"Higgs Systems Standard Lite","price":29,"priceCurrency":"GBP","description":"No setup fee, £29 per site a month. Unlimited users, hosting and support."},{"@type":"Offer","name":"Higgs Systems Standard, 1 site","price":59,"priceCurrency":"GBP","description":"£495 setup, then £59 a month for 1 site. Unlimited users, hosting and support."},{"@type":"Offer","name":"Higgs Systems Standard, 2–9 sites","price":49,"priceCurrency":"GBP","description":"£495 setup, then £49 per site a month for 2–9 sites. Unlimited users, hosting and support."},{"@type":"Offer","name":"Higgs Systems Standard, 10+ sites","price":39,"priceCurrency":"GBP","description":"£995 setup, then £39 per site a month for 10+ sites. Unlimited users, hosting and support."},{"@type":"Offer","name":"Higgs Systems Bespoke","price":7500,"priceCurrency":"GBP","description":"From £7,500 for a small custom build, from £37,500 for a large multi-site system, then £60 per site a month (minimum £250 a month). Paid pilot from £3,000, taken off the setup fee if you go ahead."}],"url":"https://higgssystems.co.uk/"}]</script>
 </head>
 <body>
@@ -72,56 +72,59 @@
 </aside>
 
 <main id="main">
-  <!-- SCENE 1: Scroll-Pinned Chaos-to-Calm Hero -->
-  <section id="hero" class="hero-section" aria-label="Chaos to calm transformation">
+  <!-- SCENE 1: Introduction -->
+  <section id="hero" class="hero-section" aria-label="Introduction">
     <div id="heroStage" class="hero-stage">
       <div class="hero-media">
         <picture>
           <source media="(max-width: 760px)" srcset="./assets/studio/hero-chaos-mobile.webp">
           <img src="./assets/studio/hero-chaos.webp" alt="A busy small-business office desk at night covered in paper forms, printed spreadsheets, sticky notes, receipts and a ringing phone" width="1600" height="900" fetchpriority="high" decoding="async">
         </picture>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="wrap hero-overlay">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> UK back-office systems · built for your team</span>
+        <div class="hero-titles">
+          <h1 id="titleBefore" class="hero-headline hero-headline-before">END THE<br>NIGHT <span class="text-raw">ADMIN.</span></h1>
+        </div>
+        <div class="hero-bottom-bar">
+          <div>
+            <p class="hero-sub">Replace paper checklists, messy rotas, scattered spreadsheets and chased invoices with one system built for your business.</p>
+            <div class="hero-controls" style="margin-top:14px">
+              <a class="btn-primary" href="#demo-split">Book a free demo</a>
+            </div>
+          </div>
+          <a class="scroll-cue" href="#transformation">
+            <span>Scroll to clear it</span>
+            <span class="scroll-cue-track" aria-hidden="true"><span id="scrollCueFill" class="scroll-cue-fill"></span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fluid unpinned transition: the whole image is visible throughout the sweep -->
+  <section id="transformation" class="transformation-section" aria-labelledby="transformationTitle">
+    <div class="wrap">
+      <div class="transformation-head">
+        <h2 id="transformationTitle" class="section-title">From paper chaos<br>to one system.</h2>
+        <p class="section-sub">Keep scrolling to see the desk clear and your daily business tools appear together on one screen.</p>
+      </div>
+      <div id="sweepFrame" class="sweep-frame hero-media">
+        <picture>
+          <img src="./assets/studio/hero-chaos.webp" alt="A cluttered office desk covered in paperwork" width="1600" height="900" loading="lazy" decoding="async">
+        </picture>
         <div id="heroCalmLayer" class="hero-layer-calm">
           <picture>
-            <source media="(max-width: 760px)" srcset="./assets/studio/hero-calm-mobile.webp">
-            <img src="./assets/studio/hero-calm.webp" alt="The exact same desk cleared completely, lit in warm amber light with one matte-black laptop displaying a calm Higgs Systems dashboard" width="1600" height="900" decoding="async">
+            <img src="./assets/studio/hero-calm.webp" alt="The same desk cleared, with a laptop showing the whole business system" width="1600" height="900" loading="lazy" decoding="async">
           </picture>
         </div>
         <div id="heroSeam" class="hero-seam" aria-hidden="true"></div>
       </div>
-
-      <div class="hero-scrim" aria-hidden="true"></div>
-
-      <div class="wrap hero-overlay">
-        <span class="eyebrow"><span class="eyebrow-dot"></span> UK back-office systems · built for your team</span>
-
-        <div class="hero-titles">
-          <h1 id="titleBefore" class="hero-headline hero-headline-before">
-            END THE<br>NIGHT <span class="text-raw">ADMIN.</span>
-          </h1>
-          <p id="titleAfter" class="hero-headline hero-headline-after" aria-hidden="true">
-            ONE CALM<br><span class="text-mint">SYSTEM.</span>
-          </p>
-        </div>
-
-        <div class="hero-bottom-bar">
-          <div>
-            <p class="hero-sub">Scroll to clear the desk. Replace paper checklists, messy rotas, scattered spreadsheets and chased invoices with one system built for your business.</p>
-            <div class="hero-controls" style="margin-top:14px">
-              <a class="btn-primary" href="#demo-split">
-                <span>Book a free demo</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <div class="wipe-toggle" role="group" aria-label="Preview before and after">
-                <button id="btnChaos" type="button" aria-pressed="true">Before</button>
-                <button id="btnCalm" type="button" aria-pressed="false">Calm</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="scroll-cue" aria-hidden="true">
-            <span>Scroll to clear it</span>
-            <span class="scroll-cue-track"><span id="scrollCueFill" class="scroll-cue-fill"></span></span>
-          </div>
+      <div class="transformation-foot">
+        <div class="wipe-toggle" role="group" aria-label="Preview before and after">
+          <button id="btnChaos" type="button" aria-pressed="true">Before</button>
+          <button id="btnCalm" type="button" aria-pressed="false">After</button>
         </div>
       </div>
     </div>
@@ -151,7 +154,7 @@
           <span class="macro-stat-lbl">for your working demo</span>
         </div>
         <div class="macro-stat">
-          <span class="macro-stat-val">18+</span>
+          <span class="macro-stat-val">17</span>
           <span class="macro-stat-lbl">UK sectors supported</span>
         </div>
         <div class="macro-stat">
@@ -168,63 +171,65 @@
       <div class="section-head">
         <div>
           <span class="eyebrow"><span class="eyebrow-dot"></span> Built for any busy UK business</span>
-          <h2 class="section-title" style="margin-top:10px">ONE STANDARD.<br>EVERY COUNTER.</h2>
+          <h2 class="section-title" style="margin-top:10px">How it helps<br>your business.</h2>
         </div>
         <p class="section-sub">Whether you run one van, a neighbourhood café, a busy salon, a pub group or an independent shop — the system adapts to your workflow, not the other way round.</p>
       </div>
 
-      <div class="industry-strip" role="list">
-        <article class="industry-card" role="listitem">
-          <img src="./assets/studio/ind-cafe.webp" alt="Independent British specialty café counter at dusk with a clean dark tablet on timber" width="960" height="720" loading="lazy" decoding="async">
+      <div class="industry-strip" id="industryCarousel" role="region" aria-roledescription="carousel" aria-label="Industries" tabindex="0" data-lenis-prevent-touch>
+        <article class="industry-card" role="group" aria-roledescription="slide" aria-label="1 of 5">
+          <img src="./assets/studio/ind-cafe.webp" alt="Independent British specialty café counter with a tablet" width="960" height="720" loading="lazy" decoding="async" draggable="false">
           <div class="industry-card-body">
             <span class="industry-tag">Cafés &amp; bakeries</span>
-            <h3>Opening checks &amp; rotas</h3>
+            <h3><a href="./interview.html?industry=hospitality">Opening checks &amp; rotas</a></h3>
             <p>Fridge temps, supplier orders and shift cover in seconds.</p>
           </div>
         </article>
-
-        <article class="industry-card" role="listitem">
-          <img src="./assets/studio/ind-salon.webp" alt="Modern UK hair and beauty salon styling station with dark marble and booking tablet" width="960" height="720" loading="lazy" decoding="async">
+        <article class="industry-card" role="group" aria-roledescription="slide" aria-label="2 of 5">
+          <img src="./assets/studio/ind-salon.webp" alt="Modern UK hair and beauty salon with a booking tablet" width="960" height="720" loading="lazy" decoding="async" draggable="false">
           <div class="industry-card-body">
-            <span class="industry-tag">Salons &amp; clinics</span>
-            <h3>Bookings without no-shows</h3>
+            <span class="industry-tag">Salons &amp; barbers</span>
+            <h3><a href="./salons/">Bookings without no-shows</a></h3>
             <p>Online slots, client notes and automatic reminders.</p>
           </div>
         </article>
-
-        <article class="industry-card" role="listitem">
-          <img src="./assets/studio/ind-trades.webp" alt="Organised UK tradesperson workshop bench and van racking with rugged dark tablet" width="960" height="720" loading="lazy" decoding="async">
+        <article class="industry-card" role="group" aria-roledescription="slide" aria-label="3 of 5">
+          <img src="./assets/studio/ind-trades.webp" alt="Organised UK tradesperson workshop and van racking" width="960" height="720" loading="lazy" decoding="async" draggable="false">
           <div class="industry-card-body">
             <span class="industry-tag">Trades &amp; workshops</span>
-            <h3>Quote to paid invoice</h3>
+            <h3><a href="./trades/">Quote to paid invoice</a></h3>
             <p>Job sheets, photo proof and automatic payment chasing.</p>
           </div>
         </article>
-
-        <article class="industry-card" role="listitem">
-          <img src="./assets/studio/ind-pub.webp" alt="Modern British pub bar counter in warm amber light with dark POS tablet" width="960" height="720" loading="lazy" decoding="async">
+        <article class="industry-card" role="group" aria-roledescription="slide" aria-label="4 of 5">
+          <img src="./assets/studio/ind-clinic.webp" alt="Modern clinic reception ready for patient appointments" width="960" height="720" loading="lazy" decoding="async" draggable="false">
           <div class="industry-card-body">
-            <span class="industry-tag">Pubs &amp; venues</span>
-            <h3>Multi-site compliance &amp; staff</h3>
-            <p>Food safety logs, weekly rotas and table bookings across sites.</p>
+            <span class="industry-tag">Clinics</span>
+            <h3><a href="./clinics/">Appointments &amp; records</a></h3>
+            <p>Online booking, digital consent forms and reminders.</p>
           </div>
         </article>
-
-        <article class="industry-card" role="listitem">
-          <img src="./assets/studio/ind-shop.webp" alt="Independent UK boutique retail shop counter at twilight with dark tablet" width="960" height="720" loading="lazy" decoding="async">
+        <article class="industry-card" role="group" aria-roledescription="slide" aria-label="5 of 5">
+          <img src="./assets/studio/ind-care.webp" alt="Care setting with a tablet for staff records" width="960" height="720" loading="lazy" decoding="async" draggable="false">
           <div class="industry-card-body">
-            <span class="industry-tag">Independent shops</span>
-            <h3>Stock &amp; team cover</h3>
-            <p>Low-stock alerts, holiday requests and daily takings.</p>
+            <span class="industry-tag">Care providers</span>
+            <h3><a href="./care/">Staff rotas &amp; care notes</a></h3>
+            <p>Shift planning, sick cover and daily notes in one place.</p>
           </div>
         </article>
       </div>
+      <div class="carousel-controls">
+        <button type="button" id="carouselPrev" aria-label="Previous industry" aria-controls="industryCarousel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" id="carouselNext" aria-label="Next industry" aria-controls="industryCarousel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <div class="carousel-progress" aria-hidden="true"><span id="carouselProgress"></span></div>
+        <span id="carouselCount" aria-live="polite">1 / 5</span>
+      </div>
 
       <div class="industry-more">
-        <a class="btn-ghost" href="./industries/">
-          <span>Explore all 18 UK industries</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+        <button type="button" class="btn-ghost" id="openIndustries" aria-haspopup="dialog" aria-controls="sheet" aria-expanded="false">
+          <span>Explore all <span id="industryCount">17</span> UK industries</span>
+        </button>
+        <noscript><a href="./industries/">View all industries</a></noscript>
       </div>
     </div>
   </section>
@@ -526,10 +531,25 @@
   </div>
 </footer>
 
-<script src="./assets/vendor/gsap.min.js?v=1798856304" defer></script>
-<script src="./assets/vendor/ScrollTrigger.min.js?v=1798856304" defer></script>
-<script src="./assets/vendor/lenis.min.js?v=1798856304" defer></script>
-<script src="./home.js?v=1798856304" defer></script>
-<script src="./panels.js?v=1798856304" defer></script>
+
+<div class="sheet industries-sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="industriesSheetTitle">
+  <div class="in hs-dark">
+    <div class="industry-sheet-head">
+      <button type="button" class="x" id="sheetClose" aria-label="Close industries"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h2 id="industriesSheetTitle">Industries we work with</h2>
+    </div>
+    <p class="industry-sheet-intro">Choose your industry to find out more.</p>
+    <ul class="industry-sheet-list" id="industrySheetList">
+      <li><a href="./trades/"><span>Trades (plumbers, electricians, builders, roofers)</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./salons/"><span>Salons, barbers &amp; beauty</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./clinics/"><span>Clinics (physio, dental, aesthetics, therapy)</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./care/"><span>Adult care homes &amp; domiciliary care</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./industries/#industry-childrens-homes"><span>Children&#x27;s homes &amp; supported living</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./industries/#industry-cleaning"><span>Cleaning &amp; facilities companies</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./industries/#industry-nurseries"><span>Nurseries &amp; childminders</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./industries/#industry-fitness"><span>Gyms, studios &amp; personal trainers</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./industries/#industry-hospitality"><span>Cafés, restaurants &amp; takeaways</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./industries/#industry-property"><span>Letting agents, landlords &amp; property maintenance</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./industries/#industry-pets"><span>Vets, groomers, kennels &amp; dog walkers</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./industries/#industry-logistics"><span>Couriers, removals &amp; transport</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./industries/#industry-retail"><span>Independent shops &amp; makers</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./industries/#industry-events"><span>Events, venues &amp; wedding suppliers</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./industries/#industry-education"><span>Tutors, driving instructors &amp; training providers</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./industries/#industry-charities"><span>Charities, community groups &amp; churches</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="./industries/#industry-construction"><span>Construction &amp; site contractors</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+    </ul>
+    <a class="industry-sheet-other" href="./interview.html?industry=other">Another type of business? Request a demo</a>
+  </div>
+</div>
+
+<script src="./assets/vendor/gsap.min.js?v=1798856951" defer></script>
+<script src="./assets/vendor/ScrollTrigger.min.js?v=1798856951" defer></script>
+<script src="./assets/vendor/lenis.min.js?v=1798856951" defer></script>
+<script src="./home.js?v=1798856951" defer></script>
+<script src="./panels.js?v=1798856951" defer></script>
 </body>
 </html>

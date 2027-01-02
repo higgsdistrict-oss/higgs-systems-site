@@ -319,3 +319,41 @@ main a[href^=mailto]:not(.btn){display:inline-block;padding:10px 0}
   --warn-fg: #F2BE7E;
 }
 body { background: #0A1A16 !important; color: #F4F7F5 !important; }
+
+/* Integrated demo navigation and controls */
+header.bar, nav.tabs {
+ background:rgba(10,26,22,.94) !important; color:#F4F7F5 !important;
+ border:0 !important; box-shadow:none !important;
+ backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+}
+header.bar h1 { color:#F4F7F5 !important; }
+header.bar small { color:#B6C8C0 !important; }
+nav.tabs { flex-wrap:nowrap; overflow-x:auto; gap:4px; }
+nav.tabs button {
+ background:transparent !important; color:#C7D6D0 !important;
+ border:0 !important; border-radius:10px !important; box-shadow:none !important;
+}
+nav.tabs button.on { background:rgba(95,211,168,.12) !important; color:#F4F7F5 !important; }
+.pill { background:transparent !important; border:0 !important; padding-inline:0 !important; box-shadow:none !important; }
+.toast { background:#10241E !important; color:#F4F7F5 !important; border:0 !important; border-radius:14px !important; box-shadow:0 8px 28px rgba(0,0,0,.25) !important; }
+
+/* Consistent dark pine demo content */
+.demo-flag { background:#0A1A16 !important; color:#B6C8C0 !important; border:0 !important; }
+.demo-flag a { color:#F4F7F5 !important; }
+.demo-flag b { color:#5FD3A8 !important; }
+header.bar .logo { background:#173329 !important; color:#F4F7F5 !important; box-shadow:none !important; }
+.card { border-color:rgba(244,247,245,.10) !important; box-shadow:0 8px 24px rgba(0,0,0,.16) !important; }
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea,.slot,.day-btn {
+ background:#0D201A !important; color:#F4F7F5 !important; border-color:rgba(244,247,245,.16) !important;
+}
+select option { background:#0D201A; color:#F4F7F5; }
+.slot.on,.day-btn.on { background:#1B4A3A !important; color:#F4F7F5 !important; border-color:rgba(95,211,168,.55) !important; }
+.day-card,.day-card.has-gap,.staff-chip,.phone,.bubble { background:#10241E !important; color:#F4F7F5 !important; border-color:rgba(244,247,245,.10) !important; box-shadow:none !important; }
+.bubble { background:#173329 !important; }
+.day-card-head { border:0 !important; }
+.btn { background:#5FD3A8 !important; color:#061611 !important; }
+.btn.ghost { background:#10241E !important; color:#F4F7F5 !important; border-color:rgba(244,247,245,.16) !important; }
+.price { background:#122D25 !important; color:#F4F7F5 !important; box-shadow:none !important; }
+.pill { color:#C7D6D0; }
+table th:first-child,table td:first-child { box-shadow:none !important; }
+footer.f { color:#B6C8C0; }
