@@ -20,6 +20,32 @@
   const ICON_ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   let i = A.industry ? 1 : 0;
 
+  const IVG = {
+    hospitality:['Hospitality',['pubs','restaurants','takeaways','hotels','hospitality']],
+    trades:['Trades',['trades','construction','cleaning','logistics']],
+    beauty:['Beauty & health',['salons','clinics','fitness']],
+    care:['Care',['adult-care','childrens-homes','nurseries']]
+  };
+  // Specific hospitality businesses use the existing hospitality setup, while keeping their own name.
+  const hosp=S.industries.find(x=>x.id==='hospitality');
+  if(hosp){
+    [['pubs','Pubs & inns'],['restaurants','Restaurants & cafés'],['takeaways','Takeaways'],['hotels','Hotels & B&Bs']].forEach(([id,name])=>{
+      if(!S.industries.some(x=>x.id===id)) S.industries.push(Object.assign({},hosp,{id:id,name:name}));
+    });
+  }
+  if(A.industry==='care' && !S.industries.some(x=>x.id==='care')) A.industry='adult-care';
+  const ivGroup=id=>{for(const [g,v] of Object.entries(IVG)){if(v[1].includes(id))return g;}return 'other';};
+  let ivg=A.industry?ivGroup(A.industry):'hospitality';
+  IVG.other=['Other businesses',null];
+  function ivList(g){
+    if(g==='other')return S.industries.filter(x=>ivGroup(x.id)==='other');
+    return IVG[g][1].filter(id=>id!=='hospitality'||!hosp).map(id=>S.industries.find(x=>x.id===id)).filter(Boolean);
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest && e.target.closest('[data-ivg]');
+    if(b){ivg=b.dataset.ivg;render();}
+  });
+
   function render() {
     $('#bar').style.width = Math.min(100, ((i + 1) / 3) * 100) + '%';
     $('#stepNo').textContent = i < 3 ? i + 1 + ' / 3' : 'Done';
@@ -29,9 +55,11 @@
       h =
         '<h1>' + t('iv.q1', 'What kind of business are you?') + '</h1>' +
         '<p class="lead" style="margin-top:8px">' + t('iv.tap', 'Tap one.') + '</p>' +
-        '<div class="chips">' +
-        S.industries.map((x) => '<label><input type="radio" name="v" value="' + x.id + '" ' + (A.industry === x.id ? 'checked' : '') + '>' + esc(IN[x.id] || x.name) + '</label>').join('') +
-        '</div>';
+        '<div class="hg"><div class="hg-groups hg-iv-groups" role="group" aria-label="Industry groups">' +
+        Object.keys(IVG).map((g) => '<button type="button" class="hg-group" data-ivg="' + g + '" aria-selected="' + (g === ivg) + '"><b>' + esc(IVG[g][0]) + '</b></button>').join('') +
+        '</div><div class="hg-iv">' +
+        ivList(ivg).map((x) => '<label><input type="radio" name="v" value="' + x.id + '" ' + (A.industry === x.id ? 'checked' : '') + '>' + esc(x.label || IN[x.id] || x.name) + '</label>').join('') +
+        '</div></div>';
     }
     if (i === 1) {
       const I = ind();

@@ -2,9 +2,10 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quote to Paid · working demo · Higgs Systems</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%230a1a16'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M30 60L70 40' stroke='%235fd3a8' stroke-width='17' stroke-linecap='butt'/%3E%3Cpath d='M30 25V75M70 25V75' stroke='%23ffffff' stroke-width='16'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#0a1a16"><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="../app.css"><link rel="stylesheet" href="../../industry.css"></head><body>
+<link rel="stylesheet" href="../app.css"><link rel="stylesheet" href="../../industry.css"><link rel="stylesheet" href="../../industry-groups.css"></head><body>
 <div class="demo-flag"><a class="home" href="../"><i></i>All demos</a> · <b>Working demo</b> · made-up firm and customers · no real messages or payments · <a href="#" id="reset">reset demo</a></div>
 <header class="bar"><div class="logo">BH</div><h1>Bramblewick Heating &amp; Plumbing <small>Quote to Paid by Higgs Systems</small></h1></header>
+<nav class="hg hg-context" aria-label="Trades businesses" data-lenis-prevent-touch><div class="hg-context-head"><a href="../../industries/#trades">Trades</a><a href="../../industries/#picker">All industry groups</a></div><div class="hg-sib hg-single" data-lenis-prevent-touch><a href="../../demos/quote/" aria-current="page">Tradespeople</a><a href="../../industries/#industry-construction">Construction &amp; site contractors</a><a href="../../industries/#industry-cleaning">Cleaning &amp; facilities companies</a><a href="../../industries/#industry-logistics">Couriers, removals &amp; transport</a></div></nav>
 <nav class="tabs" id="tabs"><button data-t="quote" class="on">1 · Quote on site</button><button data-t="cust">2 · Customer view</button><button data-t="jobs">3 · Jobs</button><button data-t="money">4 · Money owed</button><button data-t="price">Price</button></nav>
 <main id="app"></main>
 <footer class="f">Your version: your price list, logo, VAT setting, terms and payment details. Works on any phone, no app to install, unlimited staff.</footer>
@@ -65,4 +66,5 @@ $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};render();
 </script><script src="../../industry-core.js" defer></script>
 <script src="../../industry-extras.js" defer></script>
 <script src="../../panels.js" defer></script>
+<script src="../../industry-groups.js" defer></script>
 </body></html>

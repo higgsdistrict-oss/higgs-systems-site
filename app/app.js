@@ -546,9 +546,26 @@ $('#tplIn').addEventListener('change', e => {
   save(); openSetup(setupFor, setupKeys); toast('Blank ' + fileFor + ' uploaded. We fill it in from now on.'); e.target.value = '';
 });
 
+const APP_GROUPS = {
+ hospitality:{name:'Hospitality',ids:['pubs','restaurants','takeaways','hotels','food','events']},
+ trades:{name:'Trades',ids:['trades','construction','cleaning','transport']},
+ beauty:{name:'Beauty & health',ids:['salons','clinics','gyms']},
+ care:{name:'Care',ids:['care','childrens','nurseries']},
+ other:{name:'Other businesses',ids:[]}
+};
+function appGroupOf(id){for(const [g,v] of Object.entries(APP_GROUPS)){if(v.ids.includes(id))return g;}return 'other';}
+function renderGroupSwitch(g){
+ const v=APP_GROUPS[g];
+ const main=Object.values(APP_GROUPS).flatMap(x=>x.ids);
+ const ids=g==='other'?CAT.industries.filter(i=>!main.includes(i.id)).map(i=>i.id):v.ids;
+ const tabs=Object.entries(APP_GROUPS).map(([k,x])=>'<button type="button" class="app-group" data-app-group="'+k+'" aria-pressed="'+(k===g)+'">'+esc(x.name)+'</button>').join('');
+ const rows=ids.map(id=>CAT.industries.find(i=>i.id===id)).filter(Boolean).map(i=>'<button type="button" class="ind app-ind '+(i.id===S.ind?'on':'')+'" data-ind="'+i.id+'"'+(i.id===S.ind?' aria-current="true"':'')+'>'+esc(i.name)+'<small>'+esc(BIZ[i.id]||'')+'</small></button>').join('');
+ $('#sheetBody').innerHTML='<p class="app-group-intro">One system. Set up for your kind of business.</p><div class="app-groups" role="group" aria-label="Industry groups">'+tabs+'</div><div class="app-group-list">'+rows+'</div>';
+ $('#sheetBody').querySelectorAll('[data-app-group]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();renderGroupSwitch(b.dataset.appGroup);}));
+}
 function openSheet(){
   $('#sheetTitle').textContent = 'Pick an industry';
-  $('#sheetBody').innerHTML = CAT.industries.map(i => `<button class="ind ${i.id===S.ind?'on':''}" data-ind="${i.id}">${esc(i.name)}<small>${i.agents.length} industry agents${CARDS[i.id]?' · full demo':''}</small></button>`).join('');
+  renderGroupSwitch(appGroupOf(S.ind));
   $('#sheet').classList.add('open');
 }
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') e.currentTarget.classList.remove('open'); });

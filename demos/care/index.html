@@ -3,9 +3,10 @@
 <title>Shift &amp; Notes · working demo · Higgs Systems</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%230a1a16'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M30 60L70 40' stroke='%235fd3a8' stroke-width='17' stroke-linecap='butt'/%3E%3Cpath d='M30 25V75M70 25V75' stroke='%23ffffff' stroke-width='16'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#0a1a16"><meta name="robots" content="noindex">
-<link rel="stylesheet" href="../app.css"><link rel="stylesheet" href="../../industry.css"></head><body>
+<link rel="stylesheet" href="../app.css"><link rel="stylesheet" href="../../industry.css"><link rel="stylesheet" href="../../industry-groups.css"></head><body>
 <div class="demo-flag"><a class="home" href="../"><i></i>All demos</a> · <b>Working demo</b> · made-up home, staff and residents (no real people) · <a href="#" id="reset">reset demo</a></div>
 <header class="bar"><div class="logo">AH</div><h1>Alderfen House <small>Shift &amp; Notes by Higgs Systems</small></h1></header>
+<nav class="hg hg-context" aria-label="Care businesses" data-lenis-prevent-touch><div class="hg-context-head"><a href="../../industries/#care">Care</a><a href="../../industries/#picker">All industry groups</a></div><div class="hg-sib hg-single" data-lenis-prevent-touch><a href="../../demos/care/" aria-current="page">Care providers</a><a href="../../industries/#industry-childrens-homes">Children&#x27;s homes &amp; supported living</a><a href="../../industries/#industry-nurseries">Nurseries &amp; childminders</a></div></nav>
 <nav class="tabs" id="tabs"><button data-t="rota" class="on">Rota</button><button data-t="sick">Sick call</button><button data-t="notes">Daily notes</button><button data-t="train">Training</button><button data-t="audit">Audit trail</button><button data-t="price">Price</button></nav>
 <main id="app"></main>
 <footer class="f">Your version: your shift patterns, staff, residents and forms. Role-based logins and an audit trail for inspections.</footer>
@@ -139,4 +140,5 @@ $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};render();
 </script><script src="../../industry-core.js" defer></script>
 <script src="../../industry-extras.js" defer></script>
 <script src="../../panels.js" defer></script>
+<script src="../../industry-groups.js" defer></script>
 </body></html>

@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../industry.css">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"Higgs Systems","url":"https://higgssystems.co.uk/","email":"jake@higgssystems.co.uk","areaServed":[{"@type":"City","name":"Tamworth"},{"@type":"AdministrativeArea","name":"West Midlands"},{"@type":"Country","name":"United Kingdom"}],"description":"Custom booking, rota and invoicing software for UK trades, salons, clinics and care providers."}]</script>
-</head>
+<link rel="stylesheet" href="../industry-groups.css"></head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -32,7 +32,7 @@
       <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h12"/></svg></button>
       <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#0A1A16"/><g fill="none" stroke-linecap="round"><path d="M30 60L70 40" stroke="#5FD3A8" stroke-width="17" stroke-linecap="butt"/><path d="M30 25V75M70 25V75" stroke="#FFFFFF" stroke-width="16"/></g></svg><span>Higgs Systems</span></a>
     </div>
-    <nav class="desk-nav" aria-label="Main navigation"><a href="../how-it-works/">How it works</a><a href="../demos/">Demos</a><a href="../industries/" class="active" aria-current="page">Industries</a><a href="../pricing/">Pricing</a><a href="../referrals/">Referrals</a><a href="../about/">About</a></nav>
+    <nav class="desk-nav" aria-label="Main navigation"><a href="../how-it-works/">How it works</a><a href="../demos/">Demos</a><span class="hg-desk"><a href="../industries/" class="active" aria-current="page">Industries</a><span class="hg-drop"><span class="hg-panel-desk" style="display:block"><span class="hg-desk-row"><a href="../industries/">All industries</a></span><div class="hg-menu" data-hg-menu="hospitality"><div class="hg-menu-tabs" role="group" aria-label="Industry groups"><button type="button" data-hg-menu-tab="hospitality" aria-pressed="true">Hospitality</button><button type="button" data-hg-menu-tab="trades" aria-pressed="false">Trades</button><button type="button" data-hg-menu-tab="beauty" aria-pressed="false">Beauty &amp; health</button><button type="button" data-hg-menu-tab="care" aria-pressed="false">Care</button></div><ul class="hg-menu-list" data-hg-menu-panel="hospitality"><li><a href="../pubs/">Pubs &amp; inns</a></li><li><a href="../restaurants/" aria-current="page">Restaurants &amp; cafés</a></li><li><a href="../takeaways/">Takeaways</a></li><li><a href="../hotels/">Hotels &amp; B&amp;Bs</a></li></ul><ul class="hg-menu-list" data-hg-menu-panel="trades"><li><a href="../trades/">Tradespeople</a></li></ul><ul class="hg-menu-list" data-hg-menu-panel="beauty"><li><a href="../salons/">Salons &amp; beauty</a></li><li><a href="../clinics/">Clinics</a></li></ul><ul class="hg-menu-list" data-hg-menu-panel="care"><li><a href="../care/">Care providers</a></li></ul></div></span></span></span><a href="../pricing/">Pricing</a><a href="../referrals/">Referrals</a><a href="../about/">About</a></nav>
     <div class="header-right">
       <span class="header-lang-desk" data-lang-slot></span>
       <a class="btn btn-primary header-cta-mobile" href="../interview.html" data-i="cta.demo">Get free demo</a>
@@ -48,7 +48,7 @@
   </div>
   <nav class="drawer-links" aria-label="Mobile links">
     <a href="../index.html">Home <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a href="../how-it-works/">How it works</a><a href="../demos/">Demos</a><a href="../industries/" class="active" aria-current="page">Industries</a><a href="../pricing/">Pricing</a><a href="../referrals/">Referrals</a><a href="../about/">About</a>
+    <a href="../how-it-works/">How it works</a><a href="../demos/">Demos</a><a href="../industries/" class="active" aria-current="page">Industries</a><div class="hg-menu" data-hg-menu="hospitality"><div class="hg-menu-tabs" role="group" aria-label="Industry groups"><button type="button" data-hg-menu-tab="hospitality" aria-pressed="true">Hospitality</button><button type="button" data-hg-menu-tab="trades" aria-pressed="false">Trades</button><button type="button" data-hg-menu-tab="beauty" aria-pressed="false">Beauty &amp; health</button><button type="button" data-hg-menu-tab="care" aria-pressed="false">Care</button></div><ul class="hg-menu-list" data-hg-menu-panel="hospitality"><li><a href="../pubs/">Pubs &amp; inns</a></li><li><a href="../restaurants/" aria-current="page">Restaurants &amp; cafés</a></li><li><a href="../takeaways/">Takeaways</a></li><li><a href="../hotels/">Hotels &amp; B&amp;Bs</a></li></ul><ul class="hg-menu-list" data-hg-menu-panel="trades"><li><a href="../trades/">Tradespeople</a></li></ul><ul class="hg-menu-list" data-hg-menu-panel="beauty"><li><a href="../salons/">Salons &amp; beauty</a></li><li><a href="../clinics/">Clinics</a></li></ul><ul class="hg-menu-list" data-hg-menu-panel="care"><li><a href="../care/">Care providers</a></li></ul></div><a href="../pricing/">Pricing</a><a href="../referrals/">Referrals</a><a href="../about/">About</a>
   </nav>
   <div class="drawer-foot">
     <div data-lang-slot></div>
@@ -60,8 +60,8 @@
 <section class="sec-tight page-cinema-hero">
   <div class="page-cinema-bg" aria-hidden="true"><img src="../assets/studio/scene-restaurants-hero.webp" alt="" loading="eager" decoding="async"></div>
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../industries/">Industries</a><span aria-hidden="true">/</span><span>Restaurants & cafés</span></nav>
-      <span class="eyebrow">Restaurants, cafés & bistros</span>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../industries/">Industries</a><span aria-hidden="true">/</span><a href="../industries/#hospitality">Hospitality</a><span aria-hidden="true">/</span><span>Restaurants & cafés</span></nav>
+      <span class="eyebrow">Higgs Systems · Hospitality</span>
       <h1>Table bookings, allergen alerts and food safety in one system.</h1>
       <p class="lead" style="margin-top:12px">Take bookings by party size and time, carry a guest’s allergy from the booking to the kitchen ticket, log fridge and cooking temperatures, and plan kitchen and front-of-house shifts around service.</p>
       <div class="cta-row" style="margin-top:20px">
@@ -70,6 +70,7 @@
       </div>
     </div>
   </section>
+<nav class="hg hg-context" aria-label="Hospitality businesses" data-lenis-prevent-touch><div class="hg-context-head"><a href="../industries/#hospitality">Hospitality</a><a href="../industries/#picker">All industry groups</a></div><div class="hg-sib" data-lenis-prevent-touch><a href="../pubs/">Pubs &amp; inns</a><a href="../restaurants/" aria-current="page">Restaurants &amp; cafés</a><a href="../takeaways/">Takeaways</a><a href="../hotels/">Hotels &amp; B&amp;Bs</a></div></nav>
 <section class="ip-stage" id="demo">
   <div class="ip-stage-head wrap">
     <span class="ip-kicker">Working demo</span>
@@ -106,7 +107,6 @@
     <div class="cta-row"><a class="btn btn-primary" href="../interview.html?industry=restaurants">Get my free demo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
-<section class="sec" aria-label="Other industries" style="padding:10px 0 40px"><div class="ip-links" aria-label="Other industries"><a href="../hotels/">Hotels &amp; B&amp;Bs</a><a href="../pubs/">Pubs &amp; inns</a><a href="../restaurants/" aria-current="page">Restaurants &amp; cafés</a><a href="../takeaways/">Takeaways</a><a href="../trades/">Trades</a><a href="../salons/">Salons &amp; beauty</a><a href="../clinics/">Clinics</a><a href="../care/">Care providers</a></div></section>
 </main>
 
 
@@ -128,16 +128,7 @@
       </div>
       <div>
         <h3>Industries</h3>
-        <ul class="footer-links">
-          <li><a href="../trades/">Trades</a></li>
-          <li><a href="../salons/">Salons &amp; beauty</a></li>
-          <li><a href="../clinics/">Clinics</a></li>
-          <li><a href="../care/">Care providers</a></li>
-          <li><a href="../hotels/">Hotels &amp; B&amp;Bs</a></li>
-          <li><a href="../pubs/">Pubs &amp; inns</a></li>
-          <li><a href="../restaurants/">Restaurants &amp; cafés</a></li>
-          <li><a href="../takeaways/">Takeaways</a></li>
-        </ul>
+        <ul class="footer-links"><li><a class="hg-foot-group" href="../industries/#hospitality">Hospitality</a><ul class="hg-foot-sub"><li><a href="../pubs/">Pubs &amp; inns</a></li><li><a href="../restaurants/">Restaurants &amp; cafés</a></li><li><a href="../takeaways/">Takeaways</a></li><li><a href="../hotels/">Hotels &amp; B&amp;Bs</a></li></ul></li><li><a class="hg-foot-group" href="../trades/">Trades</a></li><li><a class="hg-foot-group" href="../industries/#beauty">Beauty &amp; health</a><ul class="hg-foot-sub"><li><a href="../salons/">Salons &amp; beauty</a></li><li><a href="../clinics/">Clinics</a></li></ul></li><li><a class="hg-foot-group" href="../care/">Care</a></li></ul>
       </div>
       <div>
         <h3>Company</h3>
@@ -168,5 +159,6 @@
 <script src="../industry-core.js" defer></script>
 <script src="../industry-restaurant.js" defer></script>
 <script src="../industry-page.js" defer></script>
+<script src="../industry-groups.js" defer></script>
 </body>
 </html>

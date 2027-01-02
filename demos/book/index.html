@@ -2,9 +2,10 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Book &amp; Remind · working demo · Higgs Systems</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%230a1a16'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M30 60L70 40' stroke='%235fd3a8' stroke-width='17' stroke-linecap='butt'/%3E%3Cpath d='M30 25V75M70 25V75' stroke='%23ffffff' stroke-width='16'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#0a1a16"><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="../app.css"><link rel="stylesheet" href="../../industry.css"></head><body>
+<link rel="stylesheet" href="../app.css"><link rel="stylesheet" href="../../industry.css"><link rel="stylesheet" href="../../industry-groups.css"></head><body>
 <div class="demo-flag"><a class="home" href="../"><i></i>All demos</a> · <b>Working demo</b> · made-up salon and clients · no real payments or messages are sent · <a href="#" id="reset">reset demo</a></div>
 <header class="bar"><div class="logo">QS</div><h1>Quillmere Studio <small>Book &amp; Remind by Higgs Systems</small></h1></header>
+<nav class="hg hg-context" aria-label="Beauty &amp; health businesses" data-lenis-prevent-touch><div class="hg-context-head"><a href="../../industries/#beauty">Beauty &amp; health</a><a href="../../industries/#picker">All industry groups</a></div><div class="hg-sib" data-lenis-prevent-touch><a href="../../demos/book/" aria-current="page">Salons &amp; beauty</a><a href="../../demos/book/?industry=clinics">Clinics</a></div></nav>
 <nav class="tabs" id="tabs"><button data-t="book" class="on">1 · Client books</button><button data-t="diary">2 · Your diary</button><button data-t="msgs">3 · Reminders</button><button data-t="wait">4 · Waiting list</button><button data-t="price">Price</button></nav>
 <main id="app"></main>
 <footer class="f">Built by Higgs Systems. Your version uses your services, staff, opening hours and brand.</footer>
@@ -77,4 +78,6 @@ $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};render();
 </script><script src="../../industry-core.js" defer></script>
 <script src="../../industry-extras.js" defer></script>
 <script src="../../panels.js" defer></script>
+<script src="../../industry-groups.js" defer></script>
+<script>(function(){if(/[?&]industry=clinics/.test(location.search)||/\/clinics\/?/.test(document.referrer.replace(/^https?:\/\/[^/]+/,""))){document.addEventListener("DOMContentLoaded",function(){var c=document.querySelector(".hg-context");if(c)c.outerHTML="<nav class=\"hg hg-context\" aria-label=\"Beauty &amp; health businesses\" data-lenis-prevent-touch><div class=\"hg-context-head\"><a href=\"../../industries/#beauty\">Beauty &amp; health<\/a><a href=\"../../industries/#picker\">All industry groups<\/a><\/div><div class=\"hg-sib\" data-lenis-prevent-touch><a href=\"../../demos/book/\">Salons &amp; beauty<\/a><a href=\"../../demos/book/?industry=clinics\" aria-current=\"page\">Clinics<\/a><\/div><\/nav>";});}})();</script>
 </body></html>
