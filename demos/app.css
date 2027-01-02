@@ -300,3 +300,22 @@ main a[href^=mailto]:not(.btn){display:inline-block;padding:10px 0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* === DARK PINE & GLASS DEMO UPGRADE (v2) === */
+:root {
+  --paper: #0A1A16;
+  --card: rgba(16, 36, 30, 0.78);
+  --ink: #F4F7F5;
+  --ink2: #C7D6D0;
+  --muted: #93ABA1;
+  --line: rgba(244, 247, 245, 0.12);
+  --amber: #5FD3A8;
+  --amber-hover: #85E4C1;
+  --amber-soft: rgba(95, 211, 168, 0.15);
+  --amber-ink: #5FD3A8;
+  --ok-bg: rgba(95, 211, 168, 0.15);
+  --ok-fg: #5FD3A8;
+  --warn-bg: rgba(232, 168, 90, 0.16);
+  --warn-fg: #F2BE7E;
+}
+body { background: #0A1A16 !important; color: #F4F7F5 !important; }

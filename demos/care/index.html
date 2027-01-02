@@ -136,4 +136,5 @@ function findCover(d,k,sick){const on=S.rota[d][k];const off=((S.sick||{})[d+'|'
  document.querySelectorAll('[data-take]').forEach(b=>b.onclick=()=>{const n=b.dataset.take;S.rota[d][k].push(n);log('System',`${d} ${SH[k][0]} offered to ${n} by text; ${n} accepted`);save();closeSheet();tab='rota';
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='rota'));render();toast(`${n} accepted on their phone. Covered.`)})}
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};render();
-</script></body></html>
+</script><script src="../../panels.js" defer></script>
+</body></html>
