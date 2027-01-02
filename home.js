@@ -431,6 +431,12 @@
   if (demoRef) {
     demoRef.defaultValue = (new URLSearchParams(location.search).get("ref") || "").trim().slice(0, 80);
     demoRef.value = demoRef.defaultValue;
+    if (demoRef.value && location.hash === "#demo-split") {
+      window.addEventListener("load", function () {
+        const target = document.getElementById("demo-split");
+        if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
+      }, { once: true });
+    }
   }
 
   demoForm?.addEventListener("submit", async (e) => {
@@ -485,7 +491,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch("https://higgs-hq.higgs-district.workers.dev/api/brief", {
+      const response = await fetch("https://app.higgssystems.co.uk/api/brief", {
         method: "POST",
         signal: controller.signal,
         headers: { "Content-Type": "application/json" },

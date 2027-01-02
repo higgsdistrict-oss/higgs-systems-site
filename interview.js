@@ -178,7 +178,7 @@
     if (window.HQ_URL) {
       for (let n = 0; n < 3 && !ok; n++) {
         try {
-          ok = (await post(window.HQ_URL.replace(/\/$/, '') + '/api/brief', rec, 8000)).ok;
+          ok = (await post((window.HQ_URL.replace(/\/$/, '') === 'https://higgs-hq.higgs-district.workers.dev' ? 'https://app.higgssystems.co.uk' : window.HQ_URL.replace(/\/$/, '')) + '/api/brief', rec, 8000)).ok;
         } catch (_) {}
       }
     } else {
